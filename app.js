@@ -12,6 +12,19 @@
   let lastMilestone = 0;
   let knownUnlockedTutIds = new Set();
 
+  const DEFAULT_OUTFIT = {
+    outfitMode: "dress",
+    furId: "snow",
+    hairStyle: "waves",
+    hairColorId: "sakura",
+    gownId: "rose",
+    topId: "sailor",
+    skirtId: "pleated",
+    shoeId: "glass",
+    headpiece: "tiara",
+    accessory: "pearls"
+  };
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("cs3803_bunny_tracker_v1");
@@ -27,13 +40,7 @@
           sleep: Number(parsed.sleep ?? 88),
           sleeping: Boolean(parsed.sleeping || false),
           frockIdx: Number(parsed.frockIdx || 0),
-          outfit: parsed.outfit || {
-            furId: "snow",
-            gownId: "rose",
-            shoeId: "glass",
-            headpiece: "tiara",
-            accessory: "pearls"
-          },
+          outfit: { ...DEFAULT_OUTFIT, ...(parsed.outfit || {}) },
           focusSessions: Number(parsed.focusSessions || 0)
         };
       }
@@ -48,13 +55,7 @@
       sleep: 88,
       sleeping: false,
       frockIdx: 0,
-      outfit: {
-        furId: "snow",
-        gownId: "rose",
-        shoeId: "glass",
-        headpiece: "tiara",
-        accessory: "pearls"
-      },
+      outfit: { ...DEFAULT_OUTFIT },
       focusSessions: 0
     };
   }
@@ -62,8 +63,13 @@
   function getResolvedOutfit() {
     const w = DATA.wardrobe;
     return {
+      outfitMode: state.outfit.outfitMode || "dress",
       fur: w.furColors.find((x) => x.id === state.outfit.furId) || w.furColors[0],
+      hairStyle: state.outfit.hairStyle || "waves",
+      hairColor: w.hairColors.find((x) => x.id === state.outfit.hairColorId) || w.hairColors[0],
       gown: w.gowns.find((x) => x.id === state.outfit.gownId) || w.gowns[0],
+      top: w.tops.find((x) => x.id === state.outfit.topId) || w.tops[0],
+      skirt: w.skirts.find((x) => x.id === state.outfit.skirtId) || w.skirts[0],
       shoe: w.shoes.find((x) => x.id === state.outfit.shoeId) || w.shoes[0],
       headpiece: state.outfit.headpiece || "tiara",
       accessory: state.outfit.accessory || "pearls"
@@ -391,58 +397,13 @@
     renderMathIn(container);
   }
 
-  function renderRoomBackdropSVG(room) {
-    if (room === "kitchen") {
-      return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
-        <rect x="35" y="24" width="130" height="110" rx="65" fill="#bae6fd" stroke="#f59e0b" stroke-width="5" />
-        <line x1="100" y1="24" x2="100" y2="134" stroke="#fff" stroke-width="3" />
-        <line x1="35" y1="84" x2="165" y2="84" stroke="#fff" stroke-width="3" />
-        <rect x="410" y="34" width="150" height="80" rx="14" fill="#fffbeb" stroke="#fbbf24" stroke-width="3" />
-        <circle cx="445" cy="74" r="16" fill="#fda4af" /><circle cx="485" cy="74" r="16" fill="#a78bfa" /><circle cx="525" cy="74" r="16" fill="#34d399" />
-        <ellipse cx="300" cy="318" rx="215" ry="38" fill="#ffffff" stroke="#f472b6" stroke-width="3" />
-        <path d="M120 315 Q300 355 480 315" fill="none" stroke="#fbcfe8" stroke-width="6" stroke-dasharray="10 8" />
-      </svg>`;
-    }
-    if (room === "washroom") {
-      return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
-        <ellipse cx="115" cy="110" rx="58" ry="74" fill="#e0f2fe" stroke="#f9a8d4" stroke-width="6" />
-        <ellipse cx="115" cy="110" rx="46" ry="62" fill="#f0f9ff" opacity="0.8" />
-        <rect x="430" y="160" width="115" height="65" rx="22" fill="#ffffff" stroke="#7dd3fc" stroke-width="4" />
-        <circle cx="487" cy="148" r="18" fill="#fde047" stroke="#f59e0b" stroke-width="2" />
-        <ellipse cx="300" cy="325" rx="200" ry="32" fill="#e0f2fe" opacity="0.7" />
-      </svg>`;
-    }
-    if (room === "bedroom") {
-      const night = state.sleeping;
-      return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
-        <rect x="235" y="18" width="130" height="115" rx="65" fill="${night ? "#0f172a" : "#dbeafe"}" stroke="#f9a8d4" stroke-width="5" />
-        ${night ? `<circle cx="310" cy="60" r="18" fill="#fef08a" /><circle cx="270" cy="52" r="2.5" fill="#fff" /><circle cx="340" cy="84" r="2.5" fill="#fff" />` : `<circle cx="300" cy="64" r="20" fill="#fde047" />`}
-        <!-- Canopy Bed Headboard & Curtains -->
-        <path d="M135 280 L135 120 Q300 85 465 120 L465 280 Z" fill="${night ? "#4c1d95" : "#fbcfe8"}" opacity="0.55" />
-        <rect x="145" y="230" width="310" height="90" rx="26" fill="#fff1f2" stroke="#f472b6" stroke-width="4" />
-        <ellipse cx="220" cy="240" rx="46" ry="18" fill="#ffffff" stroke="#f9a8d4" stroke-width="2" />
-        <ellipse cx="380" cy="240" rx="46" ry="18" fill="#ffffff" stroke="#f9a8d4" stroke-width="2" />
-      </svg>`;
-    }
-    // Dressing Room / Closet
-    return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
-      <ellipse cx="300" cy="145" rx="95" ry="120" fill="#fff1f2" stroke="#fbbf24" stroke-width="7" />
-      <ellipse cx="300" cy="145" rx="83" ry="108" fill="rgba(224,242,254,0.45)" />
-      <rect x="30" y="65" width="110" height="170" rx="14" fill="#ffffff" stroke="#f9a8d4" stroke-width="3" />
-      <line x1="42" y1="90" x2="128" y2="90" stroke="#fbbf24" stroke-width="4" />
-      <path d="M60 95 L45 160 L75 160 Z" fill="#f472b6" /><path d="M98 95 L83 160 L113 160 Z" fill="#a78bfa" />
-      <rect x="460" y="65" width="110" height="170" rx="14" fill="#ffffff" stroke="#f9a8d4" stroke-width="3" />
-      <line x1="472" y1="130" x2="558" y2="130" stroke="#f9a8d4" stroke-width="3" />
-      <line x1="472" y1="185" x2="558" y2="185" stroke="#f9a8d4" stroke-width="3" />
-      <text x="480" y="118" font-size="24">👠</text><text x="518" y="118" font-size="24">🩰</text>
-      <text x="480" y="174" font-size="24">👑</text><text x="518" y="174" font-size="24">👜</text>
-    </svg>`;
-  }
-
   function renderPalaceView(container) {
     const outfit = getResolvedOutfit();
     const unlockedTuts = getUnlockedTutorials();
-    const shoeChoices = DATA.wardrobe.shoes;
+    const w = DATA.wardrobe;
+    const shoeChoices = w.shoes;
+    const hairStyleChoices = ["twintails", "waves", "hime", "braids", "bob"];
+    const hairColorChoices = w.hairColors;
     const headChoices = ["tiara", "rosecrown", "coquette", "sakura", "starcrown", "sleepbow"];
 
     const mamaCfg = {
@@ -458,7 +419,10 @@
     const babiesHtml = unlockedTuts
       .map((tut, idx) => {
         const babyCfg = {
+          outfitMode: "dress",
           fur: { main: tut.baby.furMain, mid: tut.baby.furMain, shade: tut.baby.furShade, ear: "#f9a8d4" },
+          hairStyle: hairStyleChoices[idx % hairStyleChoices.length],
+          hairColor: hairColorChoices[idx % hairColorChoices.length] || outfit.hairColor,
           gown: tut.baby,
           shoe: shoeChoices[idx % shoeChoices.length],
           headpiece: headChoices[idx % headChoices.length],
@@ -490,19 +454,56 @@
         <button class="room-action-btn" data-palace-action="story">📖 Read Probability Bedtime Story</button>
       `;
     } else {
-      roomTitle = `👗 Dressing Room • ${outfit.gown.name}`;
+      roomTitle = outfit.outfitMode === "separates"
+        ? `👗 Dressing Room • ${outfit.top.name} + ${outfit.skirt.name}`
+        : `👗 Dressing Room • ${outfit.gown.name}`;
       controlsHtml = `
-        <button class="room-action-btn" data-palace-action="randomize">🎲 Randomize Royal Look!</button>
+        <button class="room-action-btn" data-palace-action="randomize">🎲 Randomize Anime Look!</button>
         <button class="room-action-btn" data-palace-action="twirl">✨ Princess Twirl!</button>
       `;
     }
 
-    const w = DATA.wardrobe;
+    const isSep = outfit.outfitMode === "separates";
     const closetHtml = `
       <aside class="closet-panel">
         <div class="closet-head">
-          <h3>👗 Princess Boutique & Shoes</h3>
+          <h3>✨ Anime Princess Salon</h3>
           <span class="meta-chip fire">${unlockedTuts.length}/9 Babies</span>
+        </div>
+
+        <div class="outfit-mode-switch">
+          <button class="mode-switch-btn ${!isSep ? "active" : ""}" data-outfit-mode="dress">👗 Full Princess Dress</button>
+          <button class="mode-switch-btn ${isSep ? "active" : ""}" data-outfit-mode="separates">👚 Top + Skirt Mix</button>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">💇‍♀️ Anime Hair Style (6)</div>
+          <div class="closet-options-grid">
+            ${w.hairStyles
+              .map(
+                (h) => `
+              <button class="closet-item-btn ${state.outfit.hairStyle === h.id ? "selected" : ""}" data-pick-hair="${h.id}">
+                <span style="font-size:1.1rem">${h.emoji}</span>
+                <span>${h.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">🌈 Anime Hair Color (6)</div>
+          <div class="closet-options-grid">
+            ${w.hairColors
+              .map(
+                (c) => `
+              <button class="closet-item-btn ${state.outfit.hairColorId === c.id ? "selected" : ""}" data-pick-haircolor="${c.id}">
+                <span class="closet-swatch" style="background:linear-gradient(135deg,${c.shine},${c.mid});border-color:${c.dark}"></span>
+                <span>${c.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
         </div>
 
         <div>
@@ -511,9 +512,39 @@
             ${w.gowns
               .map(
                 (g) => `
-              <button class="closet-item-btn ${state.outfit.gownId === g.id ? "selected" : ""}" data-pick-gown="${g.id}">
+              <button class="closet-item-btn ${!isSep && state.outfit.gownId === g.id ? "selected" : ""}" data-pick-gown="${g.id}">
                 <span class="closet-swatch" style="background:linear-gradient(135deg,${g.tulle},${g.dress})"></span>
                 <span>${g.name.replace(" Ballgown", "").replace(" Gown", "")}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">👚 Cute Anime Tops (5)</div>
+          <div class="closet-options-grid">
+            ${w.tops
+              .map(
+                (t) => `
+              <button class="closet-item-btn ${isSep && state.outfit.topId === t.id ? "selected" : ""}" data-pick-top="${t.id}">
+                <span class="closet-swatch" style="background:${t.main};border-color:${t.dark}"></span>
+                <span>${t.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">🩰 Mix &amp; Match Skirts (5)</div>
+          <div class="closet-options-grid">
+            ${w.skirts
+              .map(
+                (s) => `
+              <button class="closet-item-btn ${isSep && state.outfit.skirtId === s.id ? "selected" : ""}" data-pick-skirt="${s.id}">
+                <span class="closet-swatch" style="background:linear-gradient(135deg,${s.tulle},${s.main});border-color:${s.dark}"></span>
+                <span>${s.name}</span>
               </button>`
               )
               .join("")}
@@ -585,7 +616,7 @@
     container.innerHTML = `
       <section class="palace-shell">
         <div class="palace-room-tabs">
-          <button class="room-tab-btn ${activeRoom === "closet" ? "active" : ""}" data-room="closet">👗 Dressing Room &amp; Shoes</button>
+          <button class="room-tab-btn ${activeRoom === "closet" ? "active" : ""}" data-room="closet">👗 Dressing Room &amp; Salon</button>
           <button class="room-tab-btn ${activeRoom === "kitchen" ? "active" : ""}" data-room="kitchen">🍓 Dining Kitchen</button>
           <button class="room-tab-btn ${activeRoom === "washroom" ? "active" : ""}" data-room="washroom">🛁 Washroom &amp; Spa</button>
           <button class="room-tab-btn ${activeRoom === "bedroom" ? "active" : ""}" data-room="bedroom">🛏️ Princess Bedroom</button>
@@ -593,7 +624,6 @@
 
         <div class="palace-grid">
           <div class="room-stage room-${activeRoom} ${activeRoom === "bedroom" && state.sleeping ? "lights-off" : ""}">
-            <div class="room-bg-art">${renderRoomBackdropSVG(activeRoom)}</div>
             <div class="room-top-hud">
               <span class="room-title-badge">${roomTitle}</span>
               <span class="room-title-badge">❤️ ${state.health}% • 🍓 ${state.hunger}% • 🫧 ${state.washroom}% • 😴 ${state.sleep}%</span>
@@ -1210,6 +1240,7 @@
   document.getElementById("cycle-frock-btn").addEventListener("click", () => {
     const gowns = DATA.wardrobe.gowns;
     const idx = (gowns.findIndex((g) => g.id === state.outfit.gownId) + 1) % gowns.length;
+    state.outfit.outfitMode = "dress";
     state.outfit.gownId = gowns[idx].id;
     saveState();
     syncOutfitToBunny();
@@ -1256,13 +1287,65 @@
       return;
     }
 
+    const outfitModeBtn = e.target.closest("[data-outfit-mode]");
+    if (outfitModeBtn) {
+      state.outfit.outfitMode = outfitModeBtn.getAttribute("data-outfit-mode");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      return;
+    }
+
+    const pickHair = e.target.closest("[data-pick-hair]");
+    if (pickHair) {
+      state.outfit.hairStyle = pickHair.getAttribute("data-pick-hair");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("💇‍♀️ Kawaii anime hairstyle equipped! ✨");
+      return;
+    }
+
+    const pickHairColor = e.target.closest("[data-pick-haircolor]");
+    if (pickHairColor) {
+      state.outfit.hairColorId = pickHairColor.getAttribute("data-pick-haircolor");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("🌈 Silky anime hair color looks dreamy! 💕");
+      return;
+    }
+
     const pickGown = e.target.closest("[data-pick-gown]");
     if (pickGown) {
+      state.outfit.outfitMode = "dress";
       state.outfit.gownId = pickGown.getAttribute("data-pick-gown");
       saveState();
       syncOutfitToBunny();
       renderActiveTab();
       if (window.BunnyCompanion) window.BunnyCompanion.celebrate("👗 Gorgeous new princess ballgown! ✨");
+      return;
+    }
+
+    const pickTop = e.target.closest("[data-pick-top]");
+    if (pickTop) {
+      state.outfit.outfitMode = "separates";
+      state.outfit.topId = pickTop.getAttribute("data-pick-top");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("👚 Cute anime top equipped! Mix & match with any skirt! ✨");
+      return;
+    }
+
+    const pickSkirt = e.target.closest("[data-pick-skirt]");
+    if (pickSkirt) {
+      state.outfit.outfitMode = "separates";
+      state.outfit.skirtId = pickSkirt.getAttribute("data-pick-skirt");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("🩰 Stylish skirt equipped! 💕");
       return;
     }
 
@@ -1354,8 +1437,13 @@
       } else if (act === "randomize") {
         const w = DATA.wardrobe;
         state.outfit = {
+          outfitMode: Math.random() > 0.45 ? "separates" : "dress",
           furId: w.furColors[Math.floor(Math.random() * w.furColors.length)].id,
+          hairStyle: w.hairStyles[Math.floor(Math.random() * w.hairStyles.length)].id,
+          hairColorId: w.hairColors[Math.floor(Math.random() * w.hairColors.length)].id,
           gownId: w.gowns[Math.floor(Math.random() * w.gowns.length)].id,
+          topId: w.tops[Math.floor(Math.random() * w.tops.length)].id,
+          skirtId: w.skirts[Math.floor(Math.random() * w.skirts.length)].id,
           shoeId: w.shoes[Math.floor(Math.random() * w.shoes.length)].id,
           headpiece: w.headpieces[Math.floor(Math.random() * w.headpieces.length)].id,
           accessory: w.accessories[Math.floor(Math.random() * w.accessories.length)].id

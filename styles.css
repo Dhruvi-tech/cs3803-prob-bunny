@@ -654,32 +654,64 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
 
 .room-stage {
   position: relative;
-  min-height: 410px;
+  min-height: 460px;
   border-radius: 22px;
-  border: 2.5px solid rgba(244, 114, 182, 0.35);
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 16px;
-  box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.55);
-  transition: filter 0.45s ease, background 0.45s ease;
+  box-shadow: var(--shadow-lg), inset 0 0 36px rgba(255, 255, 255, 0.35);
+  transition: filter 0.45s ease;
 }
 
 .room-stage.room-kitchen {
-  background: linear-gradient(180deg, #fff7ed 0%, #fef3c7 52%, #fde68a 53%, #fed7aa 100%);
+  background: url("assets/room-kitchen.jpg") center center / cover no-repeat;
 }
 .room-stage.room-washroom {
-  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 56%, #bae6fd 57%, #e0f2fe 100%);
+  background: url("assets/room-washroom.jpg") center center / cover no-repeat;
 }
 .room-stage.room-bedroom {
-  background: linear-gradient(180deg, #fdf2f8 0%, #fae8ff 56%, #f5d0fe 57%, #fbcfe8 100%);
+  background: url("assets/room-bedroom.jpg") center center / cover no-repeat;
 }
-.room-stage.room-bedroom.lights-off {
-  background: linear-gradient(180deg, #1e1b4b 0%, #312e81 56%, #4c1d95 57%, #3b0764 100%);
+.room-stage.room-bedroom.lights-off::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 27, 75, 0.52);
+  z-index: 1;
+  pointer-events: none;
 }
 .room-stage.room-closet {
-  background: linear-gradient(180deg, #fff1f2 0%, #fdf2f8 56%, #fce7f3 57%, #fbcfe8 100%);
+  background: url("assets/room-closet.jpg") center center / cover no-repeat;
+}
+
+.outfit-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  background: #fdf2f8;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1.5px solid #fbcfe8;
+}
+.mode-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 7px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mode-switch-btn.active {
+  background: linear-gradient(135deg, #ec4899, #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.24);
 }
 
 .room-bg-art {

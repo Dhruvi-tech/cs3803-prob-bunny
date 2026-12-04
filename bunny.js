@@ -1,4 +1,4 @@
-// Realistic Cute Princess Bunny Mochi & Multi-Color Baby Squad Controller
+// Chibi-Anime Princess Bunny Mochi & Multi-Color Baby Squad Renderer
 (function () {
   const bunnyEl = document.getElementById("roaming-bunny");
   const spriteEl = document.getElementById("bunny-sprite");
@@ -7,14 +7,13 @@
   if (!bunnyEl) return;
 
   const QUOTES = [
-    "Visit the 🏰 Bunny Palace to change my shoes & gown! 👠",
-    "Complete 1 Tutorial = 1 Princess Baby in her own color! 👑",
+    "Visit 🏰 Bunny Palace to pick my anime hair, skirt, dress & shoes! 💇‍♀️",
+    "Complete 1 Tutorial = 1 Anime Princess Baby! 👑",
     "Show Formula → Substitution → Result! ✨",
     "Don't forget ∫ f(x)dx = 1! 📐",
     "Chebyshev loves σ²/k²! 💙",
-    "Geometric = First success on k-th trial! 🎯",
-    "Feed us snacks or tuck us into our royal bed! 🛏️",
-    "Attempt all 5 questions on Dec 8! 💪"
+    "Try mixing Sailor Blouse + Pleated Skirt or a Princess Gown! 🎀",
+    "Feed us snacks or tuck us into our canopy bed! 🛏️"
   ];
 
   const state = {
@@ -22,19 +21,24 @@
     sleeping: false,
     washroomTimer: null,
     x: 65,
-    y: Math.max(120, window.innerHeight - 165),
+    y: Math.max(120, window.innerHeight - 170),
     targetX: Math.min(window.innerWidth - 155, 320),
-    targetY: Math.max(120, window.innerHeight - 165),
+    targetY: Math.max(120, window.innerHeight - 170),
     mouseX: window.innerWidth / 2,
-    mouseY: window.innerHeight - 165,
+    mouseY: window.innerHeight - 170,
     hopping: false,
     pauseUntil: performance.now() + 900,
     bubbleTimer: null,
     celebrateTimer: null,
     lastFrame: performance.now(),
     outfit: {
+      outfitMode: "dress", // 'dress' | 'separates'
       fur: { main: "#ffffff", mid: "#fff8fb", shade: "#efe2f2", ear: "#f9a8d4" },
+      hairStyle: "waves",
+      hairColor: { main: "#f9a8d4", mid: "#f472b6", dark: "#be185d", shine: "#fdf2f8" },
       gown: { dress: "#f472b6", dressDark: "#db2777", tulle: "#fbcfe8", trim: "#fff1f2", bow: "#be185d", gem: "#fde047" },
+      top: { id: "sailor", main: "#ffffff", dark: "#3b82f6", trim: "#dbeafe" },
+      skirt: { id: "pleated", main: "#60a5fa", dark: "#1d4ed8", tulle: "#dbeafe", style: "pleated" },
       shoe: { id: "glass", color: "#bae6fd", accent: "#e0f2fe", sole: "#38bdf8", style: "heel" },
       headpiece: "tiara",
       accessory: "pearls"
@@ -42,31 +46,142 @@
     babies: []
   };
 
-  function renderShoesSVG(shoe, furShade) {
+  function renderBackHairSVG(style, hc, uid) {
+    if (style === "classic") return "";
+    if (style === "twintails") {
+      return `
+        <g class="anime-hair-back">
+          <!-- Left Bouncy Twin Tail -->
+          <path d="M46 58 C24 58, 12 90, 24 126 C32 118, 38 106, 44 92 C48 80, 50 68, 48 58 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.6" />
+          <!-- Right Bouncy Twin Tail -->
+          <path d="M114 58 C136 58, 148 90, 136 126 C128 118, 122 106, 116 92 C112 80, 110 68, 112 58 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.6" />
+          <circle cx="44" cy="59" r="5" fill="${hc.dark}" />
+          <circle cx="116" cy="59" r="5" fill="${hc.dark}" />
+        </g>`;
+    }
+    if (style === "bob") {
+      return `
+        <g class="anime-hair-back">
+          <path d="M42 54 C36 74, 42 92, 56 90 L104 90 C118 92, 124 74, 118 54 C110 38, 50 38, 42 54 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.6" />
+        </g>`;
+    }
+    if (style === "braids") {
+      return `
+        <g class="anime-hair-back">
+          <path d="M46 52 C40 68, 40 84, 48 106 C53 96, 56 80, 54 62 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.5" />
+          <path d="M114 52 C120 68, 120 84, 112 106 C107 96, 104 80, 106 62 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.5" />
+          <circle cx="46" cy="76" r="6" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
+          <circle cx="47" cy="88" r="5.5" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
+          <circle cx="114" cy="76" r="6" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
+          <circle cx="113" cy="88" r="5.5" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
+        </g>`;
+    }
+    if (style === "hime") {
+      return `
+        <g class="anime-hair-back">
+          <path d="M42 50 C34 84, 34 118, 44 138 Q80 144 116 138 C126 118, 126 84, 118 50 C108 32, 52 32, 42 50 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.6" />
+        </g>`;
+    }
+    // Default: Flowing Princess Waves
+    return `
+      <g class="anime-hair-back">
+        <path d="M44 50 C30 78, 28 114, 38 134 C46 126, 52 132, 56 138 L104 138 C108 132, 114 126, 122 134 C132 114, 130 78, 116 50 C106 32, 54 32, 44 50 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.6" />
+      </g>`;
+  }
+
+  function renderFrontBangsSVG(style, hc, uid) {
+    if (style === "classic") {
+      return `<path d="M74 36 Q78 29 81 36 Q84 30 87 36" fill="url(#furH_${uid})" stroke="#d8c4e0" stroke-width="1.2" stroke-linecap="round" />`;
+    }
+    return `
+      <g class="anime-hair-front">
+        <!-- Side Face-Framing Anime Locks -->
+        <path d="M46 50 C41 64, 43 79, 49 88 C51 77, 51 64, 52 54 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.4" />
+        <path d="M114 50 C119 64, 117 79, 111 88 C109 77, 109 64, 108 54 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.4" />
+        <!-- Soft Wispy Anime Bangs -->
+        <path d="M46 53 C49 36, 65 32, 80 32 C95 32, 111 36, 114 53 C106 47, 101 47, 96 54 C91 45, 86 45, 80 55 C74 45, 69 45, 64 54 C59 47, 54 47, 46 53 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.5" stroke-linejoin="round" />
+        <!-- Glossy Anime Hair Shine Halo -->
+        <path d="M58 43 Q70 38 80 41 Q90 38 102 43" fill="none" stroke="${hc.shine}" stroke-width="2.6" stroke-linecap="round" opacity="0.82" />
+      </g>`;
+  }
+
+  function renderSeparatesSVG(top, skirt, gownBow, uid) {
+    const t = top || state.outfit.top;
+    const sk = skirt || state.outfit.skirt;
+    const bow = t.dark || gownBow;
+
+    // Skirt shapes
+    let skirtPath = "";
+    if (sk.style === "pleated") {
+      skirtPath = `
+        <path d="M55 95 L105 95 L122 135 Q80 142 38 135 Z" fill="${sk.main}" stroke="${sk.dark}" stroke-width="1.7" />
+        <line x1="65" y1="96" x2="54" y2="136" stroke="${sk.dark}" stroke-width="1.3" opacity="0.7" />
+        <line x1="80" y1="96" x2="80" y2="138" stroke="${sk.dark}" stroke-width="1.3" opacity="0.7" />
+        <line x1="95" y1="96" x2="106" y2="136" stroke="${sk.dark}" stroke-width="1.3" opacity="0.7" />
+        <path d="M41 131 Q80 137 119 131" fill="none" stroke="#ffffff" stroke-width="2" />
+      `;
+    } else if (sk.style === "tutu") {
+      skirtPath = `
+        <path d="M52 94 L108 94 L128 128 Q80 138 32 128 Z" fill="${sk.tulle}" stroke="${sk.dark}" stroke-width="1.5" />
+        <path d="M55 95 L105 95 L120 120 Q80 128 40 120 Z" fill="${sk.main}" stroke="${sk.dark}" stroke-width="1.5" opacity="0.9" />
+      `;
+    } else if (sk.style === "ball") {
+      skirtPath = `
+        <path d="M54 94 L106 94 L132 142 Q80 154 28 142 Z" fill="${sk.tulle}" stroke="${sk.dark}" stroke-width="1.6" />
+        <path d="M56 94 L104 94 L124 136 Q80 146 36 136 Z" fill="${sk.main}" stroke="${sk.dark}" stroke-width="1.6" />
+      `;
+    } else {
+      skirtPath = `
+        <path d="M55 95 L105 95 L124 134 Q80 143 36 134 Z" fill="${sk.main}" stroke="${sk.dark}" stroke-width="1.6" />
+        ${sk.style === "polka" ? `<circle cx="62" cy="116" r="3" fill="#fff"/><circle cx="80" cy="122" r="3.2" fill="#fff"/><circle cx="98" cy="116" r="3" fill="#fff"/>` : ""}
+      `;
+    }
+
+    // Top shapes
+    const topHtml = `
+      <ellipse cx="48" cy="87" rx="10" ry="8" fill="${t.trim}" stroke="${t.dark}" stroke-width="1.5" />
+      <ellipse cx="112" cy="87" rx="10" ry="8" fill="${t.trim}" stroke="${t.dark}" stroke-width="1.5" />
+      <path d="M57 81 Q80 86 103 81 L105 96 Q80 99 55 96 Z" fill="${t.main}" stroke="${t.dark}" stroke-width="1.6" />
+      ${t.id === "sailor" ? `
+        <path d="M57 81 L80 93 L103 81 L97 79 L80 87 L63 79 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" />
+        <polygon points="80,91 71,86 71,96" fill="#ec4899" />
+        <polygon points="80,91 89,86 89,96" fill="#ec4899" />
+      ` : `
+        <path d="M55 95 Q80 99 105 95" fill="none" stroke="${bow}" stroke-width="3.5" stroke-linecap="round" />
+        <polygon points="80,96 71,90 71,101" fill="${bow}" />
+        <polygon points="80,96 89,90 89,101" fill="${bow}" />
+      `}
+    `;
+
+    return `<g class="anime-separates">${skirtPath}${topHtml}</g>`;
+  }
+
+  function renderShoesSVG(shoe) {
     const s = shoe || { color: "#f472b6", accent: "#fbcfe8", sole: "#db2777", style: "heel" };
     if (s.style === "fluff") {
       return `
         <g class="bunny-shoes">
           <ellipse cx="62" cy="149" rx="14" ry="7.5" fill="${s.color}" stroke="${s.sole}" stroke-width="1.6" />
           <ellipse cx="98" cy="149" rx="14" ry="7.5" fill="${s.color}" stroke="${s.sole}" stroke-width="1.6" />
-          <circle cx="57" cy="145" r="3" fill="${s.accent}" />
-          <circle cx="103" cy="145" r="3" fill="${s.accent}" />
+          <circle cx="57" cy="145" r="3" fill="${s.accent}" /><circle cx="103" cy="145" r="3" fill="${s.accent}" />
         </g>`;
     }
     return `
       <g class="bunny-shoes">
-        <!-- Left & Right Princess Shoes -->
+        <!-- Frilly Anime Socks -->
+        <rect x="57" y="136" width="10" height="12" rx="3" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.2" />
+        <rect x="93" y="136" width="10" height="12" rx="3" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.2" />
+        <!-- Shoes -->
         <path d="M49 149 Q62 142 75 149 Q73 155 61 155 Q50 155 49 149 Z" fill="${s.color}" stroke="${s.sole}" stroke-width="1.6" />
         <path d="M85 149 Q98 142 111 149 Q110 155 99 155 Q87 155 85 149 Z" fill="${s.color}" stroke="${s.sole}" stroke-width="1.6" />
         ${s.style === "ribbon" ? `
-          <path d="M56 144 L62 139 L68 144 M56 141 L68 141" fill="none" stroke="${s.sole}" stroke-width="1.4" stroke-linecap="round" />
-          <path d="M92 144 L98 139 L104 144 M92 141 L104 141" fill="none" stroke="${s.sole}" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M56 144 L62 138 L68 144 M56 140 L68 140" fill="none" stroke="${s.sole}" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M92 144 L98 138 L104 144 M92 140 L104 140" fill="none" stroke="${s.sole}" stroke-width="1.4" stroke-linecap="round" />
         ` : ""}
         ${s.style === "strap" ? `
           <path d="M54 147 Q62 143 70 147" fill="none" stroke="${s.sole}" stroke-width="2" />
           <path d="M90 147 Q98 143 106 147" fill="none" stroke="${s.sole}" stroke-width="2" />
         ` : ""}
-        <!-- Shoe Bows / Gems -->
         <circle cx="62" cy="147" r="2.6" fill="${s.accent}" stroke="${s.sole}" stroke-width="0.9" />
         <circle cx="98" cy="147" r="2.6" fill="${s.accent}" stroke="${s.sole}" stroke-width="0.9" />
       </g>`;
@@ -75,7 +190,7 @@
   function renderHeadpieceSVG(type, gem, bowColor, uid) {
     if (type === "coquette") {
       return `
-        <g transform="translate(80, 31)">
+        <g transform="translate(80, 29)">
           <polygon points="0,0 -18,-10 -15,8" fill="${bowColor}" stroke="#fff" stroke-width="1.2" />
           <polygon points="0,0 18,-10 15,8" fill="${bowColor}" stroke="#fff" stroke-width="1.2" />
           <path d="M-4 3 L-11 15 M4 3 L11 15" stroke="${bowColor}" stroke-width="3" stroke-linecap="round" />
@@ -85,55 +200,51 @@
     if (type === "rosecrown") {
       return `
         <g>
-          <path d="M60 39 Q80 31 100 39" fill="none" stroke="#10b981" stroke-width="2.5" />
-          <circle cx="66" cy="36" r="5" fill="#fb7185" stroke="#be123c" stroke-width="1" />
-          <circle cx="80" cy="33" r="6" fill="#f43f5e" stroke="#be123c" stroke-width="1" />
-          <circle cx="94" cy="36" r="5" fill="#fb7185" stroke="#be123c" stroke-width="1" />
-          <circle cx="73" cy="34" r="2" fill="#fff" />
-          <circle cx="87" cy="34" r="2" fill="#fff" />
+          <path d="M60 36 Q80 28 100 36" fill="none" stroke="#10b981" stroke-width="2.5" />
+          <circle cx="66" cy="33" r="5" fill="#fb7185" stroke="#be123c" stroke-width="1" />
+          <circle cx="80" cy="30" r="6" fill="#f43f5e" stroke="#be123c" stroke-width="1" />
+          <circle cx="94" cy="33" r="5" fill="#fb7185" stroke="#be123c" stroke-width="1" />
         </g>`;
     }
     if (type === "sakura") {
       return `
         <g>
-          <circle cx="65" cy="36" r="5.2" fill="#fbcfe8" stroke="#f472b6" stroke-width="1" />
-          <circle cx="80" cy="32" r="6" fill="#f9a8d4" stroke="#ec4899" stroke-width="1" />
-          <circle cx="95" cy="36" r="5.2" fill="#fbcfe8" stroke="#f472b6" stroke-width="1" />
-          <circle cx="80" cy="32" r="2" fill="#fde047" />
-          <circle cx="65" cy="36" r="1.6" fill="#fde047" />
-          <circle cx="95" cy="36" r="1.6" fill="#fde047" />
+          <circle cx="65" cy="33" r="5.2" fill="#fbcfe8" stroke="#f472b6" stroke-width="1" />
+          <circle cx="80" cy="29" r="6" fill="#f9a8d4" stroke="#ec4899" stroke-width="1" />
+          <circle cx="95" cy="33" r="5.2" fill="#fbcfe8" stroke="#f472b6" stroke-width="1" />
+          <circle cx="80" cy="29" r="2" fill="#fde047" />
         </g>`;
     }
     if (type === "starcrown") {
       return `
         <g>
-          <path d="M64 38 Q80 33 96 38" fill="none" stroke="#fbbf24" stroke-width="2.5" />
-          <polygon points="80,19 82.5,26 90,26 84,30.5 86,37 80,33 74,37 76,30.5 70,26 77.5,26" fill="#fde047" stroke="#d97706" stroke-width="1.2" />
-          <circle cx="68" cy="34" r="2.2" fill="#fde047" />
-          <circle cx="92" cy="34" r="2.2" fill="#fde047" />
+          <path d="M64 35 Q80 30 96 35" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+          <polygon points="80,16 82.5,23 90,23 84,27.5 86,34 80,30 74,34 76,27.5 70,23 77.5,23" fill="#fde047" stroke="#d97706" stroke-width="1.2" />
         </g>`;
     }
     if (type === "sleepbow") {
       return `
         <g>
-          <path d="M55 41 Q80 32 105 41" fill="none" stroke="#c084fc" stroke-width="5" stroke-linecap="round" />
-          <polygon points="80,35 70,28 70,41" fill="#a855f7" />
-          <polygon points="80,35 90,28 90,41" fill="#a855f7" />
-          <circle cx="80" cy="35" r="3" fill="#fff" />
+          <path d="M55 37 Q80 28 105 37" fill="none" stroke="#c084fc" stroke-width="5" stroke-linecap="round" />
+          <polygon points="80,31 70,24 70,37" fill="#a855f7" />
+          <polygon points="80,31 90,24 90,37" fill="#a855f7" />
+          <circle cx="80" cy="31" r="3" fill="#fff" />
         </g>`;
     }
-    // Default Diamond Tiara
     return `
       <g class="princess-tiara">
-        <path d="M64 38 L68 25 L75 33 L80 20 L85 33 L92 25 L96 38 Z" fill="url(#gold_${uid})" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round" />
-        <circle cx="80" cy="30" r="3" fill="${gem}" />
-        <circle cx="70" cy="34" r="1.8" fill="#ffffff" />
-        <circle cx="90" cy="34" r="1.8" fill="#ffffff" />
+        <path d="M64 35 L68 22 L75 30 L80 17 L85 30 L92 22 L96 35 Z" fill="url(#gold_${uid})" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round" />
+        <circle cx="80" cy="27" r="3" fill="${gem}" />
+        <circle cx="70" cy="31" r="1.8" fill="#ffffff" />
+        <circle cx="90" cy="31" r="1.8" fill="#ffffff" />
       </g>`;
   }
 
-  function renderBunnySVG(cfg, sizeW = 122, sizeH = 134, uid = "mama") {
+  function renderBunnySVG(cfg, sizeW = 124, sizeH = 136, uid = "mama") {
     const fur = cfg.fur || state.outfit.fur;
+    const hairStyle = cfg.hairStyle || state.outfit.hairStyle || "waves";
+    const hc = cfg.hairColor || state.outfit.hairColor;
+    const outfitMode = cfg.outfitMode || "dress";
     const gown = cfg.gown || state.outfit.gown;
     const shoe = cfg.shoe || state.outfit.shoe;
     const headpiece = cfg.headpiece || "tiara";
@@ -146,28 +257,27 @@
         <defs>
           <radialGradient id="furH_${uid}" cx="44%" cy="34%" r="65%">
             <stop offset="0%" stop-color="${fur.main}" />
-            <stop offset="68%" stop-color="${fur.mid || fur.main}" />
-            <stop offset="100%" stop-color="${fur.shade}" />
-          </radialGradient>
-          <radialGradient id="furB_${uid}" cx="45%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="${fur.main}" />
-            <stop offset="72%" stop-color="${fur.mid || fur.main}" />
+            <stop offset="70%" stop-color="${fur.mid || fur.main}" />
             <stop offset="100%" stop-color="${fur.shade}" />
           </radialGradient>
           <linearGradient id="earI_${uid}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#fbcfe8" />
-            <stop offset="65%" stop-color="${fur.ear || "#f9a8d4"}" />
-            <stop offset="100%" stop-color="#f472b6" stop-opacity="0.7" />
+            <stop offset="70%" stop-color="${fur.ear || "#f9a8d4"}" />
+          </linearGradient>
+          <linearGradient id="hair_${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${hc.main}" />
+            <stop offset="55%" stop-color="${hc.mid}" />
+            <stop offset="100%" stop-color="${hc.dark}" />
           </linearGradient>
           <radialGradient id="blush_${uid}" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.62" />
+            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.58" />
             <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
           </radialGradient>
-          <radialGradient id="iris_${uid}" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#4c1d95" />
-            <stop offset="60%" stop-color="#1e1b4b" />
-            <stop offset="100%" stop-color="#09071a" />
-          </radialGradient>
+          <linearGradient id="animeIris_${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e1b4b" />
+            <stop offset="50%" stop-color="#6d28d9" />
+            <stop offset="100%" stop-color="#f472b6" />
+          </linearGradient>
           <linearGradient id="gown_${uid}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${gown.tulle}" />
             <stop offset="55%" stop-color="${gown.dress}" />
@@ -183,170 +293,159 @@
         <!-- Sleep Bed -->
         <g class="b-sleep-bed" opacity="${showBed ? 1 : 0}">
           <ellipse cx="80" cy="148" rx="64" ry="18" fill="#fbcfe8" stroke="#f472b6" stroke-width="2.5" />
-          <ellipse cx="80" cy="143" rx="54" ry="13" fill="#fff1f2" stroke="#f9a8d4" stroke-width="1.5" />
-          <path d="M26 142 Q80 128 134 142 Q128 162 80 163 Q32 162 26 142 Z" fill="#f9a8d4" opacity="0.6" />
+          <ellipse cx="80" cy="143" rx="54" ry="13" fill="#fff1f2" />
         </g>
 
-        <!-- Washroom Tub -->
+        <!-- Washroom Bubble Tub -->
         <g class="b-washroom-tub" opacity="${showTub ? 1 : 0}">
-          <ellipse cx="80" cy="153" rx="54" ry="12" fill="#bae6fd" opacity="0.55" />
           <path d="M32 126 Q32 154 80 154 Q128 154 128 126 Z" fill="#ffffff" stroke="#7dd3fc" stroke-width="2.6" />
           <ellipse cx="80" cy="126" rx="48" ry="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2" />
           <circle cx="44" cy="123" r="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
           <circle cx="57" cy="120" r="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
           <circle cx="104" cy="122" r="9" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
-          <circle cx="116" cy="125" r="7" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
         </g>
 
         <ellipse class="b-shadow" cx="80" cy="157" rx="42" ry="8" fill="rgba(190, 24, 93, 0.14)" />
 
-        <!-- Fairy Wings (behind dress if selected) -->
+        <!-- Fairy Wings -->
         ${acc === "wings" ? `
-          <g class="fairy-wings" opacity="0.88">
-            <path d="M55 88 C20 62, 12 88, 35 106 C18 116, 30 132, 54 114 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.6" />
-            <path d="M105 88 C140 62, 148 88, 125 106 C142 116, 130 132, 106 114 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.6" />
-          </g>
-        ` : ""}
+          <g class="fairy-wings" opacity="0.9">
+            <path d="M55 88 C18 58, 10 88, 35 106 C18 118, 30 134, 54 114 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.6" />
+            <path d="M105 88 C142 58, 150 88, 125 106 C142 118, 130 134, 106 114 Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="1.6" />
+          </g>` : ""}
 
-        <!-- Fluffy Tail -->
-        <g class="b-tail">
-          <circle cx="34" cy="124" r="12" fill="url(#furB_${uid})" stroke="${fur.shade}" stroke-width="1.8" />
-          <circle cx="31" cy="120" r="6" fill="#ffffff" opacity="0.65" />
-        </g>
+        <!-- Back Anime Hair (behind head & dress) -->
+        ${renderBackHairSVG(hairStyle, hc, uid)}
 
-        <!-- Shoes -->
-        ${renderShoesSVG(shoe, fur.shade)}
+        <!-- Shoes + Socks -->
+        ${renderShoesSVG(shoe)}
 
-        <!-- Princess Ballgown -->
-        <g class="princess-gown">
-          <path d="M48 94 Q80 86 112 94 L132 142 Q80 156 28 142 Z" fill="${gown.tulle}" stroke="${gown.bow}" stroke-width="1.5" opacity="0.93" />
-          <path d="M27 140 Q36 149 45 141 Q54 150 63 142 Q72 151 80 142 Q88 151 97 142 Q106 150 115 141 Q124 149 133 140 L127 132 L33 132 Z" fill="${gown.trim}" stroke="${gown.tulle}" stroke-width="1.4" />
-          <path d="M56 91 Q80 96 104 91 L126 136 Q80 148 34 136 Z" fill="url(#gown_${uid})" stroke="${gown.bow}" stroke-width="1.8" stroke-linejoin="round" />
-          <path d="M56 93 Q68 118 80 107 Q92 118 104 93" fill="#ffffff" opacity="0.28" />
-          <path d="M44 114 Q62 128 80 116 Q98 128 116 114" fill="none" stroke="${gown.trim}" stroke-width="2" stroke-dasharray="3 3" opacity="0.85" />
-          <polygon points="56,120 58,124 62,124 59,127 60,131 56,128 52,131 53,127 50,124 54,124" fill="${gown.gem}" />
-          <polygon points="104,120 106,124 110,124 107,127 108,131 104,128 100,131 101,127 98,124 102,124" fill="${gown.gem}" />
-          <circle cx="80" cy="126" r="2.8" fill="${gown.gem}" />
-          <ellipse cx="48" cy="87" rx="11" ry="9" fill="${gown.tulle}" stroke="${gown.bow}" stroke-width="1.6" />
-          <ellipse cx="112" cy="87" rx="11" ry="9" fill="${gown.tulle}" stroke="${gown.bow}" stroke-width="1.6" />
-          <path d="M57 82 Q80 88 103 82 L104 95 Q80 99 56 95 Z" fill="${gown.dress}" stroke="${gown.bow}" stroke-width="1.6" />
-          ${acc === "pearls" || acc === "wings" ? `
-            <circle cx="67" cy="81" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
-            <circle cx="72" cy="83" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
-            <circle cx="77" cy="84" r="2.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
-            <circle cx="83" cy="84" r="2.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
-            <circle cx="88" cy="83" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
-            <circle cx="93" cy="81" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
-          ` : ""}
-          <path d="M55 94 Q80 100 105 94" fill="none" stroke="${gown.bow}" stroke-width="4" stroke-linecap="round" />
-          <polygon points="80,96 68,89 68,103" fill="${gown.bow}" />
-          <polygon points="80,96 92,89 92,103" fill="${gown.bow}" />
-          <circle cx="80" cy="96" r="3.4" fill="${gown.gem}" stroke="${gown.bow}" stroke-width="1" />
-        </g>
+        <!-- Dress OR Mix-and-Match Top + Skirt -->
+        ${outfitMode === "separates"
+          ? renderSeparatesSVG(cfg.top, cfg.skirt, gown.bow, uid)
+          : `
+            <g class="princess-gown">
+              <path d="M48 94 Q80 86 112 94 L132 142 Q80 156 28 142 Z" fill="${gown.tulle}" stroke="${gown.bow}" stroke-width="1.5" opacity="0.93" />
+              <path d="M27 140 Q36 149 45 141 Q54 150 63 142 Q72 151 80 142 Q88 151 97 142 Q106 150 115 141 Q124 149 133 140 L127 132 L33 132 Z" fill="${gown.trim}" stroke="${gown.tulle}" stroke-width="1.4" />
+              <path d="M56 91 Q80 96 104 91 L126 136 Q80 148 34 136 Z" fill="url(#gown_${uid})" stroke="${gown.bow}" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M56 93 Q68 118 80 107 Q92 118 104 93" fill="#ffffff" opacity="0.28" />
+              <polygon points="56,120 58,124 62,124 59,127 60,131 56,128 52,131 53,127 50,124 54,124" fill="${gown.gem}" />
+              <polygon points="104,120 106,124 110,124 107,127 108,131 104,128 100,131 101,127 98,124 102,124" fill="${gown.gem}" />
+              <ellipse cx="48" cy="87" rx="11" ry="9" fill="${gown.tulle}" stroke="${gown.bow}" stroke-width="1.6" />
+              <ellipse cx="112" cy="87" rx="11" ry="9" fill="${gown.tulle}" stroke="${gown.bow}" stroke-width="1.6" />
+              <path d="M57 82 Q80 88 103 82 L104 95 Q80 99 56 95 Z" fill="${gown.dress}" stroke="${gown.bow}" stroke-width="1.6" />
+              <path d="M55 94 Q80 100 105 94" fill="none" stroke="${gown.bow}" stroke-width="4" stroke-linecap="round" />
+              <polygon points="80,96 68,89 68,103" fill="${gown.bow}" />
+              <polygon points="80,96 92,89 92,103" fill="${gown.bow}" />
+              <circle cx="80" cy="96" r="3.4" fill="${gown.gem}" stroke="${gown.bow}" stroke-width="1" />
+            </g>`
+        }
 
-        <!-- Ears -->
+        <!-- Pearl Necklace -->
+        ${acc === "pearls" || acc === "wings" ? `
+          <g>
+            <circle cx="67" cy="81" r="2.1" fill="#fff" stroke="#cbd5e1" stroke-width="0.7" />
+            <circle cx="72" cy="83" r="2.1" fill="#fff" stroke="#cbd5e1" stroke-width="0.7" />
+            <circle cx="77" cy="84" r="2.2" fill="#fff" stroke="#cbd5e1" stroke-width="0.7" />
+            <circle cx="83" cy="84" r="2.2" fill="#fff" stroke="#cbd5e1" stroke-width="0.7" />
+            <circle cx="88" cy="83" r="2.1" fill="#fff" stroke="#cbd5e1" stroke-width="0.7" />
+            <circle cx="93" cy="81" r="2.1" fill="#fff" stroke="#cbd5e1" stroke-width="0.7" />
+          </g>` : ""}
+
+        <!-- Bunny Ears -->
         <g class="b-ear-left">
-          <path d="M62 48 C50 18, 52 5, 62 6 C71 7, 74 26, 71 48 Z" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="2" />
-          <path d="M62 44 C56 23, 57 12, 62 12 C67 13, 68 25, 67 44 Z" fill="url(#earI_${uid})" />
+          <path d="M60 44 C49 16, 51 4, 61 5 C70 6, 72 24, 69 44 Z" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.9" />
+          <path d="M60 40 C55 21, 56 11, 61 11 C66 12, 67 23, 66 40 Z" fill="url(#earI_${uid})" />
         </g>
         <g class="b-ear-right">
-          <path d="M98 48 C110 18, 108 5, 98 6 C89 7, 86 26, 89 48 Z" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="2" />
-          <path d="M98 44 C104 23, 103 12, 98 12 C93 13, 92 25, 93 44 Z" fill="url(#earI_${uid})" />
-          <g transform="translate(103, 35) rotate(18)">
-            <polygon points="0,0 -10,-6 -10,6" fill="${gown.bow}" />
-            <polygon points="0,0 10,-6 10,6" fill="${gown.bow}" />
-            <circle cx="0" cy="0" r="3" fill="#fff1f2" />
+          <path d="M100 44 C111 16, 109 4, 99 5 C90 6, 88 24, 91 44 Z" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.9" />
+          <path d="M100 40 C105 21, 104 11, 99 11 C94 12, 93 23, 94 40 Z" fill="url(#earI_${uid})" />
+          <g transform="translate(105, 32) rotate(18)">
+            <polygon points="0,0 -9,-5.5 -9,5.5" fill="${gown.bow}" />
+            <polygon points="0,0 9,-5.5 9,5.5" fill="${gown.bow}" />
+            <circle cx="0" cy="0" r="2.8" fill="#fff" />
           </g>
         </g>
 
-        <!-- Head -->
-        <path d="M46 61 C44 43, 60 35, 80 35 C100 35, 116 43, 114 61 C116 74, 104 84, 80 84 C56 84, 44 74, 46 61 Z"
-              fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="2" />
-        <path d="M75 36 Q78 30 81 36 Q84 31 86 36" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.3" stroke-linecap="round" />
+        <!-- Chibi-Anime Face Contour -->
+        <path d="M47 59 C46 40, 61 33, 80 33 C99 33, 114 40, 113 59 C113 76, 98 85, 80 85 C62 85, 47 76, 47 59 Z"
+              fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.9" />
+
+        <!-- Anime Front Bangs & Side Locks -->
+        ${renderFrontBangsSVG(hairStyle, hc, uid)}
 
         <!-- Headpiece -->
         ${renderHeadpieceSVG(headpiece, gown.gem, gown.bow, uid)}
 
         <!-- Grad Cap at 100% -->
         <g class="b-gradcap" opacity="0">
-          <polygon points="80,14 54,23 80,31 106,23" fill="#312e81" stroke="#1e1b4b" stroke-width="1.5" />
-          <rect x="68" y="26" width="24" height="6" rx="2" fill="#312e81" />
-          <line x1="104" y1="23" x2="106" y2="37" stroke="#fbbf24" stroke-width="2.4" />
-          <circle cx="106" cy="38" r="3" fill="#fbbf24" />
+          <polygon points="80,12 54,21 80,29 106,21" fill="#312e81" stroke="#1e1b4b" stroke-width="1.5" />
+          <rect x="68" y="24" width="24" height="6" rx="2" fill="#312e81" />
         </g>
 
-        <!-- Blush -->
-        <ellipse cx="56" cy="68" rx="9" ry="5.5" fill="url(#blush_${uid})" />
-        <ellipse cx="104" cy="68" rx="9" ry="5.5" fill="url(#blush_${uid})" />
+        <!-- Anime Blush Glow + Diagonal Lines -->
+        <ellipse cx="57" cy="69" rx="9.5" ry="5.2" fill="url(#blush_${uid})" />
+        <ellipse cx="103" cy="69" rx="9.5" ry="5.2" fill="url(#blush_${uid})" />
+        <path d="M53 68 L55 71 M56 68 L58 71 M102 68 L104 71 M105 68 L107 71" stroke="#fb7185" stroke-width="1.1" stroke-linecap="round" opacity="0.65" />
 
-        <!-- Glossy Eyes -->
+        <!-- Huge Sparkling Chibi-Anime Eyes -->
         <g class="b-eyes-open">
-          <ellipse cx="66" cy="59" rx="6.2" ry="7.2" fill="url(#iris_${uid})" />
-          <circle cx="64" cy="56" r="2.4" fill="#ffffff" />
-          <circle cx="68.2" cy="61.5" r="1.2" fill="#ffffff" opacity="0.9" />
-          <path d="M59 56 Q61 51 64 52" fill="none" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" />
-          <path d="M58 58 L60 56" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" />
-          <ellipse cx="94" cy="59" rx="6.2" ry="7.2" fill="url(#iris_${uid})" />
-          <circle cx="92" cy="56" r="2.4" fill="#ffffff" />
-          <circle cx="96.2" cy="61.5" r="1.2" fill="#ffffff" opacity="0.9" />
-          <path d="M101 56 Q99 51 96 52" fill="none" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" />
-          <path d="M102 58 L100 56" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" />
+          <!-- Left Eye -->
+          <ellipse cx="66" cy="60" rx="7.2" ry="8.6" fill="url(#animeIris_${uid})" />
+          <ellipse cx="66" cy="64" rx="4.5" ry="2.5" fill="#f9a8d4" opacity="0.55" />
+          <ellipse cx="63.5" cy="56.5" rx="2.9" ry="3.3" fill="#ffffff" />
+          <circle cx="69" cy="64" r="1.4" fill="#ffffff" opacity="0.95" />
+          <path d="M57.5 55 C61 49, 70 49, 73.5 55" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M57 56 L54 53" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" />
+          <!-- Right Eye -->
+          <ellipse cx="94" cy="60" rx="7.2" ry="8.6" fill="url(#animeIris_${uid})" />
+          <ellipse cx="94" cy="64" rx="4.5" ry="2.5" fill="#f9a8d4" opacity="0.55" />
+          <ellipse cx="91.5" cy="56.5" rx="2.9" ry="3.3" fill="#ffffff" />
+          <circle cx="97" cy="64" r="1.4" fill="#ffffff" opacity="0.95" />
+          <path d="M86.5 55 C90 49, 99 49, 102.5 55" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M103 56 L106 53" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" />
         </g>
 
         <g class="b-eyes-happy" opacity="0">
-          <path d="M59 60 Q66 53 73 60" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M87 60 Q94 53 101 60" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M58 60 Q66 52 74 60" fill="none" stroke="#1e1b4b" stroke-width="2.7" stroke-linecap="round" />
+          <path d="M86 60 Q94 52 102 60" fill="none" stroke="#1e1b4b" stroke-width="2.7" stroke-linecap="round" />
         </g>
         <g class="b-eyes-sleep" opacity="0">
-          <path d="M59 59 Q66 64 73 59" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M58 60 L56 62" stroke="#1e1b4b" stroke-width="1.4" stroke-linecap="round" />
-          <path d="M87 59 Q94 64 101 59" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M102 60 L104 62" stroke="#1e1b4b" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M58 60 Q66 65 74 60" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M86 60 Q94 65 102 60" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round" />
         </g>
 
-        <!-- Glasses (either from study milestone OR chosen accessory) -->
         <g class="b-glasses" opacity="${acc === "glasses" ? 1 : 0}">
-          <circle cx="66" cy="59" r="9" fill="none" stroke="#a855f7" stroke-width="1.8" />
-          <circle cx="94" cy="59" r="9" fill="none" stroke="#a855f7" stroke-width="1.8" />
-          <line x1="75" y1="59" x2="85" y2="59" stroke="#a855f7" stroke-width="1.8" />
+          <circle cx="66" cy="60" r="9.5" fill="none" stroke="#a855f7" stroke-width="1.8" />
+          <circle cx="94" cy="60" r="9.5" fill="none" stroke="#a855f7" stroke-width="1.8" />
+          <line x1="75.5" y1="60" x2="84.5" y2="60" stroke="#a855f7" stroke-width="1.8" />
         </g>
 
-        <!-- Muzzle & Nose -->
-        <ellipse cx="75.5" cy="70" rx="5.5" ry="4" fill="${fur.main}" opacity="0.88" />
-        <ellipse cx="84.5" cy="70" rx="5.5" ry="4" fill="${fur.main}" opacity="0.88" />
-        <path d="M76 64 Q80 62 84 64 Q82 68.5 80 68.5 Q78 68.5 76 64 Z" fill="#f472b6" stroke="#db2777" stroke-width="0.8" />
-        <circle cx="78.8" cy="64.8" r="1.1" fill="#ffffff" opacity="0.85" />
-        <path d="M75 72 Q78 75.5 80 70.5 Q82 75.5 85 72" fill="none" stroke="#6b21a8" stroke-width="1.8" stroke-linecap="round" />
-
-        <line x1="40" y1="64" x2="54" y2="66" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
-        <line x1="39" y1="70" x2="54" y2="69" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
-        <line x1="120" y1="64" x2="106" y2="66" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
-        <line x1="121" y1="70" x2="106" y2="69" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
+        <!-- Cute Anime Nose & :3 Smile -->
+        <ellipse cx="80" cy="68" rx="2.1" ry="1.5" fill="#f472b6" />
+        <path d="M75.5 72.5 Q78 75.5 80 71.5 Q82 75.5 84.5 72.5" fill="none" stroke="#6b21a8" stroke-width="1.7" stroke-linecap="round" />
 
         <!-- Paws -->
-        <ellipse cx="55" cy="99" rx="7" ry="5" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.6" />
-        <ellipse cx="105" cy="99" rx="7" ry="5" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.6" />
+        <ellipse cx="55" cy="99" rx="6.5" ry="4.5" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.5" />
+        <ellipse cx="105" cy="99" rx="6.5" ry="4.5" fill="url(#furH_${uid})" stroke="${fur.shade}" stroke-width="1.5" />
 
-        <!-- Held Accessories: Starry Wand or Heart Purse -->
         ${acc === "wand" ? `
-          <g transform="translate(110, 74) rotate(22)">
+          <g transform="translate(111, 74) rotate(22)">
             <line x1="0" y1="0" x2="0" y2="30" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
             <polygon points="0,-10 3,-3 10,-3 4.5,1.5 6.5,8 0,4 -6.5,8 -4.5,1.5 -10,-3 -3,-3" fill="#fde047" stroke="#d97706" stroke-width="1.2" />
-          </g>
-        ` : ""}
+          </g>` : ""}
         ${acc === "purse" ? `
           <g transform="translate(107, 98)">
             <path d="M-4 0 Q2 -9 8 0" fill="none" stroke="#be185d" stroke-width="2" />
             <path d="M-7 1 C-7 -3, 2 -1, 2 3 C2 -1, 11 -3, 11 1 C11 8, 2 14, 2 14 C2 14, -7 8, -7 1 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.4" />
-          </g>
-        ` : ""}
+          </g>` : ""}
       </svg>
     `;
   }
 
   function refreshMamaSprite() {
     if (!spriteEl) return;
-    spriteEl.innerHTML = renderBunnySVG(state.outfit, 122, 134, "mama");
+    spriteEl.innerHTML = renderBunnySVG(state.outfit, 124, 136, "mama");
   }
 
   function applyOutfit(outfit) {
@@ -433,7 +532,7 @@
         b.el.classList.add("is-sleeping");
         b.el.classList.remove("is-hopping");
       }
-      say("Sweet princess dreams... Zzz 💤", 3200);
+      say("Sweet anime princess dreams... Zzz 💤", 3200);
     } else {
       for (const b of state.babies) b.el.classList.remove("is-sleeping");
       celebrate("Good morning! Refreshed & ready! ☀️👑");
@@ -463,7 +562,10 @@
       return true;
     });
 
-    const shoeChoices = (window.PROB_DATA && window.PROB_DATA.wardrobe.shoes) || [];
+    const w = window.PROB_DATA ? window.PROB_DATA.wardrobe : null;
+    const shoeChoices = w ? w.shoes : [];
+    const hairStyleChoices = ["twintails", "waves", "hime", "braids", "bob"];
+    const hairColorChoices = w ? w.hairColors : [];
     const headChoices = ["tiara", "rosecrown", "coquette", "sakura", "starcrown", "sleepbow"];
 
     unlockedList.forEach((item, idx) => {
@@ -474,14 +576,17 @@
       el.title = `Princess ${item.baby.name} (${item.baby.frockName}) — Click to pet!`;
 
       const babyCfg = {
+        outfitMode: "dress",
         fur: { main: item.baby.furMain, mid: item.baby.furMain, shade: item.baby.furShade, ear: "#f9a8d4" },
+        hairStyle: hairStyleChoices[idx % hairStyleChoices.length],
+        hairColor: hairColorChoices[idx % hairColorChoices.length] || state.outfit.hairColor,
         gown: item.baby,
         shoe: shoeChoices[idx % shoeChoices.length] || { color: item.baby.shoeColor, accent: "#fff", sole: item.baby.bow, style: "bow" },
         headpiece: headChoices[idx % headChoices.length],
         accessory: idx % 2 === 0 ? "pearls" : "wings"
       };
 
-      el.innerHTML = `<div class="bunny-sprite">${renderBunnySVG(babyCfg, 82, 90, item.id)}</div><div class="baby-name-tag">👑 ${item.baby.name}</div>`;
+      el.innerHTML = `<div class="bunny-sprite">${renderBunnySVG(babyCfg, 84, 92, item.id)}</div><div class="baby-name-tag">👑 ${item.baby.name}</div>`;
 
       const offset = (state.babies.length % 2 === 0 ? -1 : 1) * (50 + state.babies.length * 16);
       const pos = clampPosition(state.x + offset, state.y + 34, 88, 98);
@@ -615,9 +720,10 @@
     bunnyEl.style.left = `${state.x}px`;
     bunnyEl.style.top = `${state.y}px`;
 
-    state.babies.forEach((b, idx) => {
+    state.babies.forEach((b) => {
       if (!state.sleeping) {
         if (state.mode === "follow" || state.mode === "corner") {
+          const idx = state.babies.indexOf(b);
           const spacing = 56 + idx * 42;
           const side = bunnyEl.classList.contains("facing-left") ? 1 : -1;
           const rowY = state.y + 38 + (idx % 2 === 0 ? 4 : -6);
@@ -708,6 +814,6 @@
     getRandomQuote: () => QUOTES[Math.floor(Math.random() * QUOTES.length)]
   };
 
-  setTimeout(() => say("Open 🏰 Bunny Palace to play in rooms & pick shoes/gowns! 👑", 4000), 650);
+  setTimeout(() => say("Open 🏰 Bunny Palace for Anime Hair, Tops, Skirts & Shoes! 👑", 4000), 650);
   requestAnimationFrame(tick);
 })();

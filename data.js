@@ -22,6 +22,36 @@ window.PROB_DATA = {
   ],
 
   wardrobe: {
+    hairStyles: [
+      { id: "waves", name: "Princess Waves", emoji: "🌊" },
+      { id: "twintails", name: "Idol Twin Tails", emoji: "🎀" },
+      { id: "hime", name: "Hime Cut Curls", emoji: "🌸" },
+      { id: "braids", name: "Braided Crown", emoji: "✨" },
+      { id: "bob", name: "Fluffy Chibi Bob", emoji: "💫" },
+      { id: "classic", name: "No Hair (Bunny)", emoji: "🐰" }
+    ],
+    hairColors: [
+      { id: "sakura", name: "Sakura Pink", main: "#f9a8d4", mid: "#f472b6", dark: "#be185d", shine: "#fdf2f8" },
+      { id: "lavender", name: "Lilac Silk", main: "#ddd6fe", mid: "#a78bfa", dark: "#6d28d9", shine: "#faf5ff" },
+      { id: "blonde", name: "Honey Blonde", main: "#fef08a", mid: "#fbbf24", dark: "#b45309", shine: "#fffbeb" },
+      { id: "cocoa", name: "Chestnut Cocoa", main: "#d6b49c", mid: "#9a6b4c", dark: "#5c3a24", shine: "#fdf6f0" },
+      { id: "midnight", name: "Midnight Blue", main: "#818cf8", mid: "#312e81", dark: "#1e1b4b", shine: "#e0e7ff" },
+      { id: "silver", name: "Moon Silver", main: "#f1f5f9", mid: "#cbd5e1", dark: "#64748b", shine: "#ffffff" }
+    ],
+    tops: [
+      { id: "corset", name: "Sweetheart Corset", emoji: "👚", main: "#f472b6", dark: "#be185d", trim: "#fff1f2" },
+      { id: "sailor", name: "Anime Sailor Blouse", emoji: "🎀", main: "#ffffff", dark: "#3b82f6", trim: "#dbeafe" },
+      { id: "cardigan", name: "Puff Knit Cardigan", emoji: "🧶", main: "#ddd6fe", dark: "#7c3aed", trim: "#faf5ff" },
+      { id: "lace", name: "Lace Princess Top", emoji: "🌸", main: "#ffe4e6", dark: "#e11d48", trim: "#ffffff" },
+      { id: "hoodie", name: "Cozy Bunny Hoodie", emoji: "🐰", main: "#fef3c7", dark: "#d97706", trim: "#fffbeb" }
+    ],
+    skirts: [
+      { id: "tutu", name: "Tiered Tulle Tutu", emoji: "🩰", main: "#f472b6", dark: "#db2777", tulle: "#fbcfe8", style: "tutu" },
+      { id: "pleated", name: "Pleated Anime Skirt", emoji: "🎀", main: "#60a5fa", dark: "#1d4ed8", tulle: "#dbeafe", style: "pleated" },
+      { id: "ruffle", name: "Ruffled Mini Skirt", emoji: "💜", main: "#a78bfa", dark: "#6d28d9", tulle: "#ede9fe", style: "ruffle" },
+      { id: "ball", name: "Long Princess Skirt", emoji: "👑", main: "#fbbf24", dark: "#b45309", tulle: "#fef08a", style: "ball" },
+      { id: "polka", name: "Polka Dot Skirt", emoji: "🍓", main: "#fb7185", dark: "#be123c", tulle: "#ffe4e6", style: "polka" }
+    ],
     furColors: [
       { id: "snow", name: "Snow Pearl", main: "#ffffff", mid: "#fff8fb", shade: "#efe2f2", ear: "#f9a8d4" },
       { id: "vanilla", name: "Cream Vanilla", main: "#fffdf5", mid: "#fef6e4", shade: "#eddcc4", ear: "#fda4af" },
