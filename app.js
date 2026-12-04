@@ -4,6 +4,8 @@
 
   let state = loadState();
   let activeTab = "tutorials";
+  let activeRoom = "closet"; // 'kitchen' | 'washroom' | 'bedroom' | 'closet'
+  let roomBathActive = false;
   let activeFilter = "all";
   let searchQuery = "";
   let displayedOverallPct = 0;
@@ -25,6 +27,13 @@
           sleep: Number(parsed.sleep ?? 88),
           sleeping: Boolean(parsed.sleeping || false),
           frockIdx: Number(parsed.frockIdx || 0),
+          outfit: parsed.outfit || {
+            furId: "snow",
+            gownId: "rose",
+            shoeId: "glass",
+            headpiece: "tiara",
+            accessory: "pearls"
+          },
           focusSessions: Number(parsed.focusSessions || 0)
         };
       }
@@ -39,8 +48,32 @@
       sleep: 88,
       sleeping: false,
       frockIdx: 0,
+      outfit: {
+        furId: "snow",
+        gownId: "rose",
+        shoeId: "glass",
+        headpiece: "tiara",
+        accessory: "pearls"
+      },
       focusSessions: 0
     };
+  }
+
+  function getResolvedOutfit() {
+    const w = DATA.wardrobe;
+    return {
+      fur: w.furColors.find((x) => x.id === state.outfit.furId) || w.furColors[0],
+      gown: w.gowns.find((x) => x.id === state.outfit.gownId) || w.gowns[0],
+      shoe: w.shoes.find((x) => x.id === state.outfit.shoeId) || w.shoes[0],
+      headpiece: state.outfit.headpiece || "tiara",
+      accessory: state.outfit.accessory || "pearls"
+    };
+  }
+
+  function syncOutfitToBunny() {
+    if (window.BunnyCompanion) {
+      window.BunnyCompanion.applyOutfit(getResolvedOutfit());
+    }
   }
 
   function saveState() {
@@ -345,9 +378,10 @@
   function renderActiveTab(justCheckedId = null) {
     const container = document.getElementById("main-content");
     const filterBar = document.getElementById("filter-bar");
-    filterBar.style.display = activeTab === "quiz" ? "none" : "flex";
+    filterBar.style.display = activeTab === "quiz" || activeTab === "palace" ? "none" : "flex";
 
     if (activeTab === "tutorials") renderTutorialsView(container, justCheckedId);
+    else if (activeTab === "palace") renderPalaceView(container);
     else if (activeTab === "plan") renderPlanView(container, justCheckedId);
     else if (activeTab === "syllabus") renderSyllabusView(container, justCheckedId);
     else if (activeTab === "pdfs") renderPdfsView(container, justCheckedId);
@@ -355,6 +389,234 @@
     else if (activeTab === "quiz") renderQuizView(container);
 
     renderMathIn(container);
+  }
+
+  function renderRoomBackdropSVG(room) {
+    if (room === "kitchen") {
+      return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
+        <rect x="35" y="24" width="130" height="110" rx="65" fill="#bae6fd" stroke="#f59e0b" stroke-width="5" />
+        <line x1="100" y1="24" x2="100" y2="134" stroke="#fff" stroke-width="3" />
+        <line x1="35" y1="84" x2="165" y2="84" stroke="#fff" stroke-width="3" />
+        <rect x="410" y="34" width="150" height="80" rx="14" fill="#fffbeb" stroke="#fbbf24" stroke-width="3" />
+        <circle cx="445" cy="74" r="16" fill="#fda4af" /><circle cx="485" cy="74" r="16" fill="#a78bfa" /><circle cx="525" cy="74" r="16" fill="#34d399" />
+        <ellipse cx="300" cy="318" rx="215" ry="38" fill="#ffffff" stroke="#f472b6" stroke-width="3" />
+        <path d="M120 315 Q300 355 480 315" fill="none" stroke="#fbcfe8" stroke-width="6" stroke-dasharray="10 8" />
+      </svg>`;
+    }
+    if (room === "washroom") {
+      return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
+        <ellipse cx="115" cy="110" rx="58" ry="74" fill="#e0f2fe" stroke="#f9a8d4" stroke-width="6" />
+        <ellipse cx="115" cy="110" rx="46" ry="62" fill="#f0f9ff" opacity="0.8" />
+        <rect x="430" y="160" width="115" height="65" rx="22" fill="#ffffff" stroke="#7dd3fc" stroke-width="4" />
+        <circle cx="487" cy="148" r="18" fill="#fde047" stroke="#f59e0b" stroke-width="2" />
+        <ellipse cx="300" cy="325" rx="200" ry="32" fill="#e0f2fe" opacity="0.7" />
+      </svg>`;
+    }
+    if (room === "bedroom") {
+      const night = state.sleeping;
+      return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
+        <rect x="235" y="18" width="130" height="115" rx="65" fill="${night ? "#0f172a" : "#dbeafe"}" stroke="#f9a8d4" stroke-width="5" />
+        ${night ? `<circle cx="310" cy="60" r="18" fill="#fef08a" /><circle cx="270" cy="52" r="2.5" fill="#fff" /><circle cx="340" cy="84" r="2.5" fill="#fff" />` : `<circle cx="300" cy="64" r="20" fill="#fde047" />`}
+        <!-- Canopy Bed Headboard & Curtains -->
+        <path d="M135 280 L135 120 Q300 85 465 120 L465 280 Z" fill="${night ? "#4c1d95" : "#fbcfe8"}" opacity="0.55" />
+        <rect x="145" y="230" width="310" height="90" rx="26" fill="#fff1f2" stroke="#f472b6" stroke-width="4" />
+        <ellipse cx="220" cy="240" rx="46" ry="18" fill="#ffffff" stroke="#f9a8d4" stroke-width="2" />
+        <ellipse cx="380" cy="240" rx="46" ry="18" fill="#ffffff" stroke="#f9a8d4" stroke-width="2" />
+      </svg>`;
+    }
+    // Dressing Room / Closet
+    return `<svg viewBox="0 0 600 380" preserveAspectRatio="none" width="100%" height="100%">
+      <ellipse cx="300" cy="145" rx="95" ry="120" fill="#fff1f2" stroke="#fbbf24" stroke-width="7" />
+      <ellipse cx="300" cy="145" rx="83" ry="108" fill="rgba(224,242,254,0.45)" />
+      <rect x="30" y="65" width="110" height="170" rx="14" fill="#ffffff" stroke="#f9a8d4" stroke-width="3" />
+      <line x1="42" y1="90" x2="128" y2="90" stroke="#fbbf24" stroke-width="4" />
+      <path d="M60 95 L45 160 L75 160 Z" fill="#f472b6" /><path d="M98 95 L83 160 L113 160 Z" fill="#a78bfa" />
+      <rect x="460" y="65" width="110" height="170" rx="14" fill="#ffffff" stroke="#f9a8d4" stroke-width="3" />
+      <line x1="472" y1="130" x2="558" y2="130" stroke="#f9a8d4" stroke-width="3" />
+      <line x1="472" y1="185" x2="558" y2="185" stroke="#f9a8d4" stroke-width="3" />
+      <text x="480" y="118" font-size="24">👠</text><text x="518" y="118" font-size="24">🩰</text>
+      <text x="480" y="174" font-size="24">👑</text><text x="518" y="174" font-size="24">👜</text>
+    </svg>`;
+  }
+
+  function renderPalaceView(container) {
+    const outfit = getResolvedOutfit();
+    const unlockedTuts = getUnlockedTutorials();
+    const shoeChoices = DATA.wardrobe.shoes;
+    const headChoices = ["tiara", "rosecrown", "coquette", "sakura", "starcrown", "sleepbow"];
+
+    const mamaCfg = {
+      ...outfit,
+      showBed: activeRoom === "bedroom" && state.sleeping,
+      showTub: activeRoom === "washroom" && roomBathActive
+    };
+
+    const mamaSVG = window.BunnyCompanion
+      ? window.BunnyCompanion.renderBunnySVG(mamaCfg, 200, 218, "palace_mama")
+      : "";
+
+    const babiesHtml = unlockedTuts
+      .map((tut, idx) => {
+        const babyCfg = {
+          fur: { main: tut.baby.furMain, mid: tut.baby.furMain, shade: tut.baby.furShade, ear: "#f9a8d4" },
+          gown: tut.baby,
+          shoe: shoeChoices[idx % shoeChoices.length],
+          headpiece: headChoices[idx % headChoices.length],
+          accessory: idx % 2 === 0 ? "pearls" : "wings"
+        };
+        const svg = window.BunnyCompanion ? window.BunnyCompanion.renderBunnySVG(babyCfg, 84, 92, `palace_${tut.id}`) : "";
+        return `<div class="palace-baby-mini" data-palace-baby="${tut.baby.name}">${svg}<span>👑 ${tut.baby.name}</span></div>`;
+      })
+      .join("");
+
+    let controlsHtml = "";
+    let roomTitle = "";
+    if (activeRoom === "kitchen") {
+      roomTitle = "🍓 Royal Dining Kitchen";
+      controlsHtml = DATA.snacks
+        .map((s) => `<button class="room-action-btn" data-palace-snack="${s.id}">${s.emoji} Feed ${s.name.split(" ")[1] || s.name}</button>`)
+        .join("") + `<button class="room-action-btn" data-palace-action="vitamins">💊 Give Vitamins</button>`;
+    } else if (activeRoom === "washroom") {
+      roomTitle = "🛁 Porcelain Washroom & Spa";
+      controlsHtml = `
+        <button class="room-action-btn" data-palace-action="potty">🚽 Use Bunny Washroom</button>
+        <button class="room-action-btn" data-palace-action="bath">🫧 Bubble Bath Scrub</button>
+        <button class="room-action-btn" data-palace-action="dry">✨ Sparkle Dry & Perfume</button>
+      `;
+    } else if (activeRoom === "bedroom") {
+      roomTitle = state.sleeping ? "🌙 Cozy Bedroom (Sleeping Zzz)" : "🛏️ Royal Canopy Bedroom";
+      controlsHtml = `
+        <button class="room-action-btn" data-palace-action="toggle-sleep">${state.sleeping ? "☀️ Lights On & Wake Up" : "🌙 Lights Off & Sleep (Zzz)"}</button>
+        <button class="room-action-btn" data-palace-action="story">📖 Read Probability Bedtime Story</button>
+      `;
+    } else {
+      roomTitle = `👗 Dressing Room • ${outfit.gown.name}`;
+      controlsHtml = `
+        <button class="room-action-btn" data-palace-action="randomize">🎲 Randomize Royal Look!</button>
+        <button class="room-action-btn" data-palace-action="twirl">✨ Princess Twirl!</button>
+      `;
+    }
+
+    const w = DATA.wardrobe;
+    const closetHtml = `
+      <aside class="closet-panel">
+        <div class="closet-head">
+          <h3>👗 Princess Boutique & Shoes</h3>
+          <span class="meta-chip fire">${unlockedTuts.length}/9 Babies</span>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">👗 Princess Ballgowns (6)</div>
+          <div class="closet-options-grid">
+            ${w.gowns
+              .map(
+                (g) => `
+              <button class="closet-item-btn ${state.outfit.gownId === g.id ? "selected" : ""}" data-pick-gown="${g.id}">
+                <span class="closet-swatch" style="background:linear-gradient(135deg,${g.tulle},${g.dress})"></span>
+                <span>${g.name.replace(" Ballgown", "").replace(" Gown", "")}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">👠 Princess Shoes (6)</div>
+          <div class="closet-options-grid">
+            ${w.shoes
+              .map(
+                (s) => `
+              <button class="closet-item-btn ${state.outfit.shoeId === s.id ? "selected" : ""}" data-pick-shoe="${s.id}">
+                <span style="font-size:1.15rem">${s.emoji}</span>
+                <span>${s.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">👑 Tiaras &amp; Bows (6)</div>
+          <div class="closet-options-grid">
+            ${w.headpieces
+              .map(
+                (h) => `
+              <button class="closet-item-btn ${state.outfit.headpiece === h.id ? "selected" : ""}" data-pick-head="${h.id}">
+                <span style="font-size:1.15rem">${h.emoji}</span>
+                <span>${h.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">🧚‍♀️ Wings, Wands &amp; Accessories (6)</div>
+          <div class="closet-options-grid">
+            ${w.accessories
+              .map(
+                (a) => `
+              <button class="closet-item-btn ${state.outfit.accessory === a.id ? "selected" : ""}" data-pick-acc="${a.id}">
+                <span style="font-size:1.15rem">${a.emoji}</span>
+                <span>${a.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <div class="closet-cat-title">🎨 Mochi's Fur Color (5)</div>
+          <div class="closet-options-grid">
+            ${w.furColors
+              .map(
+                (f) => `
+              <button class="closet-item-btn ${state.outfit.furId === f.id ? "selected" : ""}" data-pick-fur="${f.id}">
+                <span class="closet-swatch" style="background:${f.mid};border-color:${f.shade}"></span>
+                <span>${f.name}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      </aside>
+    `;
+
+    container.innerHTML = `
+      <section class="palace-shell">
+        <div class="palace-room-tabs">
+          <button class="room-tab-btn ${activeRoom === "closet" ? "active" : ""}" data-room="closet">👗 Dressing Room &amp; Shoes</button>
+          <button class="room-tab-btn ${activeRoom === "kitchen" ? "active" : ""}" data-room="kitchen">🍓 Dining Kitchen</button>
+          <button class="room-tab-btn ${activeRoom === "washroom" ? "active" : ""}" data-room="washroom">🛁 Washroom &amp; Spa</button>
+          <button class="room-tab-btn ${activeRoom === "bedroom" ? "active" : ""}" data-room="bedroom">🛏️ Princess Bedroom</button>
+        </div>
+
+        <div class="palace-grid">
+          <div class="room-stage room-${activeRoom} ${activeRoom === "bedroom" && state.sleeping ? "lights-off" : ""}">
+            <div class="room-bg-art">${renderRoomBackdropSVG(activeRoom)}</div>
+            <div class="room-top-hud">
+              <span class="room-title-badge">${roomTitle}</span>
+              <span class="room-title-badge">❤️ ${state.health}% • 🍓 ${state.hunger}% • 🫧 ${state.washroom}% • 😴 ${state.sleep}%</span>
+            </div>
+
+            <div class="room-characters-stage">
+              <div class="palace-mama-wrap ${state.sleeping ? "is-sleeping" : ""} ${roomBathActive ? "is-washroom" : ""}" id="palace-mama-stage" title="Click Princess Mochi!">
+                ${mamaSVG}
+              </div>
+              ${
+                unlockedTuts.length > 0
+                  ? `<div class="palace-babies-cluster">${babiesHtml}</div>`
+                  : `<div class="room-title-badge" style="font-size:0.78rem;">🥚 Complete any 1 Tutorial to bring a multi-colored Princess Baby Bunny into the rooms!</div>`
+              }
+            </div>
+
+            <div class="room-controls-tray">${controlsHtml}</div>
+          </div>
+
+          ${closetHtml}
+        </div>
+      </section>
+    `;
   }
 
   function renderTutorialsView(container, justCheckedId) {
@@ -872,18 +1134,30 @@
     state.sleeping = false;
     state.washroom = 100;
     state.health = clampCare(state.health + 6);
+    roomBathActive = true;
     saveState();
     updateCareUI();
+    if (activeTab === "palace") renderActiveTab();
     if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(false);
+    setTimeout(() => {
+      roomBathActive = false;
+      if (activeTab === "palace") renderActiveTab();
+    }, 3400);
   });
 
   document.getElementById("bath-btn").addEventListener("click", () => {
     state.sleeping = false;
     state.washroom = 100;
     state.health = clampCare(state.health + 12);
+    roomBathActive = true;
     saveState();
     updateCareUI();
+    if (activeTab === "palace") renderActiveTab();
     if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(true);
+    setTimeout(() => {
+      roomBathActive = false;
+      if (activeTab === "palace") renderActiveTab();
+    }, 3400);
   });
 
   document.getElementById("vitamin-btn").addEventListener("click", (e) => {
@@ -899,7 +1173,17 @@
     state.sleeping = !state.sleeping;
     saveState();
     updateCareUI();
+    if (activeTab === "palace") renderActiveTab();
     if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(state.sleeping);
+  });
+
+  document.getElementById("palace-jump-btn").addEventListener("click", () => {
+    activeTab = "palace";
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === "palace");
+    });
+    renderActiveTab();
+    document.getElementById("main-content").scrollIntoView({ behavior: "smooth" });
   });
 
   // Gentle real-time wellness loop (every 12s)
@@ -924,12 +1208,14 @@
   }, 12000);
 
   document.getElementById("cycle-frock-btn").addEventListener("click", () => {
-    state.frockIdx = (state.frockIdx + 1) % DATA.frockThemes.length;
+    const gowns = DATA.wardrobe.gowns;
+    const idx = (gowns.findIndex((g) => g.id === state.outfit.gownId) + 1) % gowns.length;
+    state.outfit.gownId = gowns[idx].id;
     saveState();
-    const theme = DATA.frockThemes[state.frockIdx];
+    syncOutfitToBunny();
+    if (activeTab === "palace") renderActiveTab();
     if (window.BunnyCompanion) {
-      window.BunnyCompanion.setFrockTheme(theme);
-      window.BunnyCompanion.celebrate(`👑 Mochi changed into ${theme.name}! ✨`);
+      window.BunnyCompanion.celebrate(`👑 Mochi changed into ${gowns[idx].name}! ✨`);
     }
   });
 
@@ -962,6 +1248,136 @@
 
   // Main Content Click Delegation
   document.getElementById("main-content").addEventListener("click", (e) => {
+    // Palace Room Switching & Dress-Up Controls
+    const roomBtn = e.target.closest("[data-room]");
+    if (roomBtn) {
+      activeRoom = roomBtn.getAttribute("data-room");
+      renderActiveTab();
+      return;
+    }
+
+    const pickGown = e.target.closest("[data-pick-gown]");
+    if (pickGown) {
+      state.outfit.gownId = pickGown.getAttribute("data-pick-gown");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("👗 Gorgeous new princess ballgown! ✨");
+      return;
+    }
+
+    const pickShoe = e.target.closest("[data-pick-shoe]");
+    if (pickShoe) {
+      state.outfit.shoeId = pickShoe.getAttribute("data-pick-shoe");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("👠 Cute princess shoes equipped! 💕");
+      return;
+    }
+
+    const pickHead = e.target.closest("[data-pick-head]");
+    if (pickHead) {
+      state.outfit.headpiece = pickHead.getAttribute("data-pick-head");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate("👑 Royal headpiece sparkles! ✨");
+      return;
+    }
+
+    const pickAcc = e.target.closest("[data-pick-acc]");
+    if (pickAcc) {
+      state.outfit.accessory = pickAcc.getAttribute("data-pick-acc");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      return;
+    }
+
+    const pickFur = e.target.closest("[data-pick-fur]");
+    if (pickFur) {
+      state.outfit.furId = pickFur.getAttribute("data-pick-fur");
+      saveState();
+      syncOutfitToBunny();
+      renderActiveTab();
+      return;
+    }
+
+    const palaceSnack = e.target.closest("[data-palace-snack]");
+    if (palaceSnack) {
+      const snack = DATA.snacks.find((x) => x.id === palaceSnack.getAttribute("data-palace-snack"));
+      if (snack) {
+        state.sleeping = false;
+        state.hunger = clampCare(state.hunger + snack.hunger);
+        state.health = clampCare(state.health + snack.health);
+        state.washroom = clampCare(state.washroom - 6);
+        state.bonusCarrots += 1;
+        saveState();
+        updateDashboard(false);
+        renderActiveTab();
+        if (window.BunnyCompanion) window.BunnyCompanion.feedSnack(snack, e.clientX, e.clientY);
+      }
+      return;
+    }
+
+    const palaceAction = e.target.closest("[data-palace-action]");
+    if (palaceAction) {
+      const act = palaceAction.getAttribute("data-palace-action");
+      if (act === "potty" || act === "bath") {
+        state.sleeping = false;
+        state.washroom = 100;
+        state.health = clampCare(state.health + (act === "bath" ? 12 : 6));
+        roomBathActive = true;
+        saveState();
+        updateCareUI();
+        renderActiveTab();
+        if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(act === "bath");
+        setTimeout(() => { roomBathActive = false; if (activeTab === "palace") renderActiveTab(); }, 3400);
+      } else if (act === "dry") {
+        spawnPopText(e.clientX, e.clientY - 12, "✨ Fresh & Sparkly!");
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("Blow-dried fluffy fur & rose perfume! 🌸✨");
+      } else if (act === "vitamins") {
+        state.health = 100;
+        saveState();
+        updateCareUI();
+        renderActiveTab();
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("💊 Health 100%! ❤️");
+      } else if (act === "toggle-sleep") {
+        state.sleeping = !state.sleeping;
+        saveState();
+        updateCareUI();
+        renderActiveTab();
+        if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(state.sleeping);
+      } else if (act === "story") {
+        if (window.BunnyCompanion) window.BunnyCompanion.say("Once upon a time, ∫ f(x)dx always equaled 1... Zzz 📖✨", 3600);
+      } else if (act === "randomize") {
+        const w = DATA.wardrobe;
+        state.outfit = {
+          furId: w.furColors[Math.floor(Math.random() * w.furColors.length)].id,
+          gownId: w.gowns[Math.floor(Math.random() * w.gowns.length)].id,
+          shoeId: w.shoes[Math.floor(Math.random() * w.shoes.length)].id,
+          headpiece: w.headpieces[Math.floor(Math.random() * w.headpieces.length)].id,
+          accessory: w.accessories[Math.floor(Math.random() * w.accessories.length)].id
+        };
+        saveState();
+        syncOutfitToBunny();
+        renderActiveTab();
+        launchConfetti(45, e.clientX, e.clientY);
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("✨ Ta-da! Brand new Royal Makeover! 👑");
+      } else if (act === "twirl") {
+        launchConfetti(40, e.clientX, e.clientY);
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("💃 Spin twirl! Looking fabulous! 🎀");
+      }
+      return;
+    }
+
+    if (e.target.closest("#palace-mama-stage")) {
+      launchConfetti(24, e.clientX, e.clientY);
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate(window.BunnyCompanion.getRandomQuote());
+      return;
+    }
+
     const focusTutBtn = e.target.closest("[data-focus-tut]");
     if (focusTutBtn) {
       e.stopPropagation();
@@ -1144,6 +1560,7 @@
       sleep: 88,
       sleeping: false,
       frockIdx: state.frockIdx,
+      outfit: state.outfit,
       focusSessions: 0
     };
     lastMilestone = 0;
@@ -1176,9 +1593,9 @@
   knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
   renderPantry();
   renderFocusTimer();
-  if (window.BunnyCompanion) {
-    window.BunnyCompanion.setFrockTheme(DATA.frockThemes[state.frockIdx % DATA.frockThemes.length]);
-    if (state.sleeping) window.BunnyCompanion.setSleeping(true);
+  syncOutfitToBunny();
+  if (window.BunnyCompanion && state.sleeping) {
+    window.BunnyCompanion.setSleeping(true);
   }
   updateDashboard(false);
   renderActiveTab();

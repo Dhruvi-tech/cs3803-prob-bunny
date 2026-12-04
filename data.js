@@ -13,11 +13,55 @@ window.PROB_DATA = {
   },
 
   snacks: [
-    { id: "carrot", emoji: "🥕", name: "Honey Carrot", hunger: 18, health: 6, mood: "Nom nom! Sweet honey carrot!" },
-    { id: "strawberry", emoji: "🍓", name: "Glazed Berry", hunger: 22, health: 8, mood: "Berrylicious princess snack! 💕" },
-    { id: "lettuce", emoji: "🥬", name: "Dewy Greens", hunger: 14, health: 12, mood: "So fresh & healthy! 🌿" },
-    { id: "cupcake", emoji: "🧁", name: "Royal Cupcake", hunger: 28, health: 4, mood: "Sweet fairy boost! ✨" }
+    { id: "carrot", emoji: "🥕", name: "Honey Carrot", hunger: 16, health: 7, mood: "Nom nom! Sweet honey carrot!" },
+    { id: "strawberry", emoji: "🍓", name: "Glazed Berry", hunger: 20, health: 8, mood: "Berrylicious princess snack! 💕" },
+    { id: "lettuce", emoji: "🥬", name: "Dewy Greens", hunger: 14, health: 14, mood: "So fresh & healthy! 🌿" },
+    { id: "cupcake", emoji: "🧁", name: "Royal Cupcake", hunger: 25, health: 4, mood: "Sweet fairy boost! ✨" },
+    { id: "boba", emoji: "🧋", name: "Brown Sugar Boba", hunger: 22, health: 5, mood: "Sip sip hooray! 🧋💕" },
+    { id: "cake", emoji: "🍰", name: "Berry Shortcake", hunger: 30, health: 6, mood: "Royal patisserie perfection! 🍰" }
   ],
+
+  wardrobe: {
+    furColors: [
+      { id: "snow", name: "Snow Pearl", main: "#ffffff", mid: "#fff8fb", shade: "#efe2f2", ear: "#f9a8d4" },
+      { id: "vanilla", name: "Cream Vanilla", main: "#fffdf5", mid: "#fef6e4", shade: "#eddcc4", ear: "#fda4af" },
+      { id: "blush", name: "Sakura Blush", main: "#fff5f8", mid: "#ffe4ee", shade: "#f6c6d8", ear: "#f472b6" },
+      { id: "lavender", name: "Lilac Mist", main: "#faf5ff", mid: "#f3e8ff", shade: "#dec8f5", ear: "#f9a8d4" },
+      { id: "caramel", name: "Honey Latte", main: "#fff7ed", mid: "#fde6cc", shade: "#e6bfa0", ear: "#fda4af" }
+    ],
+    gowns: [
+      { id: "rose", name: "Rose Quartz Ballgown", emoji: "🌸", dress: "#f472b6", dressDark: "#db2777", tulle: "#fbcfe8", trim: "#fff1f2", bow: "#be185d", gem: "#fde047" },
+      { id: "lilac", name: "Lilac Fairy Gown", emoji: "💜", dress: "#a78bfa", dressDark: "#7c3aed", tulle: "#ddd6fe", trim: "#f5f3ff", bow: "#6d28d9", gem: "#f9a8d4" },
+      { id: "sky", name: "Cinderella Sky Gown", emoji: "🩵", dress: "#60a5fa", dressDark: "#2563eb", tulle: "#bfdbfe", trim: "#eff6ff", bow: "#1d4ed8", gem: "#fef08a" },
+      { id: "mint", name: "Enchanted Mint Gown", emoji: "🌿", dress: "#34d399", dressDark: "#059669", tulle: "#a7f3d0", trim: "#ecfdf5", bow: "#047857", gem: "#fbcfe8" },
+      { id: "gold", name: "Belle Golden Gown", emoji: "✨", dress: "#fbbf24", dressDark: "#d97706", tulle: "#fef08a", trim: "#fffbeb", bow: "#b45309", gem: "#f43f5e" },
+      { id: "midnight", name: "Starry Midnight Gown", emoji: "🌙", dress: "#6366f1", dressDark: "#312e81", tulle: "#c7d2fe", trim: "#eef2ff", bow: "#4338ca", gem: "#fde047" }
+    ],
+    shoes: [
+      { id: "glass", name: "Glass Slippers", emoji: "👠", color: "#bae6fd", accent: "#e0f2fe", sole: "#38bdf8", style: "heel" },
+      { id: "ballet", name: "Pink Ballet Pointe", emoji: "🩰", color: "#f472b6", accent: "#fbcfe8", sole: "#db2777", style: "ribbon" },
+      { id: "goldheels", name: "Golden Royal Heels", emoji: "👑", color: "#fbbf24", accent: "#fef08a", sole: "#b45309", style: "heel" },
+      { id: "maryjane", name: "Lilac Mary Janes", emoji: "💜", color: "#a78bfa", accent: "#ede9fe", sole: "#6d28d9", style: "strap" },
+      { id: "ruby", name: "Ruby Bow Flats", emoji: "🎀", color: "#fb7185", accent: "#ffe4e6", sole: "#be123c", style: "bow" },
+      { id: "fluffy", name: "Fluffy Bunny Slippers", emoji: "🐇", color: "#ffffff", accent: "#fbcfe8", sole: "#f472b6", style: "fluff" }
+    ],
+    headpieces: [
+      { id: "tiara", name: "Diamond Tiara", emoji: "👑" },
+      { id: "rosecrown", name: "Rose Pearl Crown", emoji: "🌹" },
+      { id: "coquette", name: "Giant Coquette Bow", emoji: "🎀" },
+      { id: "sakura", name: "Sakura Flower Halo", emoji: "🌸" },
+      { id: "starcrown", name: "Starlight Crown", emoji: "🌟" },
+      { id: "sleepbow", name: "Velvet Bow Band", emoji: "💜" }
+    ],
+    accessories: [
+      { id: "pearls", name: "Pearl Necklace", emoji: "📿" },
+      { id: "wings", name: "Fairy Wings", emoji: "🧚‍♀️" },
+      { id: "wand", name: "Starry Fairy Wand", emoji: "🪄" },
+      { id: "purse", name: "Heart Handbag", emoji: "👜" },
+      { id: "glasses", name: "Smart Glasses", emoji: "🤓" },
+      { id: "none", name: "Minimal Royal", emoji: "✨" }
+    ]
+  },
 
   frockThemes: [
     { name: "Rose Quartz Princess", dress: "#f472b6", dressDark: "#db2777", tulle: "#fbcfe8", trim: "#fff1f2", bow: "#be185d", gem: "#fde047" },
@@ -41,6 +85,9 @@ window.PROB_DATA = {
       baby: {
         name: "Boba",
         frockName: "Rose Quartz Princess Ballgown",
+        furMain: "#fff5f8",
+        furShade: "#f7cadb",
+        shoeColor: "#be185d",
         dress: "#f472b6",
         dressDark: "#db2777",
         tulle: "#fbcfe8",
@@ -103,6 +150,9 @@ window.PROB_DATA = {
       baby: {
         name: "Lulu",
         frockName: "Lilac Fairy Princess Gown",
+        furMain: "#faf5ff",
+        furShade: "#dec7f7",
+        shoeColor: "#6d28d9",
         dress: "#a78bfa",
         dressDark: "#7c3aed",
         tulle: "#ddd6fe",
@@ -165,6 +215,9 @@ window.PROB_DATA = {
       baby: {
         name: "Mimi",
         frockName: "Enchanted Mint Princess Gown",
+        furMain: "#fffcf2",
+        furShade: "#edd7b9",
+        shoeColor: "#047857",
         dress: "#34d399",
         dressDark: "#059669",
         tulle: "#a7f3d0",
@@ -227,6 +280,9 @@ window.PROB_DATA = {
       baby: {
         name: "Pip",
         frockName: "Crimson Rose Princess Gown",
+        furMain: "#fff8f1",
+        furShade: "#f0c9a8",
+        shoeColor: "#be123c",
         dress: "#fb7185",
         dressDark: "#e11d48",
         tulle: "#fecdd3",
@@ -279,6 +335,9 @@ window.PROB_DATA = {
       baby: {
         name: "Clover",
         frockName: "Cinderella Sky Ballgown",
+        furMain: "#f4f9ff",
+        furShade: "#cfe2f7",
+        shoeColor: "#1d4ed8",
         dress: "#60a5fa",
         dressDark: "#2563eb",
         tulle: "#bfdbfe",
@@ -331,6 +390,9 @@ window.PROB_DATA = {
       baby: {
         name: "Coco",
         frockName: "Belle Golden Ballgown",
+        furMain: "#fff7ed",
+        furShade: "#e6bfa0",
+        shoeColor: "#b45309",
         dress: "#fbbf24",
         dressDark: "#d97706",
         tulle: "#fef08a",
@@ -373,6 +435,9 @@ window.PROB_DATA = {
       baby: {
         name: "Pudding",
         frockName: "Peach Sunset Princess Gown",
+        furMain: "#fffaf0",
+        furShade: "#f5d0b5",
+        shoeColor: "#c2410c",
         dress: "#fb923c",
         dressDark: "#ea580c",
         tulle: "#fed7aa",
@@ -425,6 +490,9 @@ window.PROB_DATA = {
       baby: {
         name: "Daisy",
         frockName: "Sapphire Pearl Princess Gown",
+        furMain: "#ffffff",
+        furShade: "#e8dff2",
+        shoeColor: "#3730a3",
         dress: "#818cf8",
         dressDark: "#4f46e5",
         tulle: "#c7d2fe",
@@ -477,6 +545,9 @@ window.PROB_DATA = {
       baby: {
         name: "Princess",
         frockName: "Royal Empress Tiara Gown",
+        furMain: "#fff8fc",
+        furShade: "#f4d2e6",
+        shoeColor: "#92400e",
         dress: "#f59e0b",
         dressDark: "#b45309",
         tulle: "#fde68a",
