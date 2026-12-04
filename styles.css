@@ -546,11 +546,13 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
 
 /* Sleeping State */
 .roaming-bunny.is-sleeping .b-sleep-bed,
-.baby-bunny.is-sleeping .b-sleep-bed { opacity: 1; }
+.baby-bunny.is-sleeping .b-sleep-bed,
+.palace-mama-wrap.is-sleeping .b-sleep-bed { opacity: 1; }
 .roaming-bunny.is-sleeping .b-eyes-open,
 .baby-bunny.is-sleeping .b-eyes-open { opacity: 0; }
 .roaming-bunny.is-sleeping .b-eyes-sleep,
-.baby-bunny.is-sleeping .b-eyes-sleep { opacity: 1; }
+.baby-bunny.is-sleeping .b-eyes-sleep,
+.palace-mama-wrap.is-sleeping .b-eyes-sleep { opacity: 1; }
 .roaming-bunny.is-sleeping .bunny-sprite,
 .baby-bunny.is-sleeping .bunny-sprite { animation: sleepBreathe 2.6s ease-in-out infinite; }
 @keyframes sleepBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.03) translateY(-1px); } }

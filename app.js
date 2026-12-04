@@ -14,11 +14,11 @@
 
   const DEFAULT_OUTFIT = {
     outfitMode: "dress",
-    furId: "snow",
-    hairStyle: "waves",
+    furId: "natural",
+    hairStyle: "classic",
     hairColorId: "sakura",
     gownId: "rose",
-    topId: "sailor",
+    topId: "corset",
     skirtId: "pleated",
     shoeId: "glass",
     headpiece: "tiara",
@@ -65,7 +65,7 @@
     return {
       outfitMode: state.outfit.outfitMode || "dress",
       fur: w.furColors.find((x) => x.id === state.outfit.furId) || w.furColors[0],
-      hairStyle: state.outfit.hairStyle || "waves",
+      hairStyle: state.outfit.hairStyle || "classic",
       hairColor: w.hairColors.find((x) => x.id === state.outfit.hairColorId) || w.hairColors[0],
       gown: w.gowns.find((x) => x.id === state.outfit.gownId) || w.gowns[0],
       top: w.tops.find((x) => x.id === state.outfit.topId) || w.tops[0],
@@ -384,6 +384,9 @@
   function renderActiveTab(justCheckedId = null) {
     const container = document.getElementById("main-content");
     const filterBar = document.getElementById("filter-bar");
+    const prevClosetScroll = document.querySelector(".closet-panel")
+      ? document.querySelector(".closet-panel").scrollTop
+      : 0;
     filterBar.style.display = activeTab === "quiz" || activeTab === "palace" ? "none" : "flex";
 
     if (activeTab === "tutorials") renderTutorialsView(container, justCheckedId);
@@ -394,6 +397,11 @@
     else if (activeTab === "formulas") renderFormulasView(container);
     else if (activeTab === "quiz") renderQuizView(container);
 
+    if (activeTab === "palace" && prevClosetScroll > 0) {
+      const nextCloset = document.querySelector(".closet-panel");
+      if (nextCloset) nextCloset.scrollTop = prevClosetScroll;
+    }
+
     renderMathIn(container);
   }
 
@@ -402,7 +410,7 @@
     const unlockedTuts = getUnlockedTutorials();
     const w = DATA.wardrobe;
     const shoeChoices = w.shoes;
-    const hairStyleChoices = ["twintails", "waves", "hime", "braids", "bob"];
+    const hairStyleChoices = ["classic", "twintails", "waves", "classic", "hime"];
     const hairColorChoices = w.hairColors;
     const headChoices = ["tiara", "rosecrown", "coquette", "sakura", "starcrown", "sleepbow"];
 
@@ -413,14 +421,14 @@
     };
 
     const mamaSVG = window.BunnyCompanion
-      ? window.BunnyCompanion.renderBunnySVG(mamaCfg, 200, 218, "palace_mama")
+      ? window.BunnyCompanion.renderBunnySVG(mamaCfg, 220, 226, "palace_mama")
       : "";
 
     const babiesHtml = unlockedTuts
       .map((tut, idx) => {
         const babyCfg = {
           outfitMode: "dress",
-          fur: { main: tut.baby.furMain, mid: tut.baby.furMain, shade: tut.baby.furShade, ear: "#f9a8d4" },
+          fur: w.furColors[idx % w.furColors.length] || { id: "blush", tint: tut.baby.furMain },
           hairStyle: hairStyleChoices[idx % hairStyleChoices.length],
           hairColor: hairColorChoices[idx % hairColorChoices.length] || outfit.hairColor,
           gown: tut.baby,
@@ -428,7 +436,7 @@
           headpiece: headChoices[idx % headChoices.length],
           accessory: idx % 2 === 0 ? "pearls" : "wings"
         };
-        const svg = window.BunnyCompanion ? window.BunnyCompanion.renderBunnySVG(babyCfg, 84, 92, `palace_${tut.id}`) : "";
+        const svg = window.BunnyCompanion ? window.BunnyCompanion.renderBunnySVG(babyCfg, 92, 95, `palace_${tut.id}`) : "";
         return `<div class="palace-baby-mini" data-palace-baby="${tut.baby.name}">${svg}<span>👑 ${tut.baby.name}</span></div>`;
       })
       .join("");
@@ -597,7 +605,7 @@
         </div>
 
         <div>
-          <div class="closet-cat-title">🎨 Mochi's Fur Color (5)</div>
+          <div class="closet-cat-title">🎨 Mochi's Fur Color (${w.furColors.length})</div>
           <div class="closet-options-grid">
             ${w.furColors
               .map(
@@ -1466,6 +1474,14 @@
       return;
     }
 
+    const palaceBabyEl = e.target.closest("[data-palace-baby]");
+    if (palaceBabyEl) {
+      const babyName = palaceBabyEl.getAttribute("data-palace-baby");
+      launchConfetti(18, e.clientX, e.clientY);
+      if (window.BunnyCompanion) window.BunnyCompanion.celebrate(`🎀 Princess ${babyName} twirls happily! ✨`);
+      return;
+    }
+
     const focusTutBtn = e.target.closest("[data-focus-tut]");
     if (focusTutBtn) {
       e.stopPropagation();
@@ -1687,6 +1703,10 @@
   }
   updateDashboard(false);
   renderActiveTab();
+
+  window.addEventListener("bunny-assets-ready", () => {
+    if (activeTab === "palace") renderActiveTab();
+  });
 
   window.addEventListener("load", () => {
     renderMathIn(document.body);
