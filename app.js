@@ -2,16 +2,6 @@
   const STORAGE_KEY = "cs3803_pookie_bunny_v2";
   const DATA = window.PROB_DATA;
 
-  let state = loadState();
-  let activeTab = "tutorials";
-  let activeRoom = "closet"; // 'kitchen' | 'washroom' | 'bedroom' | 'closet'
-  let roomBathActive = false;
-  let activeFilter = "all";
-  let searchQuery = "";
-  let displayedOverallPct = 0;
-  let lastMilestone = 0;
-  let knownUnlockedTutIds = new Set();
-
   const DEFAULT_OUTFIT = {
     outfitMode: "dress",
     furId: "natural",
@@ -24,6 +14,16 @@
     headpiece: "tiara",
     accessory: "pearls"
   };
+
+  let state = loadState();
+  let activeTab = "tutorials";
+  let activeRoom = "closet"; // 'kitchen' | 'washroom' | 'bedroom' | 'closet'
+  let roomBathActive = false;
+  let activeFilter = "all";
+  let searchQuery = "";
+  let displayedOverallPct = 0;
+  let lastMilestone = 0;
+  let knownUnlockedTutIds = new Set();
 
   function loadState() {
     try {
