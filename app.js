@@ -1,27 +1,38 @@
 (function () {
-  const STORAGE_KEY = "cs3803_bunny_tracker_v1";
+  const STORAGE_KEY = "cs3803_pookie_bunny_v2";
   const DATA = window.PROB_DATA;
 
   let state = loadState();
-  let activeTab = "plan";
+  let activeTab = "tutorials";
   let activeFilter = "all";
   let searchQuery = "";
   let displayedOverallPct = 0;
   let lastMilestone = 0;
+  let knownUnlockedTutIds = new Set();
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("cs3803_bunny_tracker_v1");
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
           done: parsed.done || {},
           quizSolved: parsed.quizSolved || {},
-          bonusCarrots: Number(parsed.bonusCarrots || 0)
+          bonusCarrots: Number(parsed.bonusCarrots || 0),
+          bellyJoy: Number(parsed.bellyJoy ?? 65),
+          frockIdx: Number(parsed.frockIdx || 0),
+          focusSessions: Number(parsed.focusSessions || 0)
         };
       }
     } catch (_) {}
-    return { done: {}, quizSolved: {}, bonusCarrots: 0 };
+    return {
+      done: {},
+      quizSolved: {},
+      bonusCarrots: 0,
+      bellyJoy: 65,
+      frockIdx: 0,
+      focusSessions: 0
+    };
   }
 
   function saveState() {
@@ -44,10 +55,10 @@
   window.addEventListener("resize", resizeCanvas);
 
   function launchConfetti(count = 65, originX = window.innerWidth / 2, originY = window.innerHeight * 0.35) {
-    const colors = ["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#a855f7"];
+    const colors = ["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#f472b6"];
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 8;
+      const speed = 3 + Math.random() * 8.5;
       particles.push({
         x: originX,
         y: originY,
@@ -72,11 +83,10 @@
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.22; // gravity
+      p.vy += 0.22;
       p.vx *= 0.99;
       p.rot += p.vRot;
       p.life -= 0.015;
-
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.translate(p.x, p.y);
@@ -85,9 +95,8 @@
       ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
       ctx.restore();
     }
-    if (particles.length > 0) {
-      requestAnimationFrame(stepConfetti);
-    } else {
+    if (particles.length > 0) requestAnimationFrame(stepConfetti);
+    else {
       animRunning = false;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
@@ -114,12 +123,27 @@
     });
   }
 
-  // Compute All Progress Metrics
+  function getUnlockedTutorials() {
+    return DATA.tutorials.filter((tut) => tut.items.every((it) => state.done[it.id]));
+  }
+
+  function showBabyToast(tut) {
+    const toast = document.getElementById("baby-toast");
+    document.getElementById("baby-toast-title").textContent = `🎀 New Baby Bunny Born: ${tut.baby.name}!`;
+    document.getElementById("baby-toast-sub").textContent = `${tut.num} 100% complete! ${tut.baby.name} joined in her ${tut.baby.frockName}!`;
+    toast.hidden = false;
+    setTimeout(() => {
+      toast.hidden = true;
+    }, 4600);
+  }
+
   function getMetrics() {
+    const tutItems = DATA.tutorials.flatMap((t) => t.items);
+    const tutItemsDone = tutItems.filter((i) => state.done[i.id]).length;
+    const unlockedTuts = getUnlockedTutorials();
+
     const planTopics = DATA.days.flatMap((d) => d.topics);
     const planDone = planTopics.filter((t) => state.done[t.id]).length;
-    const planMinutesTotal = planTopics.reduce((s, t) => s + t.minutes, 0);
-    const planMinutesDone = planTopics.filter((t) => state.done[t.id]).reduce((s, t) => s + t.minutes, 0);
 
     const syllabusTopics = DATA.modules.flatMap((m) => m.subtopics);
     const syllabusDone = syllabusTopics.filter((s) => state.done[s.id]).length;
@@ -127,19 +151,18 @@
     const filesTotal = DATA.filesChecklist.length;
     const filesDone = DATA.filesChecklist.filter((f) => state.done[f.id]).length;
 
-    const totalItems = planTopics.length + syllabusTopics.length + filesTotal;
-    const totalDone = planDone + syllabusDone + filesDone;
+    const totalItems = tutItems.length + planTopics.length + syllabusTopics.length + filesTotal;
+    const totalDone = tutItemsDone + planDone + syllabusDone + filesDone;
     const overallPct = totalItems ? Math.round((totalDone / totalItems) * 100) : 0;
 
-    const carrots = totalDone + state.bonusCarrots;
-
     return {
+      tutCompletedCount: unlockedTuts.length,
+      tutTotalCount: DATA.tutorials.length,
+      tutPct: Math.round((unlockedTuts.length / DATA.tutorials.length) * 100),
+      unlockedTuts,
       planDone,
       planTotal: planTopics.length,
       planPct: planTopics.length ? Math.round((planDone / planTopics.length) * 100) : 0,
-      hoursDone: (planMinutesDone / 60).toFixed(1),
-      hoursTotal: (planMinutesTotal / 60).toFixed(1),
-      hoursPct: planMinutesTotal ? Math.round((planMinutesDone / planMinutesTotal) * 100) : 0,
       syllabusDone,
       syllabusTotal: syllabusTopics.length,
       syllabusPct: syllabusTopics.length ? Math.round((syllabusDone / syllabusTopics.length) * 100) : 0,
@@ -149,23 +172,45 @@
       totalDone,
       totalItems,
       overallPct,
-      carrots
+      treats: totalDone + state.bonusCarrots
     };
   }
 
   function getBunnyLevel(pct) {
-    if (pct >= 100) return { emoji: "🎓", label: "Level 6: SEE Master Bunny!" };
-    if (pct >= 75) return { emoji: "🦸‍♀️", label: "Level 5: Hero Cape Bunny" };
-    if (pct >= 50) return { emoji: "🌟", label: "Level 4: Super Star Bunny" };
-    if (pct >= 25) return { emoji: "🤓", label: "Level 3: Smart Glasses Bunny" };
-    if (pct >= 1) return { emoji: "✏️", label: "Level 2: Hopping Study Bunny" };
-    return { emoji: "🐰", label: "Level 1: Cozy Bunny" };
+    if (pct >= 100) return { emoji: "🎓", label: "Level 6: Graduated Pookie Queen!" };
+    if (pct >= 75) return { emoji: "🦸‍♀️", label: "Level 5: Hero Cape Pookie" };
+    if (pct >= 50) return { emoji: "🌟", label: "Level 4: Star Princess Mochi" };
+    if (pct >= 25) return { emoji: "🤓", label: "Level 3: Smart Glasses Pookie" };
+    if (pct >= 1) return { emoji: "🎀", label: "Level 2: Hopping Pookie Mochi" };
+    return { emoji: "🐰", label: "Level 1: Pookie Mochi" };
+  }
+
+  function renderNursery(unlockedTuts) {
+    const unlockedIds = new Set(unlockedTuts.map((t) => t.id));
+    const row = document.getElementById("nursery-row");
+    row.innerHTML = DATA.tutorials
+      .map((tut) => {
+        const isUnlocked = unlockedIds.has(tut.id);
+        return `
+          <div class="nursery-slot ${isUnlocked ? "unlocked" : "locked"}" title="${
+          isUnlocked
+            ? `${tut.baby.name} (${tut.baby.frockName}) — Unlocked!`
+            : `Complete ${tut.num} to hatch ${tut.baby.name} (${tut.baby.frockName})`
+        }">
+            <span class="slot-icon">${isUnlocked ? "🐇🎀" : "🥚"}</span>
+            <span>${isUnlocked ? tut.baby.name : tut.num.replace("Tutorial ", "Tut ")}</span>
+            <span style="font-size:0.56rem;opacity:0.85;">${isUnlocked ? "Pookie!" : "Locked"}</span>
+          </div>
+        `;
+      })
+      .join("");
+    document.getElementById("nursery-sub").textContent = `${unlockedTuts.length}/${DATA.tutorials.length} roaming`;
+    document.getElementById("baby-counter-pill").textContent = `🍼 ${unlockedTuts.length} / ${DATA.tutorials.length} Baby Bunnies`;
   }
 
   function updateDashboard(triggerEffects = false) {
     const m = getMetrics();
 
-    // Animate percentage counter smoothly
     const pctEl = document.getElementById("overall-pct");
     const startPct = displayedOverallPct;
     const endPct = m.overallPct;
@@ -173,19 +218,19 @@
     function stepNum(now) {
       const p = Math.min(1, (now - startTime) / 500);
       const eased = 1 - Math.pow(1 - p, 3);
-      const val = Math.round(startPct + (endPct - startPct) * eased);
-      pctEl.textContent = `${val}%`;
+      pctEl.textContent = `${Math.round(startPct + (endPct - startPct) * eased)}%`;
       if (p < 1) requestAnimationFrame(stepNum);
       else displayedOverallPct = endPct;
     }
     requestAnimationFrame(stepNum);
 
-    // SVG Ring Dashoffset (r=58 => circumference = 2*pi*58 = 364.42)
     const circ = 364.42;
-    const circle = document.getElementById("main-ring-circle");
-    circle.style.strokeDashoffset = `${circ - (circ * m.overallPct) / 100}`;
-
+    document.getElementById("main-ring-circle").style.strokeDashoffset = `${circ - (circ * m.overallPct) / 100}`;
     document.getElementById("overall-fraction").textContent = `${m.totalDone} / ${m.totalItems} checkpoints`;
+
+    document.getElementById("tut-stat").textContent = `${m.tutCompletedCount} / ${m.tutTotalCount}`;
+    document.getElementById("tut-bar").style.width = `${m.tutPct}%`;
+
     document.getElementById("plan-stat").textContent = `${m.planDone} / ${m.planTotal}`;
     document.getElementById("plan-bar").style.width = `${m.planPct}%`;
 
@@ -195,54 +240,49 @@
     document.getElementById("pdfs-stat").textContent = `${m.filesDone} / ${m.filesTotal}`;
     document.getElementById("pdfs-bar").style.width = `${m.filesPct}%`;
 
-    document.getElementById("hours-stat").textContent = `${m.hoursDone}h / ${m.hoursTotal}h`;
-    document.getElementById("hours-bar").style.width = `${m.hoursPct}%`;
-
-    // Meadow track
     document.getElementById("meadow-fill").style.width = `${m.overallPct}%`;
-    document.getElementById("track-runner").style.left = `${Math.min(98, Math.max(2, m.overallPct))}%`;
-    document.getElementById("carrot-count").textContent = `🥕 ${m.carrots} Carrots Earned`;
+    document.getElementById("track-runner").style.left = `${Math.min(97, Math.max(3, m.overallPct))}%`;
+    document.getElementById("carrot-count").textContent = `🥕 ${m.treats} Treats • 💖 Joy ${state.bellyJoy}%`;
 
-    // Bunny Level
+    document.getElementById("belly-pct").textContent = `${state.bellyJoy}%`;
+    document.getElementById("belly-fill").style.width = `${state.bellyJoy}%`;
+
     const lvl = getBunnyLevel(m.overallPct);
     document.getElementById("bunny-level-emoji").textContent = lvl.emoji;
     document.getElementById("bunny-level-text").textContent = lvl.label;
+
+    renderNursery(m.unlockedTuts);
+
+    // Check newly unlocked baby bunnies!
+    const currentUnlockedIds = new Set(m.unlockedTuts.map((t) => t.id));
+    if (triggerEffects) {
+      for (const tut of m.unlockedTuts) {
+        if (!knownUnlockedTutIds.has(tut.id)) {
+          showBabyToast(tut);
+          launchConfetti(110);
+          if (window.BunnyCompanion) {
+            window.BunnyCompanion.celebrate(`🎀 Baby ${tut.baby.name} hatched in her ${tut.baby.frockName}!`);
+          }
+          break;
+        }
+      }
+    }
+    knownUnlockedTutIds = currentUnlockedIds;
+
     if (window.BunnyCompanion) {
       window.BunnyCompanion.updateLevelVisuals(m.overallPct);
+      window.BunnyCompanion.syncBabies(m.unlockedTuts);
     }
 
-    // Module quick bars
-    const modBarsEl = document.getElementById("module-bars");
-    modBarsEl.innerHTML = DATA.modules
-      .map((mod) => {
-        const done = mod.subtopics.filter((s) => state.done[s.id]).length;
-        const pct = Math.round((done / mod.subtopics.length) * 100);
-        return `
-          <div class="mod-pill">
-            <div class="mod-pill-top">
-              <span>Mod ${mod.num}</span>
-              <span style="color:${mod.color}">${pct}%</span>
-            </div>
-            <div class="mod-pill-bar">
-              <div class="mod-pill-fill" style="width:${pct}%;background:${mod.color}"></div>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    // Milestone celebrations
     if (triggerEffects) {
       const milestones = [25, 50, 75, 100];
       for (const ms of milestones) {
         if (m.overallPct >= ms && lastMilestone < ms) {
           launchConfetti(ms === 100 ? 150 : 85);
           if (window.BunnyCompanion) {
-            const msg =
-              ms === 100
-                ? "100% DONE!! SEE EXAM READY! 🎓🏆"
-                : `Woohoo! ${ms}% Complete! Keep hopping! 🌟`;
-            window.BunnyCompanion.celebrate(msg);
+            window.BunnyCompanion.celebrate(
+              ms === 100 ? "100% DONE!! SEE EXAM READY! 🎓🏆" : `Woohoo! ${ms}% Complete! Keep hopping! 🌟`
+            );
           }
           break;
         }
@@ -257,18 +297,15 @@
     el.textContent = text;
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
-    el.style.color = "#ea580c";
+    el.style.color = "#db2777";
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 1100);
   }
 
   function toggleItem(id, clickEvent, labelForBunny) {
     const becomingDone = !state.done[id];
-    if (becomingDone) {
-      state.done[id] = true;
-    } else {
-      delete state.done[id];
-    }
+    if (becomingDone) state.done[id] = true;
+    else delete state.done[id];
     saveState();
 
     if (becomingDone && clickEvent) {
@@ -277,9 +314,7 @@
       spawnPopText(cx - 12, cy - 16, "+1 🥕");
       launchConfetti(18, cx, cy);
       if (window.BunnyCompanion) {
-        window.BunnyCompanion.celebrate(
-          labelForBunny ? `Yay! Finished "${labelForBunny.slice(0, 28)}..."! 🥕` : undefined
-        );
+        window.BunnyCompanion.celebrate(labelForBunny ? `Yay! Finished "${labelForBunny.slice(0, 26)}..." 🎀` : undefined);
       }
     }
 
@@ -291,7 +326,6 @@
     if (activeFilter === "todo" && isDone) return false;
     if (activeFilter === "done" && !isDone) return false;
     if (activeFilter === "highyield" && !item.highYield && !item.gap) return false;
-
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
       const hay = `${item.title || item.name || ""} ${item.notes || item.note || item.desc || ""} ${item.tag || ""} ${item.source || ""}`.toLowerCase();
@@ -306,13 +340,95 @@
     const filterBar = document.getElementById("filter-bar");
     filterBar.style.display = activeTab === "quiz" ? "none" : "flex";
 
-    if (activeTab === "plan") renderPlanView(container, justCheckedId);
+    if (activeTab === "tutorials") renderTutorialsView(container, justCheckedId);
+    else if (activeTab === "plan") renderPlanView(container, justCheckedId);
     else if (activeTab === "syllabus") renderSyllabusView(container, justCheckedId);
     else if (activeTab === "pdfs") renderPdfsView(container, justCheckedId);
     else if (activeTab === "formulas") renderFormulasView(container);
     else if (activeTab === "quiz") renderQuizView(container);
 
     renderMathIn(container);
+  }
+
+  function renderTutorialsView(container, justCheckedId) {
+    const html = DATA.tutorials
+      .map((tut) => {
+        const doneCount = tut.items.filter((i) => state.done[i.id]).length;
+        const pct = Math.round((doneCount / tut.items.length) * 100);
+        const unlocked = pct === 100;
+        const visibleItems = tut.items.filter((i) => matchesFilter(i, !!state.done[i.id]));
+        if (visibleItems.length === 0 && (searchQuery || activeFilter !== "all")) return "";
+
+        return `
+          <section class="day-card">
+            <div class="day-header">
+              <div class="day-badge-group">
+                <div class="day-pill" style="background:${tut.color}">
+                  <span class="d-date">${tut.num}</span>
+                  <span class="d-time">${tut.dayTag.split("•")[0].trim()}</span>
+                </div>
+                <div class="day-title-wrap">
+                  <h2>${tut.title}</h2>
+                  <p>${tut.dayTag} • Planned: <strong>${tut.plannedStatus}</strong></p>
+                </div>
+              </div>
+              <div class="day-progress-area">
+                <button class="focus-tut-btn" data-focus-tut="${tut.id}">⏱ Focus ${tut.focusMinutes}m</button>
+                <span class="day-pct-badge" style="color:${tut.color}">${doneCount}/${tut.items.length} (${pct}%)</span>
+                <button class="day-complete-btn" data-toggle-tut="${tut.id}">
+                  ${unlocked ? "✅ Completed" : "Mark Tut Done"}
+                </button>
+              </div>
+            </div>
+
+            <div class="day-bar-wrap">
+              <div class="day-bar-fill" style="width:${pct}%;background:${tut.color}"></div>
+            </div>
+
+            <div class="baby-reward-banner ${unlocked ? "unlocked" : ""}">
+              <span>${
+                unlocked
+                  ? `🎉 Unlocked! Baby Bunny <strong>${tut.baby.name}</strong> is roaming in her <strong>${tut.baby.frockName}</strong>! 🎀`
+                  : `🍼 Complete ${tut.num} (100%) to hatch Baby Bunny <strong>${tut.baby.name}</strong> in a <strong>${tut.baby.frockName}</strong>!`
+              }</span>
+              <span>${unlocked ? "🐇🎀 Roaming!" : "🥚 Waiting..."}</span>
+            </div>
+
+            <div class="pdf-chip-row">
+              ${tut.pdfs.map((p) => `<span class="pdf-chip">📄 ${p}</span>`).join("")}
+            </div>
+
+            <div class="topics-list">
+              ${visibleItems
+                .map((item) => {
+                  const isDone = !!state.done[item.id];
+                  const popClass = justCheckedId === item.id && isDone ? "just-checked" : "";
+                  return `
+                    <div class="topic-item ${isDone ? "is-done" : ""} ${popClass}" data-toggle-id="${item.id}" data-title="${escapeHtml(item.title)}">
+                      <div class="topic-left">
+                        <div class="custom-check">${isDone ? "✓" : ""}</div>
+                        <div class="topic-body">
+                          <div class="topic-title">${item.title}</div>
+                          <div class="topic-meta">
+                            <span class="meta-chip">⏱ ${item.minutes} min</span>
+                            <span class="meta-chip">${item.tag}</span>
+                            ${item.highYield ? '<span class="meta-chip fire">🔥 High-Yield</span>' : ""}
+                          </div>
+                          <div class="topic-formula-preview"><span data-latex="${escapeHtml(item.formula)}"></span></div>
+                        </div>
+                      </div>
+                      <button class="inspect-btn" data-inspect-tut="${item.id}">📐 Formula & Example</button>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+      })
+      .join("");
+
+    container.innerHTML = `<div class="section-stack">${html || emptyStateHtml()}</div>`;
   }
 
   function renderPlanView(container, justCheckedId) {
@@ -338,28 +454,15 @@
               </div>
               <div class="day-progress-area">
                 <span class="day-pct-badge" style="color:${day.color}">${doneCount}/${day.topics.length} (${pct}%)</span>
-                <button class="day-complete-btn" data-toggle-day="${day.id}">
-                  ${pct === 100 ? "✅ Day Done" : "Mark Day Done"}
-                </button>
+                <button class="day-complete-btn" data-toggle-day="${day.id}">${pct === 100 ? "✅ Day Done" : "Mark Day Done"}</button>
               </div>
             </div>
 
-            <div class="day-bar-wrap">
-              <div class="day-bar-fill" style="width:${pct}%;background:${day.color}"></div>
-            </div>
+            <div class="day-bar-wrap"><div class="day-bar-fill" style="width:${pct}%;background:${day.color}"></div></div>
 
             <div class="pdf-chip-row">
-              ${day.pdfs
-                .map(
-                  (p) => `
-                  <span class="pdf-chip">
-                    📄 ${p.name}
-                    <span class="status-tag status-${p.status}">${p.status}</span>
-                  </span>`
-                )
-                .join("")}
+              ${day.pdfs.map((p) => `<span class="pdf-chip">📄 ${p.name} <span class="status-tag status-${p.status}">${p.status}</span></span>`).join("")}
             </div>
-
             <div class="day-note">💡 ${day.note}</div>
 
             <div class="topics-list">
@@ -421,16 +524,10 @@
               </div>
               <div class="day-progress-area">
                 <span class="day-pct-badge" style="color:${mod.color}">${doneCount}/${mod.subtopics.length} (${pct}%)</span>
-                <button class="day-complete-btn" data-toggle-mod="${mod.id}">
-                  ${pct === 100 ? "✅ Module Done" : "Mark Mod Done"}
-                </button>
+                <button class="day-complete-btn" data-toggle-mod="${mod.id}">${pct === 100 ? "✅ Module Done" : "Mark Mod Done"}</button>
               </div>
             </div>
-
-            <div class="day-bar-wrap">
-              <div class="day-bar-fill" style="width:${pct}%;background:${mod.color}"></div>
-            </div>
-
+            <div class="day-bar-wrap"><div class="day-bar-fill" style="width:${pct}%;background:${mod.color}"></div></div>
             <div class="topics-list">
               ${visible
                 .map((s) => {
@@ -443,7 +540,7 @@
                         <div class="topic-body">
                           <div class="topic-title">${s.name}</div>
                           <div class="topic-meta">
-                            ${s.gap ? '<span class="meta-chip gap">⚠️ Syllabus Gap Topic (Important!)</span>' : '<span class="meta-chip fire">🔥 Covered in Tutorials</span>'}
+                            ${s.gap ? '<span class="meta-chip gap">⚠️ Syllabus Gap Topic</span>' : '<span class="meta-chip fire">🔥 Covered in Tutorials</span>'}
                           </div>
                           <div class="topic-formula-preview"><span data-latex="${escapeHtml(s.formula)}"></span></div>
                           <div style="margin-top:6px;font-size:0.83rem;color:#475569;font-weight:700;">${s.note}</div>
@@ -468,12 +565,12 @@
       matchesFilter({ title: f.name, notes: f.desc, highYield: f.plannedStatus.includes("FULL") }, !!state.done[f.id])
     );
 
-    const html = `
+    container.innerHTML = `
       <section class="day-card">
         <div class="day-header">
           <div class="day-title-wrap">
             <h2>📄 All 17 Study Files, Tutorials & CIE Papers</h2>
-            <p>From your uploaded Probability_Theory.zip + Study Plan Checklist — click each file as you finish it!</p>
+            <p>From your Probability_Theory.zip — organized with their Tutorial & Study Plan mapping!</p>
           </div>
         </div>
         <div class="topics-list">
@@ -502,17 +599,14 @@
         </div>
       </section>
     `;
-
-    container.innerHTML = html;
   }
 
   function renderFormulasView(container) {
-    const cards = DATA.modules
-      .flatMap((mod) =>
-        mod.subtopics
-          .filter((s) => matchesFilter({ title: s.name, notes: s.note, gap: s.gap, highYield: !s.gap }, !!state.done[s.id]))
-          .map((s) => ({ ...s, modColor: mod.color, modNum: mod.num }))
-      );
+    const cards = DATA.modules.flatMap((mod) =>
+      mod.subtopics
+        .filter((s) => matchesFilter({ title: s.name, notes: s.note, gap: s.gap, highYield: !s.gap }, !!state.done[s.id]))
+        .map((s) => ({ ...s, modColor: mod.color, modNum: mod.num }))
+    );
 
     container.innerHTML = `
       <div class="formula-grid">
@@ -542,7 +636,7 @@
         <div class="day-header" style="margin-bottom:0;">
           <div class="day-title-wrap">
             <h2>⚡ CIE 1, CIE 2 & Tutorial Rapid-Fire Practice</h2>
-            <p>Solve questions to earn <strong>+2 🥕</strong> bonus carrots each and test your 5-mark exam readiness! (${solvedCount}/${DATA.practiceQuestions.length} solved)</p>
+            <p>Solve questions to earn <strong>+2 🥕</strong> bonus treats each! (${solvedCount}/${DATA.practiceQuestions.length} solved)</p>
           </div>
         </div>
       </div>
@@ -570,11 +664,7 @@
                     })
                     .join("")}
                 </div>
-                ${
-                  isAnswered
-                    ? `<div class="quiz-solution">✅ <strong>Solution:</strong> ${q.solution}</div>`
-                    : ""
-                }
+                ${isAnswered ? `<div class="quiz-solution">✅ <strong>Solution:</strong> ${q.solution}</div>` : ""}
               </article>
             `;
           })
@@ -595,6 +685,152 @@
       .replace(/"/g, "&quot;");
   }
 
+  // ===================================================
+  // STUDY FOCUS TIMER CONTROLLER
+  // ===================================================
+  const focus = {
+    totalSeconds: 25 * 60,
+    remainingSeconds: 25 * 60,
+    running: false,
+    intervalId: null,
+    soundOn: true,
+    topicLabel: "Ready to focus on CS3803!"
+  };
+
+  function playChime() {
+    if (!focus.soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ac = new AC();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ac.currentTime + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.16, ac.currentTime + i * 0.14 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(ac.currentTime + i * 0.14);
+        osc.stop(ac.currentTime + i * 0.14 + 0.48);
+      });
+    } catch (_) {}
+  }
+
+  function renderFocusTimer() {
+    const mins = Math.floor(focus.remainingSeconds / 60);
+    const secs = focus.remainingSeconds % 60;
+    document.getElementById("focus-clock").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    document.getElementById("focus-topic-label").textContent = focus.topicLabel;
+    document.getElementById("focus-state-tag").textContent = focus.running ? "FOCUSING ✨" : "READY";
+    document.getElementById("focus-start-btn").textContent = focus.running ? "⏸ Pause" : "▶ Start";
+    document.getElementById("focus-panel").classList.toggle("is-running", focus.running);
+    document.getElementById("focus-sessions-pill").textContent = `🌟 ${state.focusSessions} Focus Sessions (+3 🥕/session)`;
+
+    const circ = 314.16;
+    const ratio = focus.totalSeconds > 0 ? focus.remainingSeconds / focus.totalSeconds : 0;
+    document.getElementById("focus-ring-circle").style.strokeDashoffset = `${circ * (1 - ratio)}`;
+  }
+
+  function setFocusDuration(minutes, label) {
+    stopFocus();
+    focus.totalSeconds = minutes * 60;
+    focus.remainingSeconds = minutes * 60;
+    if (label) focus.topicLabel = label;
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.getAttribute("data-mins")) === minutes);
+    });
+    renderFocusTimer();
+  }
+
+  function stopFocus() {
+    focus.running = false;
+    clearInterval(focus.intervalId);
+    focus.intervalId = null;
+    renderFocusTimer();
+  }
+
+  function startFocus() {
+    if (focus.running) {
+      stopFocus();
+      return;
+    }
+    focus.running = true;
+    renderFocusTimer();
+    if (window.BunnyCompanion) window.BunnyCompanion.say(`Focus timer started! You got this! ⏱️`, 2500);
+    focus.intervalId = setInterval(() => {
+      focus.remainingSeconds -= 1;
+      if (focus.remainingSeconds <= 0) {
+        focus.remainingSeconds = 0;
+        stopFocus();
+        playChime();
+        state.focusSessions += 1;
+        state.bonusCarrots += 3;
+        saveState();
+        updateDashboard(false);
+        launchConfetti(90);
+        if (window.BunnyCompanion) {
+          window.BunnyCompanion.celebrate("Focus Session Complete! +3 🥕 Treats! 🎉");
+        }
+        focus.remainingSeconds = focus.totalSeconds;
+      }
+      renderFocusTimer();
+    }, 1000);
+  }
+
+  document.getElementById("focus-start-btn").addEventListener("click", startFocus);
+  document.getElementById("focus-reset-btn").addEventListener("click", () => {
+    stopFocus();
+    focus.remainingSeconds = focus.totalSeconds;
+    renderFocusTimer();
+  });
+  document.getElementById("sound-toggle").addEventListener("click", (e) => {
+    focus.soundOn = !focus.soundOn;
+    e.currentTarget.textContent = focus.soundOn ? "🔔" : "🔕";
+  });
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setFocusDuration(Number(btn.getAttribute("data-mins")), "Ready to focus on CS3803!");
+    });
+  });
+
+  // ===================================================
+  // FEED THE BUNNY PANTRY & FROCK THEME
+  // ===================================================
+  function renderPantry() {
+    const wrap = document.getElementById("snack-buttons");
+    wrap.innerHTML = DATA.snacks
+      .map(
+        (s) => `<button class="snack-btn" data-snack-id="${s.id}" title="Feed ${s.name} (+${s.energy}% Joy)">${s.emoji} ${s.name.split(" ")[1] || s.name}</button>`
+      )
+      .join("");
+  }
+
+  document.getElementById("snack-buttons").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-snack-id]");
+    if (!btn) return;
+    const snack = DATA.snacks.find((s) => s.id === btn.getAttribute("data-snack-id"));
+    if (!snack) return;
+    state.bellyJoy = Math.min(100, state.bellyJoy + snack.energy);
+    state.bonusCarrots += 1;
+    saveState();
+    updateDashboard(false);
+    if (window.BunnyCompanion) {
+      window.BunnyCompanion.feedSnack(snack, e.clientX, e.clientY);
+    }
+  });
+
+  document.getElementById("cycle-frock-btn").addEventListener("click", () => {
+    state.frockIdx = (state.frockIdx + 1) % DATA.frockThemes.length;
+    saveState();
+    const theme = DATA.frockThemes[state.frockIdx];
+    if (window.BunnyCompanion) {
+      window.BunnyCompanion.setFrockTheme(theme);
+      window.BunnyCompanion.celebrate(`👗 Mochi put on her ${theme.name} frock! 🎀`);
+    }
+  });
+
   // Modal Logic
   const modal = document.getElementById("topic-modal");
   let modalTargetId = null;
@@ -603,22 +839,17 @@
     modalTargetId = item.id;
     document.getElementById("modal-badge").textContent = badgeText;
     document.getElementById("modal-title").textContent = item.title || item.name;
-    const fEl = document.getElementById("modal-formula");
-    fEl.innerHTML = `<span data-latex="${escapeHtml(item.formula)}" data-display="true"></span>`;
+    document.getElementById("modal-formula").innerHTML = `<span data-latex="${escapeHtml(item.formula)}" data-display="true"></span>`;
     document.getElementById("modal-notes").textContent = item.notes || item.note || "";
     document.getElementById("modal-example").textContent =
       item.example || "Practice solving 1 representative numerical from your tutorial PDF using this formula!";
-
-    const btn = document.getElementById("modal-toggle-done");
-    btn.textContent = state.done[modalTargetId] ? "↩ Mark as Not Done" : "✅ Mark as Done (+1 🥕)";
+    document.getElementById("modal-toggle-done").textContent = state.done[modalTargetId] ? "↩ Mark as Not Done" : "✅ Mark as Done (+1 🥕)";
     modal.hidden = false;
     renderMathIn(modal);
   }
 
   document.getElementById("modal-close").addEventListener("click", () => (modal.hidden = true));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.hidden = true;
-  });
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
   document.getElementById("modal-toggle-done").addEventListener("click", (e) => {
     if (!modalTargetId) return;
     toggleItem(modalTargetId, e);
@@ -627,8 +858,31 @@
       : "✅ Mark as Done (+1 🥕)";
   });
 
-  // Delegated Click Handling on Main Content
+  // Main Content Click Delegation
   document.getElementById("main-content").addEventListener("click", (e) => {
+    const focusTutBtn = e.target.closest("[data-focus-tut]");
+    if (focusTutBtn) {
+      e.stopPropagation();
+      const tut = DATA.tutorials.find((t) => t.id === focusTutBtn.getAttribute("data-focus-tut"));
+      if (tut) {
+        setFocusDuration(tut.focusMinutes, `Focusing: ${tut.num}`);
+        startFocus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    const inspectTutBtn = e.target.closest("[data-inspect-tut]");
+    if (inspectTutBtn) {
+      e.stopPropagation();
+      const id = inspectTutBtn.getAttribute("data-inspect-tut");
+      for (const t of DATA.tutorials) {
+        const found = t.items.find((i) => i.id === id);
+        if (found) return openTopicModal(found, `${t.num} • ${found.tag}`);
+      }
+      return;
+    }
+
     const inspectPlanBtn = e.target.closest("[data-inspect-plan]");
     if (inspectPlanBtn) {
       e.stopPropagation();
@@ -651,10 +905,25 @@
       return;
     }
 
+    const tutBtn = e.target.closest("[data-toggle-tut]");
+    if (tutBtn) {
+      const tut = DATA.tutorials.find((t) => t.id === tutBtn.getAttribute("data-toggle-tut"));
+      if (!tut) return;
+      const allDone = tut.items.every((i) => state.done[i.id]);
+      tut.items.forEach((i) => {
+        if (allDone) delete state.done[i.id];
+        else state.done[i.id] = true;
+      });
+      saveState();
+      if (!allDone) launchConfetti(95, e.clientX, e.clientY);
+      updateDashboard(!allDone);
+      renderActiveTab();
+      return;
+    }
+
     const dayBtn = e.target.closest("[data-toggle-day]");
     if (dayBtn) {
-      const dayId = dayBtn.getAttribute("data-toggle-day");
-      const day = DATA.days.find((d) => d.id === dayId);
+      const day = DATA.days.find((d) => d.id === dayBtn.getAttribute("data-toggle-day"));
       if (!day) return;
       const allDone = day.topics.every((t) => state.done[t.id]);
       day.topics.forEach((t) => {
@@ -673,8 +942,7 @@
 
     const modBtn = e.target.closest("[data-toggle-mod]");
     if (modBtn) {
-      const modId = modBtn.getAttribute("data-toggle-mod");
-      const mod = DATA.modules.find((m) => m.id === modId);
+      const mod = DATA.modules.find((m) => m.id === modBtn.getAttribute("data-toggle-mod"));
       if (!mod) return;
       const allDone = mod.subtopics.every((s) => state.done[s.id]);
       mod.subtopics.forEach((s) => {
@@ -700,9 +968,9 @@
       state.quizSolved[qId] = opt;
       if (!already && q && opt === q.answerIndex) {
         state.bonusCarrots += 2;
-        launchConfetti(40, e.clientX, e.clientY);
+        launchConfetti(45, e.clientX, e.clientY);
         spawnPopText(e.clientX, e.clientY - 10, "+2 🥕 Correct!");
-        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("Nailed it! +2 Carrots! 🎯");
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("Nailed it! +2 Treats! 🎯");
       }
       saveState();
       updateDashboard(false);
@@ -712,9 +980,7 @@
 
     const row = e.target.closest("[data-toggle-id]");
     if (row) {
-      const id = row.getAttribute("data-toggle-id");
-      const title = row.getAttribute("data-title");
-      toggleItem(id, e, title);
+      toggleItem(row.getAttribute("data-toggle-id"), e, row.getAttribute("data-title"));
     }
   });
 
@@ -742,7 +1008,6 @@
     renderActiveTab();
   });
 
-  // Bunny Mode & Actions
   document.querySelectorAll("[data-bunny-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-bunny-mode]").forEach((b) => b.classList.remove("active"));
@@ -751,42 +1016,29 @@
     });
   });
 
-  document.getElementById("feed-carrot-btn").addEventListener("click", (e) => {
-    state.bonusCarrots += 1;
-    saveState();
-    updateDashboard(false);
-    spawnPopText(e.clientX, e.clientY - 12, "🥕 Yum!");
-    if (window.BunnyCompanion) {
-      window.BunnyCompanion.hopTo(e.clientX, e.clientY, "Nom nom! Thanks for the carrot! 🥕💕");
-      setTimeout(() => window.BunnyCompanion.celebrate("Energy +100%! Let's study! ⚡"), 650);
-    }
-  });
-
   document.getElementById("pet-bunny-btn").addEventListener("click", () => {
-    if (window.BunnyCompanion) {
-      window.BunnyCompanion.celebrate(window.BunnyCompanion.getRandomQuote());
-    }
+    if (window.BunnyCompanion) window.BunnyCompanion.celebrate(window.BunnyCompanion.getRandomQuote());
   });
 
-  // Export & Reset
   document.getElementById("export-btn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "cs3803-study-progress.json";
+    a.download = "cs3803-pookie-progress.json";
     a.click();
     URL.revokeObjectURL(url);
   });
 
   document.getElementById("reset-btn").addEventListener("click", () => {
-    if (!confirm("Reset all checked topics and carrots back to 0?")) return;
-    state = { done: {}, quizSolved: {}, bonusCarrots: 0 };
+    if (!confirm("Reset all checked topics, baby bunnies, and treats back to 0?")) return;
+    state = { done: {}, quizSolved: {}, bonusCarrots: 0, bellyJoy: 65, frockIdx: state.frockIdx, focusSessions: 0 };
     lastMilestone = 0;
+    knownUnlockedTutIds = new Set();
     saveState();
     updateDashboard(false);
     renderActiveTab();
-    if (window.BunnyCompanion) window.BunnyCompanion.say("Fresh start! Let's hop to it! 🌱", 2600);
+    if (window.BunnyCompanion) window.BunnyCompanion.say("Fresh start! Complete 1 Tutorial to hatch Boba! 🎀", 3000);
   });
 
   // Live Exam Countdown
@@ -806,11 +1058,16 @@
   updateCountdown();
   setInterval(updateCountdown, 30000);
 
-  // Initial Render
+  // Initial Setup
+  knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
+  renderPantry();
+  renderFocusTimer();
+  if (window.BunnyCompanion) {
+    window.BunnyCompanion.setFrockTheme(DATA.frockThemes[state.frockIdx % DATA.frockThemes.length]);
+  }
   updateDashboard(false);
   renderActiveTab();
 
-  // Re-render math once deferred KaTeX finishes loading
   window.addEventListener("load", () => {
     renderMathIn(document.body);
   });

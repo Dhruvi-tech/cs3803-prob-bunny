@@ -1,5 +1,5 @@
 // Complete CS3803 Probability Theory Study Data
-// Combines: 5-Day SEE Study Plan + Official Syllabus (Modules 1-5) + All Zip PDFs + Formulas + CIE Practice
+// Organized Tutorial-Wise + 5-Day SEE Study Plan + Official Syllabus Modules + Practice & CIEs
 
 window.PROB_DATA = {
   meta: {
@@ -12,6 +12,495 @@ window.PROB_DATA = {
     totalPlannedHours: 14.75
   },
 
+  snacks: [
+    { id: "carrot", emoji: "🥕", name: "Crunchy Carrot", energy: 15, mood: "Nom nom! Crunchy & sweet!" },
+    { id: "strawberry", emoji: "🍓", name: "Pookie Berry", energy: 20, mood: "Berry delicious!! 💕" },
+    { id: "lettuce", emoji: "🥬", name: "Fresh Leaf", energy: 12, mood: "So crisp & healthy! 🌿" },
+    { id: "cupcake", emoji: "🧁", name: "Study Cupcake", energy: 30, mood: "Sugar boost for formulas! ✨" }
+  ],
+
+  frockThemes: [
+    { name: "Strawberry Pookie", dress: "#f472b6", trim: "#fbcfe8", bow: "#db2777", dots: "#fff1f2" },
+    { name: "Lavender Dream", dress: "#a78bfa", trim: "#ddd6fe", bow: "#7c3aed", dots: "#f5f3ff" },
+    { name: "Mint Blossom", dress: "#34d399", trim: "#a7f3d0", bow: "#059669", dots: "#ecfdf5" },
+    { name: "Buttercup Bow", dress: "#fbbf24", trim: "#fef08a", bow: "#d97706", dots: "#fffbeb" },
+    { name: "Sky Cloud", dress: "#38bdf8", trim: "#bae6fd", bow: "#0284c7", dots: "#f0f9ff" }
+  ],
+
+  // Everything divided Tutorial-Wise (each completed Tutorial unlocks a Baby Bunny in a Pookie Frock!)
+  tutorials: [
+    {
+      id: "tut1",
+      num: "Tutorial 1",
+      title: "Conditional Probability, Total Probability & Bayes' Theorem",
+      dayTag: "Day 1 • Fri 4 Dec (2h)",
+      plannedStatus: "FULL (Topic PDFs)",
+      focusMinutes: 40,
+      color: "#6366f1",
+      pdfs: ["1 Conditional Probability.pdf", "2 Bayes Theorem and Law of Total Probability.pdf", "Questions done in Class.pdf (Selected)"],
+      baby: {
+        name: "Boba",
+        frockName: "Strawberry Bow Frock",
+        dress: "#f472b6",
+        trim: "#fbcfe8",
+        bow: "#db2777",
+        dots: "#fff1f2"
+      },
+      items: [
+        {
+          id: "t1-1",
+          title: "Probability Basics: Sample Space, Events, Axioms, Complement & AND/OR",
+          minutes: 30,
+          tag: "Foundation",
+          highYield: true,
+          formula: "P(A^c)=1-P(A), \\quad P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
+          notes: "No separate Tutorial 1 PDF in folder — build foundation from Class Slides & Syllabus Mod 1. Disjoint events have A∩B=∅.",
+          example: "If P(A)=0.4, P(A∪B)=0.7: mutually exclusive ⇒ P(B)=0.3; independent ⇒ P(B)=0.5."
+        },
+        {
+          id: "t1-2",
+          title: "Conditional Probability Definition & Multiplication Rule (Ch 4 Sec 4.1–4.2)",
+          minutes: 40,
+          tag: "Core Numerical",
+          highYield: true,
+          formula: "P(E\\mid F)=\\frac{P(E\\cap F)}{P(F)}, \\quad P(E_1\\cap E_2\\cap\\dots\\cap E_n)=P(E_1)P(E_2\\mid E_1)\\cdots",
+          notes: "Practice dice, cards, urns, Monty Hall & independence check P(A|B)=P(A).",
+          example: "CIE 1 Q1: Two dice rolled, A={sum 7}, B={at least one 6} ⇒ P(A|B) = 2/11."
+        },
+        {
+          id: "t1-3",
+          title: "Partition of Sample Space & Law of Total Probability (HELM 35.4)",
+          minutes: 20,
+          tag: "Core Theorem",
+          highYield: true,
+          formula: "P(B)=\\sum_{i=1}^n P(B\\mid A_i)P(A_i)",
+          notes: "Events A₁,...,Aₙ partition S if mutually exclusive, non-empty, and union = S.",
+          example: "Ex 14: Machines A(25%,5% def), B(35%,4% def), C(40%,2% def) ⇒ P(D)=0.0345."
+        },
+        {
+          id: "t1-4",
+          title: "Bayes' Theorem (Special & Generalized) + Exercises 4.1–4.11 & HELM 1–9",
+          minutes: 30,
+          tag: "Guaranteed 5-Mark",
+          highYield: true,
+          formula: "P(A_j\\mid B)=\\frac{P(B\\mid A_j)P(A_j)}{\\sum_{i=1}^n P(B\\mid A_i)P(A_i)}",
+          notes: "Classic 5-mark numerical: medical tests (false positive), factory machines, box selection.",
+          example: "CIE 1 Q6: Box 1 (1G,1R), Box 2 (2G,3R) ⇒ P(Box 1 | Green) = 5/9."
+        }
+      ]
+    },
+    {
+      id: "tut2",
+      num: "Tutorial 2",
+      title: "Bernoulli, Binomial & Poisson Distributions",
+      dayTag: "Day 2 • Sat 5 Dec (2.75h)",
+      plannedStatus: "FULL",
+      focusMinutes: 45,
+      color: "#ec4899",
+      pdfs: ["Tutorial 2_ Binomial Distribution, Possions distribution, Bernaulli.pdf"],
+      baby: {
+        name: "Lulu",
+        frockName: "Lavender Polka Frock",
+        dress: "#a78bfa",
+        trim: "#ddd6fe",
+        bow: "#7c3aed",
+        dots: "#f5f3ff"
+      },
+      items: [
+        {
+          id: "t2-1",
+          title: "Bernoulli Distribution: PMF, E[X], E[X²], Var(X)",
+          minutes: 30,
+          tag: "Foundation",
+          highYield: true,
+          formula: "P(X=k)=p^k(1-p)^{1-k}\\;(k\\in\\{0,1\\}), \\quad \\mathbb{E}[X]=p, \\quad \\text{Var}(X)=p(1-p)",
+          notes: "Single binary trial (success=1, failure=0). Sum of n i.i.d. Bern(p) RVs = Binom(n,p).",
+          example: "Prove Var(X) = p(1−p) using E[X²] = 1²p + 0²(1−p) = p."
+        },
+        {
+          id: "t2-2",
+          title: "Binomial Distribution: Identify n, p & Compute Probabilities (Ex 6.1–6.4)",
+          minutes: 60,
+          tag: "High-Yield Numerical",
+          highYield: true,
+          formula: "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}, \\quad \\mathbb{E}[X]=np, \\quad \\text{Var}(X)=np(1-p)",
+          notes: "Fixed n independent trials, constant p. Use complement 1 − P(X ≤ ...) for 'at least'.",
+          example: "CIE 1 Q7: Coin tossed 4 times ⇒ P(X ≥ 3) = (4 + 1)/16 = 5/16."
+        },
+        {
+          id: "t2-3",
+          title: "Poisson Distribution: Rate Scaling λ & Rare Events (Ex 6.5–6.9, 6.14)",
+          minutes: 45,
+          tag: "High-Yield Numerical",
+          highYield: true,
+          formula: "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}, \\quad \\mathbb{E}[X]=\\lambda, \\quad \\text{Var}(X)=\\lambda",
+          notes: "Scale λ proportionally to time/area (e.g. 2 texts per 3 min ⇒ λ=6 in 9 min). Sum of independent Poissons is Poisson(λ₁+λ₂).",
+          example: "CIE 1 Q8: Avg 2 calls/hr ⇒ P(X=2) = e⁻²(2²/2!) = 2e⁻²."
+        },
+        {
+          id: "t2-4",
+          title: "Poisson Approximation to Binomial + Negative Binomial & Hypergeometric (Ex 6.11–6.13)",
+          minutes: 30,
+          tag: "Theory + Numerical",
+          highYield: true,
+          formula: "p_n=\\frac{\\lambda}{n}\\implies \\text{Binom}(n,p_n)\\to\\text{Pois}(\\lambda); \\quad \\text{Hyp}:\\frac{\\binom{m}{k}\\binom{N-m}{n-k}}{\\binom{N}{n}}",
+          notes: "Use Poisson approx when n is huge and p is tiny (e.g. n=5000, p=1/17000). Know NBin (r-th success) & Hypergeometric (without replacement).",
+          example: "Ex 6.12: 20 eggs, 3 double-yolk, pick 5 ⇒ P(X ≥ 2) via Hyp(20,3,5)."
+        }
+      ]
+    },
+    {
+      id: "tut3",
+      num: "Tutorial 3",
+      title: "Continuous Distributions (PDF, CDF, Uniform, Normal, Exp, Gamma)",
+      dayTag: "Day 3 → Day 4 (2h)",
+      plannedStatus: "HALF → FULL",
+      focusMinutes: 50,
+      color: "#8b5cf6",
+      pdfs: ["Tutorial 3_ Continious Distribution.pdf", "probability sem 5 Syllabus.pdf (Mod 3)"],
+      baby: {
+        name: "Mimi",
+        frockName: "Mint Blossom Frock",
+        dress: "#34d399",
+        trim: "#a7f3d0",
+        bow: "#059669",
+        dots: "#ecfdf5"
+      },
+      items: [
+        {
+          id: "t3-1",
+          title: "Integration Basics, Continuous PDF Normalization & P(a ≤ X ≤ b)",
+          minutes: 35,
+          tag: "Core Numerical",
+          highYield: true,
+          formula: "\\int_{-\\infty}^{\\infty} f(x)\\,dx=1, \\quad P(a\\le X\\le b)=\\int_a^b f(x)\\,dx, \\quad P(X=a)=0",
+          notes: "Find unknown constant c by setting total integral = 1. Watch support bounds carefully!",
+          example: "Ex 7.1: f(x)=cx(5−x) on [0,5] ⇒ c·(125/2 − 125/3)=1 ⇒ c = 6/125."
+        },
+        {
+          id: "t3-2",
+          title: "Cumulative Distribution Function (CDF) F(x) & Conditional Continuous Prob",
+          minutes: 30,
+          tag: "CIE 1 Pattern",
+          highYield: true,
+          formula: "F_X(x)=\\int_{-\\infty}^x f(t)\\,dt, \\quad f(x)=F'(x), \\quad P(X<b\\mid X\\ge a)=\\frac{F(b)-F(a)}{1-F(a)}",
+          notes: "Remember F(x)=0 below min support and F(x)=1 above max support.",
+          example: "CIE 1 Q10: f(x)=3/x⁴ (x≥1) ⇒ F(x)=1−1/x³ ⇒ P(X<2 | X≥1.5)=37/64."
+        },
+        {
+          id: "t3-3",
+          title: "Continuous Expectation E[X], E[g(X)], Variance & Uniform Distribution (Ex 7.1–7.9)",
+          minutes: 30,
+          tag: "Core Numerical",
+          highYield: true,
+          formula: "\\mathbb{E}[g(X)]=\\int g(x)f(x)\\,dx, \\quad U(a,b): \\mu=\\frac{a+b}{2}, \\; \\sigma^2=\\frac{(b-a)^2}{12}",
+          notes: "Linearity: E[aX+b]=aE[X]+b, Var(aX+b)=a²Var(X). Practice pizza/bus uniform waiting problems (Ex 7.7, 7.9).",
+          example: "CIE 1 Q9: f(x)=2x on [0,1] ⇒ E[X]=2/3, E[X²]=1/2, Var(X)=1/18."
+        },
+        {
+          id: "t3-4",
+          title: "Syllabus Mod 3 Densities: Normal N(μ,σ²), Exponential Exp(λ) & Gamma Γ(α,λ)",
+          minutes: 25,
+          tag: "Syllabus Gap Topic",
+          highYield: true,
+          formula: "\\text{Exp}(\\lambda): \\lambda e^{-\\lambda x}\\;(\\mu=\\tfrac{1}{\\lambda}); \\quad \\text{Gamma}(\\alpha,\\lambda): \\frac{\\lambda^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\lambda x}",
+          notes: "Normal Z=(X−μ)/σ ~ N(0,1). Exponential is memoryless: P(X>s+t|X>s)=P(X>t). Gamma: μ=α/λ, σ²=α/λ².",
+          example: "Exponential MGF is λ/(λ−t) for t<λ; Normal MGF is exp(μt + ½σ²t²)."
+        }
+      ]
+    },
+    {
+      id: "tut4",
+      num: "Tutorial 4",
+      title: "Geometric Distribution & Practice Pack",
+      dayTag: "Day 2 • Sat 5 Dec (1.25h)",
+      plannedStatus: "FULL",
+      focusMinutes: 35,
+      color: "#f43f5e",
+      pdfs: ["Tutorial 4_Geometric Distribution.pdf", "Practice Questions of Geometric Distribution.pdf"],
+      baby: {
+        name: "Pip",
+        frockName: "Rosebud Ruffle Frock",
+        dress: "#fb7185",
+        trim: "#ffe4e6",
+        bow: "#e11d48",
+        dots: "#fff1f2"
+      },
+      items: [
+        {
+          id: "t4-1",
+          title: "3 Key Conditions of Geometric Distribution (5-Mark Theory!)",
+          minutes: 15,
+          tag: "CIE 2 Q1 Exact!",
+          highYield: true,
+          formula: "\\text{(i) Independent trials, (ii) 2 outcomes (S/F), (iii) Constant } p",
+          notes: "Asked verbatim in CIE 2 Q1! State all 3 conditions clearly + write the PMF.",
+          example: "X = trial number of FIRST success (x = 1, 2, 3, ...)."
+        },
+        {
+          id: "t4-2",
+          title: "Geometric PMF, CDF, Mean, Variance & Standard Deviation (Problems 1–4)",
+          minutes: 30,
+          tag: "CIE 2 Pattern!",
+          highYield: true,
+          formula: "P(X=x)=(1-p)^{x-1}p, \\quad F(x)=1-(1-p)^x, \\quad \\mathbb{E}[X]=\\frac{1}{p}, \\quad \\text{Var}(X)=\\frac{1-p}{p^2}",
+          notes: "Watch wording: 'first success ON the k-th trial' = P(X=k); 'WITHIN first k' = 1−(1−p)^k; 'AFTER k-th' = P(X>k) = (1−p)^k.",
+          example: "CIE 2 Q3: p=0.35 ⇒ P(X=3) = (0.65)²(0.35) = 0.147875."
+        },
+        {
+          id: "t4-3",
+          title: "Practice Questions of Geometric Distribution PDF (All 11 Problems)",
+          minutes: 30,
+          tag: "Full Practice",
+          highYield: true,
+          formula: "P(X > k) = (1-p)^k, \\quad \\sigma = \\frac{\\sqrt{1-p}}{p}",
+          notes: "Solve all 11 slides: blood donor (p=0.2 ⇒ E[X]=5), darts, faulty bulb, free throw, communication transmission, screening test.",
+          example: "Q11: p=0.2 ⇒ P(first success AFTER 5th trial) = (1−0.2)⁵ = 0.8⁵ = 0.32768."
+        }
+      ]
+    },
+    {
+      id: "tut5",
+      num: "Tutorial 5",
+      title: "Joint Probability Distributions (Discrete & Continuous)",
+      dayTag: "Day 4 • Mon 7 Dec (1.75h)",
+      plannedStatus: "FULL",
+      focusMinutes: 50,
+      color: "#10b981",
+      pdfs: ["Tutorial 5_ Joint Probability Distribution.pdf", "Practice Questions of Joint Probability Distribution.pdf"],
+      baby: {
+        name: "Clover",
+        frockName: "Sky Ribbon Frock",
+        dress: "#38bdf8",
+        trim: "#bae6fd",
+        bow: "#0284c7",
+        dots: "#f0f9ff"
+      },
+      items: [
+        {
+          id: "t5-1",
+          title: "Discrete Joint PMF Tables, Joint Events & Marginal PMFs",
+          minutes: 35,
+          tag: "CIE 2 Q4–Q5!",
+          highYield: true,
+          formula: "\\sum_{x,y}P_{XY}(x,y)=1, \\quad P_X(x)=\\sum_y P_{XY}(x,y), \\quad P_Y(y)=\\sum_x P_{XY}(x,y)",
+          notes: "Row sums give P_X(x); Column sums give P_Y(y). Double-check marginals sum to 1!",
+          example: "CIE 2 Q4-5: Sum rows for P_X(1)=3/10, P_X(2)=3/10, P_X(3)=2/5."
+        },
+        {
+          id: "t5-2",
+          title: "Discrete Conditional PMF & Checking Independence",
+          minutes: 25,
+          tag: "Core Numerical",
+          highYield: true,
+          formula: "P(Y=y\\mid X=x)=\\frac{P_{XY}(x,y)}{P_X(x)}, \\quad \\text{Indep} \\iff P_{XY}(x,y)=P_X(x)P_Y(y)\\;\\forall (x,y)",
+          notes: "To disprove independence, finding ONE cell where P(x,y) ≠ P_X(x)P_Y(y) is enough! To prove, check ALL cells.",
+          example: "Tut 5 Ex 1: P(Y=1|X=0) = (1/4)/(13/24) = 6/13 ≠ P_Y(1)=5/12 ⇒ Dependent."
+        },
+        {
+          id: "t5-3",
+          title: "Continuous Joint PDF f(x,y), Marginal PDFs & Double Integrals (CIE 2 Q6–Q7)",
+          minutes: 45,
+          tag: "Guaranteed 5-Mark",
+          highYield: true,
+          formula: "f_X(x)=\\int_{-\\infty}^\\infty f(x,y)\\,dy, \\quad P((X,Y)\\in A)=\\iint_A f(x,y)\\,dx\\,dy",
+          notes: "Draw the region A when limits depend on x or y! Practice all 5 problems in 'Practice Questions for Tutorial 5.pdf'.",
+          example: "CIE 2 Q6-7: f(x,y)=(3/11)(x+y²) on [0,1]×[0,2] ⇒ f_X(x)=(6x+8)/11, P(0≤X≤¼, 0≤Y≤½)=5/704."
+        }
+      ]
+    },
+    {
+      id: "tut6",
+      num: "Tutorial 6",
+      title: "Chebyshev's Inequality & Weak Law of Large Numbers",
+      dayTag: "Day 3 • Sun 6 Dec (35m)",
+      plannedStatus: "FULL",
+      focusMinutes: 30,
+      color: "#06b6d4",
+      pdfs: ["Tutorial 6_Chebyshevs Inequality.pdf"],
+      baby: {
+        name: "Coco",
+        frockName: "Buttercup Star Frock",
+        dress: "#fbbf24",
+        trim: "#fef08a",
+        bow: "#d97706",
+        dots: "#fffbeb"
+      },
+      items: [
+        {
+          id: "t6-1",
+          title: "Chebyshev's Inequality Statement, WLLN Application & Two-Sided Form",
+          minutes: 15,
+          tag: "CIE 2 Pattern!",
+          highYield: true,
+          formula: "P(|X-\\mu|\\ge k)\\le \\frac{\\sigma^2}{k^2}, \\qquad P(|X-\\mu|< k)\\ge 1-\\frac{\\sigma^2}{k^2}",
+          notes: "Appeared 3 TIMES in CIE 2 (Q8, Q9, Q10)! Watch carefully whether σ (std dev) or σ² (variance) is given.",
+          example: "With k = cσ: P(|X−μ| ≥ cσ) ≤ 1/c². Used to prove Chebyshev's Weak Law of Large Numbers."
+        },
+        {
+          id: "t6-2",
+          title: "Chebyshev Solved Examples (Income, Heights, Variance Lower Bound) + All Practice Slides",
+          minutes: 25,
+          tag: "Guaranteed 5-Mark",
+          highYield: true,
+          formula: "a < X < b \\;(\\text{centered at }\\mu) \\iff |X-\\mu| < k \\quad (k = \\mu - a = b - \\mu)",
+          notes: "Practice reversing intervals: lower bound on P(a<X<b) = 1 − σ²/k², upper bound on P(|X−μ|≥k) = σ²/k².",
+          example: "CIE 2 Q9: μ=25, σ²=25 ⇒ P(18<X<32) = P(|X−25|<7) ≥ 1 − 25/49 = 24/49 ≈ 48.98%."
+        }
+      ]
+    },
+    {
+      id: "tut7",
+      num: "Tutorial 7 & 7a",
+      title: "Moment Generating Functions (MGF) & Higher Moments",
+      dayTag: "Day 3 • Sun 6 Dec (1.1h)",
+      plannedStatus: "FULL REVIEW + PARTIAL",
+      focusMinutes: 40,
+      color: "#a855f7",
+      pdfs: ["Tutorial 7a.pdf", "Tutorial 7_Moment Generating Functions.pdf"],
+      baby: {
+        name: "Pudding",
+        frockName: "Peach Blossom Frock",
+        dress: "#fb923c",
+        trim: "#fed7aa",
+        bow: "#ea580c",
+        dots: "#fff7ed"
+      },
+      items: [
+        {
+          id: "t7-1",
+          title: "MGF Definition, 1st–4th Moments (Mean, Variance, Skewness, Kurtosis) & CS Apps (Tut 7a)",
+          minutes: 20,
+          tag: "5-Mark Theory!",
+          highYield: true,
+          formula: "M_X(t)=\\mathbb{E}[e^{tX}], \\quad \\mathbb{E}[X^n]=M_X^{(n)}(0)",
+          notes: "Tut 7a highlights: 1st=Mean, 2nd=Variance, 3rd=Skewness, 4th=Kurtosis + 5 CS Applications (Randomized Algos/Quicksort, Probabilistic Data Structures, Queuing, ML Moment Matching, PRNG Cryptography).",
+          example: "Discrete: ∑ e^{tx}p(x); Continuous: ∫ e^{tx}f(x)dx."
+        },
+        {
+          id: "t7-2",
+          title: "MGFs of Common Distributions & Linear Transformation Property",
+          minutes: 20,
+          tag: "Formula Mastery",
+          highYield: true,
+          formula: "M_{aX+b}(t)=e^{bt}M_X(at), \\quad M_{\\text{Bin}}(t)=(pe^t+1-p)^n, \\quad M_{\\text{Pois}}(t)=e^{\\lambda(e^t-1)}",
+          notes: "Also Geometric: pe^t / (1−(1−p)e^t); Exponential: λ/(λ−t) for t<λ; Normal: exp(μt + ½σ²t²).",
+          example: "Ex 13.10: Read PMF directly off M(t) = (1/7)e^{2t} + (3/7)e^{3t} + (2/7)e^{5t} + (1/7)e^{8t}."
+        },
+        {
+          id: "t7-3",
+          title: "Sums of Independent RVs, Joint MGF & Exercises 13.1–13.6",
+          minutes: 25,
+          tag: "Core Numerical",
+          highYield: true,
+          formula: "M_{X+Y}(t)=M_X(t)M_Y(t), \\quad M_{X,Y}(s,t)=\\mathbb{E}[e^{sX+tY}]",
+          notes: "Work through Ex 13.1 (4-sided die), Ex 13.2 (exp mix PDF), Ex 13.3 (Dairy Bar SD=5000), Ex 13.4 (E[(X+Y)²]=300), Ex 13.5 (Pois sum).",
+          example: "Ex 13.6: Sum of two independent Exp(λ) is Gamma, NOT Exponential!"
+        }
+      ]
+    },
+    {
+      id: "tut8",
+      num: "Tutorial 8",
+      title: "Expectation, Covariance, Correlation & Conditional Expectation",
+      dayTag: "Day 3 → Day 4 (1h)",
+      plannedStatus: "PARTIAL → FULL",
+      focusMinutes: 40,
+      color: "#0ea5e9",
+      pdfs: ["Tutorial 8_Expectation.pdf"],
+      baby: {
+        name: "Daisy",
+        frockName: "Periwinkle Lace Frock",
+        dress: "#60a5fa",
+        trim: "#dbeafe",
+        bow: "#2563eb",
+        dots: "#eff6ff"
+      },
+      items: [
+        {
+          id: "t8-1",
+          title: "Expectation of g(X,Y), Linearity E[X+Y] & Independent Product E[XY]=E[X]E[Y]",
+          minutes: 15,
+          tag: "Core Theory",
+          highYield: true,
+          formula: "\\mathbb{E}[g(X,Y)]=\\iint g(x,y)f(x,y)\\,dx\\,dy, \\quad \\mathbb{E}[X+Y]=\\mathbb{E}[X]+\\mathbb{E}[Y]",
+          notes: "If X, Y are independent, E[h(X)k(Y)] = E[h(X)]·E[k(Y)].",
+          example: "Ex 12.3: X~N(1,9), Y~Exp(2) indep ⇒ E[(X−1)²Y] = Var(X)·E[Y] = 9·(1/2) = 4.5."
+        },
+        {
+          id: "t8-2",
+          title: "Covariance Cov(X,Y), Variance of Sums & Correlation Coefficient ρ(X,Y)",
+          minutes: 25,
+          tag: "Guaranteed 5-Mark",
+          highYield: true,
+          formula: "\\text{Cov}(X,Y)=\\mathbb{E}[XY]-\\mathbb{E}[X]\\mathbb{E}[Y], \\quad \\rho=\\frac{\\text{Cov}(X,Y)}{\\sigma_X\\sigma_Y}, \\quad \\text{Var}(aX+bY)=a^2\\text{Var}(X)+b^2\\text{Var}(Y)+2ab\\text{Cov}(X,Y)",
+          notes: "−1 ≤ ρ ≤ 1. Independent ⇒ Cov=0 & ρ=0 (converse false in general). Solve Ex 12.1 (table) & Ex 12.2 (continuous f=x+y).",
+          example: "Ex 12.1: E[XY]=0.2, E[X]=0.5, E[Y]=0.7 ⇒ Cov=−0.15, Var(X)=0.25, Var(Y)=0.21, ρ≈−0.6547."
+        },
+        {
+          id: "t8-3",
+          title: "Conditional Densities, Conditional Expectation E[X|Y=y] & Conditional Variance",
+          minutes: 20,
+          tag: "Syllabus Mod 5",
+          highYield: true,
+          formula: "\\mathbb{E}[X\\mid Y=y]=\\int x\\,f_{X\\mid Y}(x\\mid y)\\,dx, \\quad \\text{Var}(X\\mid Y=y)=\\mathbb{E}[X^2\\mid Y=y]-(\\mathbb{E}[X\\mid Y=y])^2",
+          notes: "First find marginal f_Y(y), then conditional density f_{X|Y}(x|y) = f_{XY}(x,y)/f_Y(y), then integrate.",
+          example: "Ex 12.6: f_{XY}(x,y)=(1/18)e^{-(x+y)/6} (0<y<x) ⇒ E[X|Y=2]=8, Var(X|Y=2)=36."
+        }
+      ]
+    },
+    {
+      id: "tut9",
+      num: "CIE + Gaps",
+      title: "CIE Papers & Official Syllabus Extra Topics",
+      dayTag: "Day 4 & Day 5 (1.5h)",
+      plannedStatus: "SELECTED + FINAL",
+      focusMinutes: 35,
+      color: "#f59e0b",
+      pdfs: ["CIE_Probability_Theory_Question_Paper_Final.pdf", "CIE_Probability_Theory_Answer_Scheme_Final.pdf", "CS3803_Probability Theory_CIE_2_Answer.pdf"],
+      baby: {
+        name: "Princess",
+        frockName: "Golden Crown Frock",
+        dress: "#f59e0b",
+        trim: "#fef3c7",
+        bow: "#b45309",
+        dots: "#fffbeb"
+      },
+      items: [
+        {
+          id: "t9-1",
+          title: "Syllabus Gap Topics: Simple Random Walk (1D), Distribution of Fortune, Gambler's Ruin & Multinomial",
+          minutes: 30,
+          tag: "Syllabus Important Note!",
+          highYield: true,
+          formula: "\\text{Ruin}: \\frac{1-(q/p)^i}{1-(q/p)^N} \\;(\\text{or }\\frac{i}{N}\\text{ if }p=\\tfrac{1}{2}), \\quad \\text{Multinom}: \\frac{n!}{k_1!\\cdots k_r!}p_1^{k_1}\\cdots p_r^{k_r}",
+          notes: "Explicitly flagged in the Study Plan's Important Notes! Know definitions, formulas & 1 example each.",
+          example: "Ch 4 Ex 4.8: Fair coin, start $50, goal $200 ⇒ P(200 | 50) = 50/200 = 1/4."
+        },
+        {
+          id: "t9-2",
+          title: "Solve CIE 1 (Q1–Q10) & CIE 2 (Q1–Q10) Selected Exam Questions",
+          minutes: 40,
+          tag: "Exact SEE Pattern",
+          highYield: true,
+          formula: "\\text{5 Main Qs} \\times \\text{2 Subparts} \\times \\text{5 Marks} = 50\\text{ Marks}",
+          notes: "CIE 2 is the exact pattern for SEE! Master Geometric + Joint PMF/PDF + Chebyshev from CIE 2, plus Bayes/Binom/Pois/Continuous from CIE 1.",
+          example: "Always show: (1) Formula, (2) Substitution, (3) Intermediate steps, (4) Final value."
+        },
+        {
+          id: "t9-3",
+          title: "Exam Day Final Formula Sweep & 1 Timed 5-Mark Theory Answer",
+          minutes: 30,
+          tag: "Day 5 Exam Ready",
+          highYield: true,
+          formula: "\\text{No New Topics on Tue 8 Dec — Formula Recall Only!}",
+          notes: "Attempt all 5 questions, manage time (~16 min/question), keep calm and trust your prep!",
+          example: "Quick 5-mark theory targets: Probability Axioms, Geometric 3 Conditions, Chebyshev + WLLN, MGF Properties & CS Apps."
+        }
+      ]
+    }
+  ],
+
   days: [
     {
       id: "day1",
@@ -19,7 +508,7 @@ window.PROB_DATA = {
       dateLabel: "FRI 4 DEC",
       timeSlot: "Evening • ≈ 2 Hours",
       title: "Build the Foundation",
-      subtitle: "Sample Space, Conditional Probability & Bayes' Theorem",
+      subtitle: "Sample Space, Conditional Probability & Bayes' Theorem (Tutorial 1)",
       color: "#6366f1",
       accent: "#eef2ff",
       pdfs: [
@@ -31,50 +520,50 @@ window.PROB_DATA = {
       topics: [
         {
           id: "d1-t1",
-          title: "Probability Basics: Sample Space, Events, Complement, AND/OR",
+          title: "Probability basics: sample space, events, complement, AND/OR (30 min)",
           minutes: 30,
           module: "m1",
           tag: "Foundation",
           highYield: true,
           source: "Class Slides / Syllabus Mod 1",
           formula: "P(A^c) = 1 - P(A), \\quad P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
-          notes: "Sample space S is all possible outcomes. Mutually exclusive means A ∩ B = ∅, so P(A ∪ B) = P(A) + P(B). Axioms: 0 ≤ P(E) ≤ 1, P(S) = 1, countable additivity.",
-          example: "If P(A)=0.4, P(A∪B)=0.7, P(B)=p: if mutually exclusive p=0.3; if independent 0.7=0.4+p−0.4p ⇒ p=0.5."
+          notes: "Sample space S is all possible outcomes. Mutually exclusive means A ∩ B = ∅, so P(A ∪ B) = P(A) + P(B).",
+          example: "If P(A)=0.4, P(A∪B)=0.7, P(B)=p: if mutually exclusive p=0.3; if independent p=0.5."
         },
         {
           id: "d1-t2",
-          title: "Conditional Probability & Multiplication Rule",
+          title: "Conditional probability (40 min)",
           minutes: 40,
           module: "m1",
           tag: "Core Numerical",
           highYield: true,
           source: "1 Conditional Probability.pdf",
           formula: "P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}, \\quad P(E \\cap F) = P(E \\mid F)P(F)",
-          notes: "Restricts sample space to F (with P(F)>0). General multiplication rule: P(E₁∩E₂∩...∩Eₙ) = P(E₁)P(E₂|E₁)...P(Eₙ|E₁∩...∩Eₙ₋₁). Independence: P(A|B)=P(A) ⇔ P(A∩B)=P(A)P(B).",
-          example: "CIE 1 Q1: Two dice rolled. A={sum is 7}, B={at least one 6}. |B|=11, A∩B={(1,6),(6,1)} ⇒ P(A|B) = 2/11."
+          notes: "Restricts sample space to F (with P(F)>0). General multiplication rule & independence P(A|B)=P(A).",
+          example: "CIE 1 Q1: Two dice rolled. A={sum is 7}, B={at least one 6} ⇒ P(A|B) = 2/11."
         },
         {
           id: "d1-t3",
-          title: "Law of Total Probability & Bayes' Theorem",
+          title: "Law of total probability & Bayes' Theorem (35 min)",
           minutes: 35,
           module: "m1",
           tag: "Guaranteed 5-Mark",
           highYield: true,
           source: "2 Bayes Theorem and Law of Total Probability.pdf",
           formula: "P(B) = \\sum_{i=1}^n P(B\\mid A_i)P(A_i), \\quad P(A_j\\mid B) = \\frac{P(B\\mid A_j)P(A_j)}{\\sum_{i=1}^n P(B\\mid A_i)P(A_i)}",
-          notes: "Partition S into mutually exclusive, exhaustive events A₁,...,Aₙ. Use Total Probability to find overall P(B), then Bayes' rule to flip conditioning P(cause | effect).",
-          example: "CIE 1 Q6: Box 1 (1G,1R), Box 2 (2G,3R), equal chance. Given Green drawn: P(B₁|G) = (1/2·1/2) / (1/2·1/2 + 2/5·1/2) = 5/9."
+          notes: "Partition S into mutually exclusive, exhaustive events A₁,...,Aₙ.",
+          example: "CIE 1 Q6: Box 1 (1G,1R), Box 2 (2G,3R) ⇒ P(Box 1 | Green) = 5/9."
         },
         {
           id: "d1-t4",
-          title: "Definitions & Quick Quiz (Mod 1 Recall)",
+          title: "Definitions & quick quiz (15 min)",
           minutes: 15,
           module: "m1",
           tag: "5-Mark Theory",
           highYield: false,
           source: "Class Questions + CIE 1",
           formula: "P(E_1 \\cup E_2 \\cup \\dots) = \\sum P(E_i) \\text{ for disjoint } E_i",
-          notes: "Write crisp 5-mark definitions: Probability space, Partition of S, Independence vs Mutually Exclusive (disjoint events with >0 prob are NEVER independent!).",
+          notes: "Write crisp 5-mark definitions: Probability space, Partition of S, Independence vs Mutually Exclusive.",
           example: "Prove conditional probability P_F(E) = P(E|F) satisfies all 3 probability axioms."
         }
       ]
@@ -85,7 +574,7 @@ window.PROB_DATA = {
       dateLabel: "SAT 5 DEC",
       timeSlot: "4 Hours",
       title: "Discrete Distributions",
-      subtitle: "Bernoulli, Binomial, Poisson & Geometric Mastery",
+      subtitle: "Tutorial 2 & Tutorial 4 + Geometric Practice",
       color: "#ec4899",
       accent: "#fdf2f8",
       pdfs: [
@@ -97,62 +586,62 @@ window.PROB_DATA = {
       topics: [
         {
           id: "d2-t1",
-          title: "Bernoulli Distribution: PMF, Mean & Variance",
+          title: "Bernoulli PMF, mean, variance (45 min)",
           minutes: 45,
           module: "m2",
           tag: "Foundation",
           highYield: true,
           source: "Tutorial 2 (Ch 6)",
           formula: "P(X=x) = p^x(1-p)^{1-x}, \\; x\\in\\{0,1\\}; \\quad \\mathbb{E}[X]=p, \\; \\text{Var}(X)=p(1-p)",
-          notes: "Single trial with 2 outcomes: Success (1) with prob p, Failure (0) with prob 1−p. Since X²=X, E[X²]=p, so Var(X)=p−p²=p(1−p).",
+          notes: "Single trial with 2 outcomes: Success (1) with prob p, Failure (0) with prob 1−p.",
           example: "Sum of n independent Bern(p) random variables gives Binomial(n, p)."
         },
         {
           id: "d2-t2",
-          title: "Binomial Distribution: Identify n, p & Probabilities",
+          title: "Binomial: identify n, p (75 min)",
           minutes: 75,
           module: "m2",
           tag: "High-Yield Numerical",
           highYield: true,
           source: "Tutorial 2 + CIE 1",
           formula: "P(X=k) = \\binom{n}{k}p^k(1-p)^{n-k}, \\quad \\mathbb{E}[X]=np, \\; \\text{Var}(X)=np(1-p)",
-          notes: "Fixed n independent Bernoulli trials with constant p. Watch for 'at least', 'at most', 'fewer than' — use complement 1 − P(X ≤ ...).",
-          example: "CIE 1 Q7: Fair coin tossed 4 times, P(at least 3 heads) = P(X=3)+P(X=4) = 4/16 + 1/16 = 5/16."
+          notes: "Fixed n independent Bernoulli trials with constant p. Watch for 'at least' / 'at most'.",
+          example: "CIE 1 Q7: Fair coin tossed 4 times, P(at least 3 heads) = 5/16."
         },
         {
           id: "d2-t3",
-          title: "Poisson Distribution & Poisson Approximation to Binomial",
+          title: "Poisson & Poisson approximation (45 min)",
           minutes: 45,
           module: "m2",
           tag: "High-Yield Numerical",
           highYield: true,
           source: "Tutorial 2 (Ch 6)",
           formula: "P(X=k) = e^{-\\lambda}\\frac{\\lambda^k}{k!}, \\quad \\mathbb{E}[X]=\\lambda, \\; \\text{Var}(X)=\\lambda \\quad (\\lambda = np)",
-          notes: "Models rare events in fixed time/space. Scales linearly with interval (e.g., 2/hr ⇒ λ=6 in 3 hrs). Approximates Binom(n,p) when n is large, p is small, λ = np.",
+          notes: "Models rare events in fixed time/space. Approximates Binom(n,p) when n is large, p is small.",
           example: "CIE 1 Q8: Avg 2 calls/hr ⇒ λ=2. P(X=2) = e⁻²(2²/2!) = 2e⁻²."
         },
         {
           id: "d2-t4",
-          title: "Geometric Distribution: First Success & 3 Conditions",
+          title: "Geometric: first success (45 min)",
           minutes: 45,
           module: "m2",
           tag: "CIE 2 Pattern!",
           highYield: true,
           source: "Tutorial 4 + Geometric Practice PDF",
           formula: "P(X=k) = (1-p)^{k-1}p, \\quad F(k) = 1-(1-p)^k, \\quad \\mathbb{E}[X]=\\frac{1}{p}, \\; \\text{Var}(X)=\\frac{1-p}{p^2}",
-          notes: "3 Conditions (asked in CIE 2 Q1!): (1) Trials are independent, (2) Two outcomes (success/failure), (3) Constant success prob p. Also P(X > k) = (1−p)^k.",
-          example: "CIE 2 Q2: Positive result prob p=0.20. P(first positive on 4th trial) = (0.8)³(0.2) = 0.1024."
+          notes: "3 Conditions: Independent trials, 2 outcomes, constant p.",
+          example: "CIE 2 Q2: Positive result prob p=0.20 ⇒ P(X=4) = (0.8)³(0.2) = 0.1024."
         },
         {
           id: "d2-t5",
-          title: "Discrete Theory Recall + Extra Syllabus Topics (Random Walk, Gambler's Ruin, Multinomial)",
+          title: "Theory recall & practice (30 min)",
           minutes: 30,
           module: "m2",
           tag: "Syllabus Gap + Practice",
           highYield: true,
           source: "Syllabus Mod 2 + Ch 4/Ch 6 Notes",
           formula: "P(\\text{Multinomial}) = \\frac{n!}{k_1!\\cdots k_r!}p_1^{k_1}\\cdots p_r^{k_r}, \\quad y(n)=\\frac{n}{N}\\text{ (fair ruin)}",
-          notes: "Cover basic formulas for Simple Random Walk (Sₙ = X₁+...+Xₙ), Distribution of Fortune, Gambler's Ruin (P(reach N from i) = i/N if p=1/2; else (1−(q/p)^i)/(1−(q/p)^N)), Negative Binomial & Hypergeometric.",
+          notes: "Review Simple Random Walk, Distribution of Fortune, Gambler's Ruin, Multinomial, Negative Binomial & Hypergeometric.",
           example: "Ch 4 Ex 4.8: Fair coin, start with $50, target $200 ⇒ P(200 | 50) = 50/200 = 1/4."
         }
       ]
@@ -163,7 +652,7 @@ window.PROB_DATA = {
       dateLabel: "SUN 6 DEC",
       timeSlot: "4 Hours",
       title: "Continuous Distributions + Chebyshev & MGF",
-      subtitle: "PDF, CDF, Normal/Exp/Gamma, Chebyshev & Moments",
+      subtitle: "Tutorial 3 (Half), Tutorial 6, Tutorial 7/7a & Tutorial 8 (Partial)",
       color: "#8b5cf6",
       accent: "#f5f3ff",
       pdfs: [
@@ -173,79 +662,79 @@ window.PROB_DATA = {
         { name: "Tutorial 7_Moment Generating Functions.pdf", status: "PARTIAL" },
         { name: "Tutorial 8_Expectation.pdf", status: "PARTIAL" }
       ],
-      note: "Day 3 builds continuous calculus skills + Chebyshev (very scoring!) + MGF basics. Finish remaining Tutorial 3 & 8 on Day 4.",
+      note: "Day 3 builds continuous calculus skills + Chebyshev + MGF basics. Finish remaining Tutorial 3 & 8 on Day 4.",
       topics: [
         {
           id: "d3-t1",
-          title: "Integration Basics, PDF & CDF (Normalization + Bounds)",
+          title: "Integration basics, PDF, CDF (60 min)",
           minutes: 60,
           module: "m3",
           tag: "Core Numerical",
           highYield: true,
           source: "Tutorial 3 (Ch 7)",
           formula: "\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1, \\quad F_X(y)=\\int_{-\\infty}^y f(x)\\,dx, \\quad P(a\\le X\\le b)=F(b)-F(a)",
-          notes: "Power rule ∫xⁿ dx = xⁿ⁺¹/(n+1), ∫e^{ax} dx = e^{ax}/a. Remember P(X = a) = 0 for continuous RVs! To find constant c, integrate f(x) over support and set = 1.",
-          example: "CIE 1 Q10: f(x)=3/x⁴ for x≥1 ⇒ F(x)=1−1/x³. P(X<2 | X≥3/2) = (F(2)−F(1.5)) / (1−F(1.5)) = 37/64."
+          notes: "Power rule ∫xⁿ dx = xⁿ⁺¹/(n+1). Remember P(X = a) = 0 for continuous RVs!",
+          example: "CIE 1 Q10: f(x)=3/x⁴ for x≥1 ⇒ F(x)=1−1/x³ ⇒ P(X<2 | X≥3/2) = 37/64."
         },
         {
           id: "d3-t2",
-          title: "Continuous Expectation, Variance & E[g(X)]",
+          title: "Continuous expectation & variance (45 min)",
           minutes: 45,
           module: "m3",
           tag: "Core Numerical",
           highYield: true,
           source: "Tutorial 3 (Ch 7)",
           formula: "\\mathbb{E}[X]=\\int_{-\\infty}^{\\infty} x f(x)\\,dx, \\quad \\mathbb{E}[g(X)]=\\int_{-\\infty}^{\\infty} g(x)f(x)\\,dx, \\quad \\text{Var}(X)=\\mathbb{E}[X^2]-(\\mathbb{E}[X])^2",
-          notes: "Linearity: E[aX+b] = aE[X]+b, Var(aX+b) = a²Var(X). Always check if improper integrals converge!",
-          example: "CIE 1 Q9: f(x)=2x on [0,1] ⇒ E[X]=∫₀¹ 2x² dx = 2/3, E[X²]=∫₀¹ 2x³ dx = 1/2 ⇒ Var(X) = 1/2 − 4/9 = 1/18."
+          notes: "Linearity: E[aX+b] = aE[X]+b, Var(aX+b) = a²Var(X).",
+          example: "CIE 1 Q9: f(x)=2x on [0,1] ⇒ E[X]=2/3, Var(X) = 1/18."
         },
         {
           id: "d3-t3",
-          title: "Uniform, Normal, Exponential & Gamma Densities",
+          title: "Normal, Exponential, Gamma (35 min)",
           minutes: 35,
           module: "m3",
           tag: "Syllabus Core",
           highYield: true,
           source: "Syllabus Mod 3 + Ch 7/13",
           formula: "\\text{Exp}(\\lambda): f(x)=\\lambda e^{-\\lambda x} \\;(\\mu=\\tfrac{1}{\\lambda}, \\sigma^2=\\tfrac{1}{\\lambda^2}); \\quad \\text{Normal}: Z=\\frac{X-\\mu}{\\sigma}",
-          notes: "Uniform[a,b]: f=1/(b−a), μ=(a+b)/2, σ²=(b−a)²/12. Exponential: memoryless P(X>s+t|X>s)=P(X>t). Gamma(α,λ): f(x)=λ^α x^{α−1} e^{−λx}/Γ(α), μ=α/λ, σ²=α/λ².",
+          notes: "Uniform[a,b], Normal, Exponential (memoryless), and Gamma(α,λ).",
           example: "Bus waiting U(0,4): P(1<X<3) = (3−1)/(4−0) = 1/2."
         },
         {
           id: "d3-t4",
-          title: "Chebyshev's Inequality (Upper & Lower Bounds)",
+          title: "Chebyshev's Inequality (35 min)",
           minutes: 35,
           module: "m4",
           tag: "Guaranteed 5-Mark",
           highYield: true,
           source: "Tutorial 6 + CIE 2",
           formula: "P(|X-\\mu| \\ge k) \\le \\frac{\\sigma^2}{k^2}, \\qquad P(|X-\\mu| < k) \\ge 1 - \\frac{\\sigma^2}{k^2}",
-          notes: "Appeared 3 TIMES in CIE 2 (Q8, Q9, Q10)! Convert interval (a, b) around μ into |X−μ| < k. Watch whether question gives σ (std dev) or σ² (variance)!",
-          example: "CIE 2 Q9: μ=25, Var=25 ⇒ P(18 < X < 32) = P(|X−25| < 7) ≥ 1 − 25/49 = 24/49 ≈ 48.98%."
+          notes: "Appeared 3 TIMES in CIE 2 (Q8, Q9, Q10)!",
+          example: "CIE 2 Q9: μ=25, Var=25 ⇒ P(18 < X < 32) ≥ 1 − 25/49 = 24/49 ≈ 48.98%."
         },
         {
           id: "d3-t5",
-          title: "Moment Generating Functions (MGF) Definition & Moments",
+          title: "MGF definition (45 min)",
           minutes: 45,
           module: "m4",
           tag: "Core + Theory",
           highYield: true,
           source: "Tutorial 7 & Tutorial 7a",
           formula: "M_X(t)=\\mathbb{E}[e^{tX}], \\quad \\mathbb{E}[X^n]=M_X^{(n)}(0), \\quad M_{aX+b}(t)=e^{bt}M_X(at)",
-          notes: "Discrete: ∑ e^{tx}p(x). Continuous: ∫ e^{tx}f(x)dx. Moments: 1st=Mean, 2nd=Variance link, 3rd=Skewness, 4th=Kurtosis. Uniqueness + Sum of independent RVs: M_{X+Y}(t) = M_X(t)M_Y(t).",
-          example: "Ex 13.9: If M(t)=e^{3(e^t−1)}, match to Pois(λ) ⇒ λ=3 ⇒ P(X=0)=e⁻³."
+          notes: "1st–4th moments, uniqueness, sums of independent RVs M_{X+Y}(t) = M_X(t)M_Y(t).",
+          example: "Ex 13.9: If M(t)=e^{3(e^t−1)}, X ~ Pois(3) ⇒ P(X=0)=e⁻³."
         },
         {
           id: "d3-t6",
-          title: "Day 3 Formula & Theory Recall",
+          title: "Theory/formula recall (20 min)",
           minutes: 20,
           module: "m4",
           tag: "Revision",
           highYield: false,
           source: "Formula Sheet",
           formula: "M_{\\text{Exp}}(t)=\\frac{\\lambda}{\\lambda-t} \\;(t<\\lambda), \\quad M_{\\mathcal{N}}(t)=e^{\\mu t + \\frac{1}{2}\\sigma^2 t^2}",
-          notes: "Recite MGFs of Bernoulli, Binomial, Poisson, Geometric, Exponential, Normal, plus Chebyshev two-sided bounds without peeking.",
-          example: "Ex 13.3: M(t)=(1−2500t)⁻⁴ ⇒ M'(0)=10000, M''(0)=125000000 ⇒ SD=5000."
+          notes: "Recite MGFs + Chebyshev bounds without peeking.",
+          example: "Ex 13.3: M(t)=(1−2500t)⁻⁴ ⇒ SD=5000."
         }
       ]
     },
@@ -255,7 +744,7 @@ window.PROB_DATA = {
       dateLabel: "MON 7 DEC",
       timeSlot: "4 Hours",
       title: "Joint Distributions & Final Prep",
-      subtitle: "Bivariate PMF/PDF, Marginals, Covariance, Correlation & CIE Prep",
+      subtitle: "Tutorial 5, Joint Practice, Finish Tutorial 3 & 8 + CIE Papers",
       color: "#10b981",
       accent: "#ecfdf5",
       pdfs: [
@@ -265,79 +754,79 @@ window.PROB_DATA = {
         { name: "Tutorial 3_ Continious Distribution.pdf (Finish)", status: "FULL" },
         { name: "CIE_Probability_Theory_Answer_Scheme_Final.pdf + CIE 2", status: "SELECTED" }
       ],
-      note: "Joint Distributions + Marginals + Independence were HUGE in CIE 2 (Q4–Q7). Master both discrete tables and double integrals!",
+      note: "Joint Distributions + Marginals + Independence were HUGE in CIE 2 (Q4–Q7).",
       topics: [
         {
           id: "d4-t1",
-          title: "Joint PMF/PDF & Marginal Distributions",
+          title: "Joint PMF/PDF, marginals (60 min)",
           minutes: 60,
           module: "m5",
           tag: "Guaranteed 5-Mark",
           highYield: true,
           source: "Tutorial 5 + CIE 2 Q4-Q7",
           formula: "p_X(x)=\\sum_y p(x,y), \\quad f_X(x)=\\int_{-\\infty}^{\\infty} f(x,y)\\,dy, \\quad \\iint f(x,y)\\,dx\\,dy=1",
-          notes: "Discrete: sum across row for P_X(x), sum down column for P_Y(y). Continuous: integrate out the OTHER variable! Be super careful with integration limits (especially triangular regions 0 < x < y < 1).",
-          example: "CIE 2 Q6: f(x,y)=(3/11)(x+y²) on 0≤x≤1, 0≤y≤2 ⇒ f_X(x)=∫₀² (3/11)(x+y²)dy = (6x+8)/11."
+          notes: "Row/column sums for discrete; integrate out the OTHER variable for continuous.",
+          example: "CIE 2 Q6: f(x,y)=(3/11)(x+y²) on [0,1]×[0,2] ⇒ f_X(x)=(6x+8)/11."
         },
         {
           id: "d4-t2",
-          title: "Independence & Conditional Distributions / Expectations",
+          title: "Independence & conditional distributions (45 min)",
           minutes: 45,
           module: "m5",
           tag: "Core Numerical",
           highYield: true,
           source: "Tutorial 5 + Tutorial 8",
           formula: "f_{X\\mid Y}(x\\mid y)=\\frac{f_{X,Y}(x,y)}{f_Y(y)}, \\quad \\text{Indep} \\iff f(x,y)=f_X(x)f_Y(y) \\;\\forall x,y",
-          notes: "Must hold for EVERY (x,y) pair (and rectangular support)! Conditional expectation E[X|Y=y] = ∫ x f_{X|Y}(x|y) dx. Also check Var(X|Y=y) = E[X²|Y=y] − (E[X|Y=y])².",
-          example: "If P(X=2,Y=2)=1/6 but P_X(2)P_Y(2)=3/16 ≠ 1/6, X and Y are NOT independent."
+          notes: "Must hold for EVERY (x,y) pair!",
+          example: "If P(X=2,Y=2)=1/6 ≠ P_X(2)P_Y(2)=3/16 ⇒ NOT independent."
         },
         {
           id: "d4-t3",
-          title: "Covariance, Correlation & Variance of Sums",
+          title: "Covariance, correlation, variance of sums (40 min)",
           minutes: 40,
           module: "m5",
           tag: "High-Yield Numerical",
           highYield: true,
           source: "Tutorial 8 (Ch 12)",
           formula: "\\text{Cov}(X,Y)=\\mathbb{E}[XY]-\\mathbb{E}[X]\\mathbb{E}[Y], \\quad \\rho=\\frac{\\text{Cov}(X,Y)}{\\sigma_X\\sigma_Y}, \\quad \\text{Var}(aX+bY)=a^2\\text{Var}(X)+b^2\\text{Var}(Y)+2ab\\text{Cov}(X,Y)",
-          notes: "−1 ≤ ρ ≤ 1. Independent ⇒ Cov=0 & ρ=0 (converse NOT always true!). If uncorrelated, Var(X+Y)=Var(X)+Var(Y). E[X+Y]=E[X]+E[Y] ALWAYS holds.",
-          example: "Ch 12 Ex 12.1: Joint table gives E[XY]=0.2, E[X]=0.5, E[Y]=0.7 ⇒ Cov = 0.2 − 0.35 = −0.15, ρ ≈ −0.6547."
+          notes: "−1 ≤ ρ ≤ 1. Independent ⇒ Cov=0 & ρ=0.",
+          example: "Ex 12.1: Cov = 0.2 − 0.35 = −0.15, ρ ≈ −0.6547."
         },
         {
           id: "d4-t4",
-          title: "Finish Remaining Tutorial 3 & Tutorial 8 Problems",
+          title: "Finish Tutorial 3 & 8 (35 min)",
           minutes: 35,
           module: "m3",
           tag: "Completion",
           highYield: false,
           source: "Tutorial 3 & Tutorial 8",
           formula: "\\mathbb{E}[h(X,Y)] = \\iint h(x,y)f(x,y)\\,dx\\,dy",
-          notes: "Wrap up remaining continuous distribution exercises (7.4–7.9) and bivariate expectation/covariance problems (12.2–12.3).",
-          example: "Ex 12.3: Independent X~N(1,9), Y~Exp(2) ⇒ E[(X−1)²Y] = E[(X−1)²]E[Y] = Var(X)·(1/λ) = 9/2 = 4.5."
+          notes: "Wrap up remaining continuous & expectation exercises.",
+          example: "Ex 12.3: Independent X~N(1,9), Y~Exp(2) ⇒ E[(X−1)²Y] = 4.5."
         },
         {
           id: "d4-t5",
-          title: "Mixed Numericals Across CIE 1, CIE 2 & Practice PDFs",
+          title: "Mixed numericals (40 min)",
           minutes: 40,
           module: "m5",
           tag: "Exam Simulation",
           highYield: true,
           source: "CIE 1 + CIE 2 + Practice PDFs",
           formula: "\\text{Identify Dist} \\to \\text{Write Formula} \\to \\text{Substitute} \\to \\text{Simplify}",
-          notes: "Practice identifying the right distribution/theorem immediately without hints: Bayes vs Binomial vs Poisson vs Geometric vs Continuous PDF vs Joint vs Chebyshev.",
+          notes: "Practice identifying the right distribution/theorem without hints.",
           example: "Solve all 10 questions of CIE 2 in under 35 minutes cleanly."
         },
         {
           id: "d4-t6",
-          title: "1 Timed 5-Mark Theory Answer Practice",
+          title: "1 timed 5-mark theory answer (20 min)",
           minutes: 20,
           module: "m4",
           tag: "5-Mark Theory",
           highYield: true,
           source: "SEE Pattern Prep",
           formula: "\\text{Definition} + \\text{Conditions} + \\text{Formula} + \\text{CS Application / Example}",
-          notes: "SEE has theory + numericals (5 marks each subpart). Write clean 5-mark answers for: (1) Geometric conditions & PMF, (2) Chebyshev + WLLN, (3) MGF properties & CS apps (Tutorial 7a), (4) Axioms & Bayes.",
-          example: "Tutorial 7a CS apps: Randomized algorithms (Quicksort), Bloom filters/sketches, Queuing theory, ML moment matching, PRNG testing."
+          notes: "SEE has theory + numericals (5 marks each subpart).",
+          example: "Tutorial 7a CS apps: Randomized algos, Bloom filters, Queuing, ML, PRNG."
         }
       ]
     },
@@ -350,40 +839,37 @@ window.PROB_DATA = {
       subtitle: "Formula Sheet Sweep & 50-Mark SEE Exam Strategy",
       color: "#f59e0b",
       accent: "#fffbeb",
-      pdfs: [
-        { name: "Formula Sheet (In-App Cheat Sheet)", status: "FULL" }
-      ],
+      pdfs: [{ name: "Formula Sheet (In-App Cheat Sheet)", status: "FULL" }],
       note: "NO NEW TOPICS on Exam Day! Calm, confident revision + clean presentation in exam.",
       topics: [
         {
           id: "d5-t1",
-          title: "Revise Definitions & Formula Sheet (All 5 Modules)",
+          title: "Revise definitions & formula sheet (All 5 Modules)",
           minutes: 25,
           module: "m1",
           tag: "Final Polish",
           highYield: true,
           source: "All Modules",
           formula: "\\text{Bayes} + \\text{Bern/Binom/Pois/Geo} + \\text{PDF/CDF} + \\text{Joint/Cov} + \\text{Chebyshev/MGF}",
-          notes: "Skim every formula card in this app: Probability, Conditional, Bayes, Bernoulli/Binomial/Poisson/Geometric, PDF/CDF, Expectation/Variance, Joint Marginals, Independence, Covariance/Correlation, Chebyshev, MGF.",
-          example: "Check sign & boundary details: (1−p)^{k−1}p (starts at k=1), Var=E[X²]−(E[X])², Chebyshev ≥ vs <."
+          notes: "Skim every formula card without cramming anything new.",
+          example: "Check signs: (1−p)^{k−1}p, Var=E[X²]−(E[X])², Chebyshev ≥ vs <."
         },
         {
           id: "d5-t2",
-          title: "Exam Strategy Check: Attempt All 5 Questions (5×2×5 = 50 Marks)",
+          title: "Exam Strategy: Attempt all 5 questions (5×2×5 = 50 marks)",
           minutes: 10,
           module: "m4",
           tag: "Exam Strategy",
           highYield: true,
           source: "SEE Paper Pattern",
           formula: "\\text{5 Questions} \\times 2 \\text{ Subparts} \\times 5 \\text{ Marks} = 50 \\text{ Marks}",
-          notes: "1. Attempt all 5 questions (never leave blank!). 2. Prepare both theory & numericals. 3. In every answer: show Formula → Substitution → Steps → Final Result with units. 4. Manage time (~15–18 min per main question).",
-          example: "Even if stuck on arithmetic, writing the exact formula + substitution earns strong partial marks!"
+          notes: "Show formula → substitution → steps → final result. Manage time well.",
+          example: "Writing the exact formula + substitution earns strong partial marks!"
         }
       ]
     }
   ],
 
-  // Complete Official Syllabus Modules (CS3803 - 30L + 15T = 45 Hours)
   modules: [
     {
       id: "m1",
@@ -395,11 +881,11 @@ window.PROB_DATA = {
       subtopics: [
         { id: "s1-1", name: "Probability Spaces & Axioms of Probability", gap: false, formula: "0\\le P(E)\\le 1, \\; P(S)=1, \\; P(\\bigcup E_i)=\\sum P(E_i)", note: "Kolmogorov's 3 axioms; complements, union rule P(A∪B)=P(A)+P(B)−P(A∩B)." },
         { id: "s1-2", name: "Sample Space & Events (Complement, AND/OR)", gap: false, formula: "S = \\{\\omega\\}, \\quad P(A^c)=1-P(A)", note: "Finite equally likely outcomes: P(A) = |A|/|S|." },
-        { id: "s1-3", name: "Relative Frequency Interpretation", gap: true, formula: "P(E) = \\lim_{n\\to\\infty} \\frac{n_E}{n}", note: "Empirical/frequentist definition of probability as long-run proportion of successes in repeated trials." },
+        { id: "s1-3", name: "Relative Frequency Interpretation", gap: true, formula: "P(E) = \\lim_{n\\to\\infty} \\frac{n_E}{n}", note: "Empirical/frequentist definition of probability as long-run proportion of successes." },
         { id: "s1-4", name: "Conditional Probability & Multiplication Rule", gap: false, formula: "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}", note: "Defined for P(B)>0. Multiplication rule: P(A∩B)=P(A|B)P(B)." },
         { id: "s1-5", name: "Law of Total Probability & Partition of S", gap: false, formula: "P(B)=\\sum_{i=1}^n P(B\\mid A_i)P(A_i)", note: "A₁,...,Aₙ are pairwise disjoint, non-empty, and union to S." },
-        { id: "s1-6", name: "Bayes' Theorem (Special & Generalized)", gap: false, formula: "P(A_j\\mid B)=\\frac{P(B\\mid A_j)P(A_j)}{\\sum_i P(B\\mid A_i)P(A_i)}", note: "Updates prior P(Aⱼ) to posterior P(Aⱼ|B) given observed evidence B." },
-        { id: "s1-7", name: "Independence of Events", gap: false, formula: "P(A\\cap B)=P(A)P(B) \\iff P(A\\mid B)=P(A)", note: "If A,B independent then Aᶜ,Bᶜ are independent. Pairwise vs mutual independence." }
+        { id: "s1-6", name: "Bayes' Theorem (Special & Generalized)", gap: false, formula: "P(A_j\\mid B)=\\frac{P(B\\mid A_j)P(A_j)}{\\sum_i P(B\\mid A_i)P(A_i)}", note: "Updates prior P(Aⱼ) to posterior P(Aⱼ|B) given evidence B." },
+        { id: "s1-7", name: "Independence of Events", gap: false, formula: "P(A\\cap B)=P(A)P(B) \\iff P(A\\mid B)=P(A)", note: "If A,B independent then Aᶜ,Bᶜ are independent." }
       ]
     },
     {
@@ -410,16 +896,16 @@ window.PROB_DATA = {
       color: "#ec4899",
       description: "Discrete RVs, Bernoulli, Geometric, Binomial, Simple Random Walk (1D), Distribution of Fortune, Gambler's Ruin, Multinomial, Poisson & Poisson Approximation.",
       subtopics: [
-        { id: "s2-1", name: "Discrete Random Variables & PMF / CDF", gap: false, formula: "\\sum_x p(x) = 1, \\quad F(x)=\\sum_{t\\le x}p(t)", note: "Maps outcomes ω ∈ S to discrete numerical values; p(x) ≥ 0." },
-        { id: "s2-2", name: "Bernoulli Trials & Bernoulli Distribution", gap: false, formula: "P(X=1)=p, \\; P(X=0)=1-p, \\; \\mathbb{E}[X]=p, \\; \\text{Var}(X)=p(1-p)", note: "Building block for Binomial and Geometric distributions." },
-        { id: "s2-3", name: "Geometric Distribution (First Success)", gap: false, formula: "P(X=k)=(1-p)^{k-1}p, \\; \\mathbb{E}[X]=\\frac{1}{p}, \\; \\text{Var}(X)=\\frac{1-p}{p^2}", note: "3 key conditions: independent trials, 2 outcomes, constant p. Memoryless!" },
-        { id: "s2-4", name: "Binomial Distribution", gap: false, formula: "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}, \\; \\mu=np, \\; \\sigma^2=np(1-p)", note: "Number of successes in n independent Bernoulli(p) trials." },
-        { id: "s2-5", name: "Poisson Distribution", gap: false, formula: "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}, \\; \\mathbb{E}[X]=\\text{Var}(X)=\\lambda", note: "Models count of rare events occurring at average rate λ." },
-        { id: "s2-6", name: "Poisson Approximation to Binomial", gap: false, formula: "n\\to\\infty,\\; p_n\\to 0,\\; np_n\\to\\lambda \\implies \\text{Binom}(n,p_n)\\approx\\text{Pois}(\\lambda)", note: "Good approximation when n ≥ 20 and p ≤ 0.05 (or np ≤ 5)." },
-        { id: "s2-7", name: "Simple Random Walk (1D) & Distribution of the Fortune", gap: true, formula: "S_n = S_0 + \\sum_{i=1}^n X_i, \\; X_i\\in\\{+1,-1\\}; \\quad P(S_n=k)=\\binom{n}{\\frac{n+k}{2}}p^{\\frac{n+k}{2}}q^{\\frac{n-k}{2}}", note: "Gap Topic: At step n, if k=2j−n (j up-steps), E[Sₙ]=n(p−q), Var(Sₙ)=4npq. For fair walk (p=1/2), E[Sₙ]=0, Var(Sₙ)=n." },
-        { id: "s2-8", name: "Gambler's Ruin Problem", gap: true, formula: "P(\\text{reach }N\\mid i)=\\begin{cases} i/N & p=1/2 \\\\ \\frac{1-(q/p)^i}{1-(q/p)^N} & p\\neq 1/2 \\end{cases}", note: "Gap Topic (also in Ch 4 Ex 4.8!): Start with $i, win $1 with prob p, lose $1 with prob q=1−p, absorb at 0 or N." },
-        { id: "s2-9", name: "Multinomial Distribution", gap: true, formula: "P(X_1=k_1,\\dots,X_r=k_r)=\\frac{n!}{k_1!\\cdots k_r!}p_1^{k_1}\\cdots p_r^{k_r}", note: "Gap Topic: Generalizes Binomial to r > 2 categories per trial (∑kᵢ=n, ∑pᵢ=1). Marginal Xᵢ ~ Binom(n, pᵢ), Cov(Xᵢ,Xⱼ) = −npᵢpⱼ." },
-        { id: "s2-10", name: "Negative Binomial & Hypergeometric (Ch 6 Extras)", gap: false, formula: "\\text{NBin}: \\binom{k-1}{r-1}p^r(1-p)^{k-r}; \\quad \\text{Hyp}: \\frac{\\binom{m}{k}\\binom{N-m}{n-k}}{\\binom{N}{n}}", note: "Included in Tutorial 2 PDF! NBin = trials until r-th success; Hyp = sampling without replacement." }
+        { id: "s2-1", name: "Discrete Random Variables & PMF / CDF", gap: false, formula: "\\sum_x p(x) = 1, \\quad F(x)=\\sum_{t\\le x}p(t)", note: "Maps outcomes ω ∈ S to discrete values; p(x) ≥ 0." },
+        { id: "s2-2", name: "Bernoulli Trials & Bernoulli Distribution", gap: false, formula: "P(X=1)=p, \\; P(X=0)=1-p, \\; \\mathbb{E}[X]=p, \\; \\text{Var}(X)=p(1-p)", note: "Building block for Binomial and Geometric." },
+        { id: "s2-3", name: "Geometric Distribution (First Success)", gap: false, formula: "P(X=k)=(1-p)^{k-1}p, \\; \\mathbb{E}[X]=\\frac{1}{p}, \\; \\text{Var}(X)=\\frac{1-p}{p^2}", note: "3 conditions: independent trials, 2 outcomes, constant p." },
+        { id: "s2-4", name: "Binomial Distribution", gap: false, formula: "P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}, \\; \\mu=np, \\; \\sigma^2=np(1-p)", note: "Successes in n independent Bernoulli(p) trials." },
+        { id: "s2-5", name: "Poisson Distribution", gap: false, formula: "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!}, \\; \\mathbb{E}[X]=\\text{Var}(X)=\\lambda", note: "Rare event counts at rate λ." },
+        { id: "s2-6", name: "Poisson Approximation to Binomial", gap: false, formula: "n\\to\\infty,\\; p_n\\to 0,\\; np_n\\to\\lambda \\implies \\text{Binom}(n,p_n)\\approx\\text{Pois}(\\lambda)", note: "Use when n is large and p is small, with λ = np." },
+        { id: "s2-7", name: "Simple Random Walk (1D) & Distribution of the Fortune", gap: true, formula: "S_n = S_0 + \\sum_{i=1}^n X_i, \\; P(S_n=k)=\\binom{n}{\\frac{n+k}{2}}p^{\\frac{n+k}{2}}q^{\\frac{n-k}{2}}", note: "Gap Topic: E[Sₙ]=n(p−q), Var(Sₙ)=4npq." },
+        { id: "s2-8", name: "Gambler's Ruin Problem", gap: true, formula: "P(\\text{reach }N\\mid i)=\\begin{cases} i/N & p=1/2 \\\\ \\frac{1-(q/p)^i}{1-(q/p)^N} & p\\neq 1/2 \\end{cases}", note: "Gap Topic (also Ch 4 Ex 4.8): Start at $i, target $N, absorb at 0 or N." },
+        { id: "s2-9", name: "Multinomial Distribution", gap: true, formula: "P(X_1=k_1,\\dots,X_r=k_r)=\\frac{n!}{k_1!\\cdots k_r!}p_1^{k_1}\\cdots p_r^{k_r}", note: "Gap Topic: Generalizes Binomial to r categories (∑kᵢ=n, ∑pᵢ=1)." },
+        { id: "s2-10", name: "Negative Binomial & Hypergeometric (Ch 6 Extras)", gap: false, formula: "\\text{NBin}: \\binom{k-1}{r-1}p^r(1-p)^{k-r}; \\quad \\text{Hyp}: \\frac{\\binom{m}{k}\\binom{N-m}{n-k}}{\\binom{N}{n}}", note: "NBin = trials until r-th success; Hyp = sampling without replacement." }
       ]
     },
     {
@@ -430,12 +916,12 @@ window.PROB_DATA = {
       color: "#8b5cf6",
       description: "Continuous random variables, properties, CDF & PDF, Uniform, Normal, Exponential, and Gamma densities.",
       subtopics: [
-        { id: "s3-1", name: "Continuous RV Properties & PDF f(x)", gap: false, formula: "f(x)\\ge 0, \\quad \\int_{-\\infty}^\\infty f(x)\\,dx=1, \\quad P(X=a)=0", note: "Probability = area under density curve: P(a ≤ X ≤ b) = ∫ₐᵇ f(x)dx." },
-        { id: "s3-2", name: "Cumulative Distribution Function (CDF) F(x)", gap: false, formula: "F(x)=P(X\\le x)=\\int_{-\\infty}^x f(t)\\,dt, \\quad f(x)=F'(x)", note: "F is non-decreasing, F(−∞)=0, F(+∞)=1." },
-        { id: "s3-3", name: "Uniform Distribution U(a, b)", gap: false, formula: "f(x)=\\frac{1}{b-a} \\;(a\\le x\\le b), \\quad \\mu=\\frac{a+b}{2}, \\quad \\sigma^2=\\frac{(b-a)^2}{12}", note: "Equal density over interval [a,b]. P(c<X<d) = (d−c)/(b−a)." },
-        { id: "s3-4", name: "Normal (Gaussian) Distribution N(μ, σ²)", gap: true, formula: "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}, \\quad Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathcal{N}(0,1)", note: "Gap Topic: Bell-shaped symmetric curve. 68–95–99.7 empirical rule! Linear combo of independent Normals is Normal." },
-        { id: "s3-5", name: "Exponential Distribution Exp(λ)", gap: true, formula: "f(x)=\\lambda e^{-\\lambda x}\\;(x\\ge 0), \\; F(x)=1-e^{-\\lambda x}, \\; \\mu=\\frac{1}{\\lambda}, \\; \\sigma^2=\\frac{1}{\\lambda^2}", note: "Gap Topic: Time between Poisson events. Memoryless property: P(X > s+t | X > s) = P(X > t)." },
-        { id: "s3-6", name: "Gamma Distribution Γ(α, λ)", gap: true, formula: "f(x)=\\frac{\\lambda^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\lambda x}\\;(x>0), \\quad \\mu=\\frac{\\alpha}{\\lambda}, \\; \\sigma^2=\\frac{\\alpha}{\\lambda^2}", note: "Gap Topic: Wait time for α Poisson arrivals. Γ(n)=(n−1)! for integer n. Special case α=1 is Exp(λ)." }
+        { id: "s3-1", name: "Continuous RV Properties & PDF f(x)", gap: false, formula: "f(x)\\ge 0, \\quad \\int_{-\\infty}^\\infty f(x)\\,dx=1, \\quad P(X=a)=0", note: "Area under curve gives probability." },
+        { id: "s3-2", name: "Cumulative Distribution Function (CDF) F(x)", gap: false, formula: "F(x)=P(X\\le x)=\\int_{-\\infty}^x f(t)\\,dt, \\quad f(x)=F'(x)", note: "Non-decreasing, F(−∞)=0, F(+∞)=1." },
+        { id: "s3-3", name: "Uniform Distribution U(a, b)", gap: false, formula: "f(x)=\\frac{1}{b-a} \\;(a\\le x\\le b), \\quad \\mu=\\frac{a+b}{2}, \\quad \\sigma^2=\\frac{(b-a)^2}{12}", note: "Equal density over [a,b]." },
+        { id: "s3-4", name: "Normal (Gaussian) Distribution N(μ, σ²)", gap: true, formula: "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}, \\quad Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathcal{N}(0,1)", note: "Gap Topic: Symmetric bell curve; 68–95–99.7 rule." },
+        { id: "s3-5", name: "Exponential Distribution Exp(λ)", gap: true, formula: "f(x)=\\lambda e^{-\\lambda x}\\;(x\\ge 0), \\; F(x)=1-e^{-\\lambda x}, \\; \\mu=\\frac{1}{\\lambda}, \\; \\sigma^2=\\frac{1}{\\lambda^2}", note: "Gap Topic: Memoryless property P(X>s+t|X>s)=P(X>t)." },
+        { id: "s3-6", name: "Gamma Distribution Γ(α, λ)", gap: true, formula: "f(x)=\\frac{\\lambda^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\lambda x}\\;(x>0), \\quad \\mu=\\frac{\\alpha}{\\lambda}, \\; \\sigma^2=\\frac{\\alpha}{\\lambda^2}", note: "Gap Topic: Wait time for α Poisson arrivals." }
       ]
     },
     {
@@ -446,11 +932,11 @@ window.PROB_DATA = {
       color: "#06b6d4",
       description: "Expectation of RVs, variance and higher moments, moment generating functions, Chebyshev's Inequality.",
       subtopics: [
-        { id: "s4-1", name: "Expectation & Variance (Discrete + Continuous)", gap: false, formula: "\\mathbb{E}[X]=\\int xf(x)\\,dx, \\quad \\text{Var}(X)=\\mathbb{E}[(X-\\mu)^2]=\\mathbb{E}[X^2]-(\\mathbb{E}[X])^2", note: "Linearity: E[aX+b]=aE[X]+b; Scaling: Var(aX+b)=a²Var(X)." },
-        { id: "s4-2", name: "Higher Moments: Skewness & Kurtosis", gap: true, formula: "\\mu_r'=\\mathbb{E}[X^r], \\; \\text{Skew}=\\frac{\\mathbb{E}[(X-\\mu)^3]}{\\sigma^3}, \\; \\text{Kurt}=\\frac{\\mathbb{E}[(X-\\mu)^4]}{\\sigma^4}", note: "From Tutorial 7a: 1st moment=Mean, 2nd=Variance, 3rd=Skewness (asymmetry), 4th=Kurtosis (tail heaviness)." },
-        { id: "s4-3", name: "Moment Generating Function (MGF) Definition & Properties", gap: false, formula: "M_X(t)=\\mathbb{E}[e^{tX}], \\quad \\mathbb{E}[X^n]=M_X^{(n)}(0)", note: "M_{aX+b}(t)=e^{bt}M_X(at). Uniqueness: equal MGFs on an interval ⇒ same distribution!" },
-        { id: "s4-4", name: "MGF of Sums of Independent RVs & Joint MGF", gap: false, formula: "M_{X+Y}(t)=M_X(t)M_Y(t), \\quad M_{X,Y}(s,t)=\\mathbb{E}[e^{sX+tY}]", note: "Proves sum of indep Poissons is Poisson(λ₁+λ₂) and sum of indep Normals is Normal(μ₁+μ₂, σ₁²+σ₂²)." },
-        { id: "s4-5", name: "Chebyshev's Inequality & Weak Law of Large Numbers", gap: false, formula: "P(|X-\\mu|\\ge k)\\le \\frac{\\sigma^2}{k^2} \\iff P(|X-\\mu|\\ge k\\sigma)\\le \\frac{1}{k^2}", note: "Works for ANY distribution with finite mean & variance! Used to prove Chebyshev's Weak Law of Large Numbers." }
+        { id: "s4-1", name: "Expectation & Variance (Discrete + Continuous)", gap: false, formula: "\\mathbb{E}[X]=\\int xf(x)\\,dx, \\quad \\text{Var}(X)=\\mathbb{E}[X^2]-(\\mathbb{E}[X])^2", note: "Linearity: E[aX+b]=aE[X]+b; Scaling: Var(aX+b)=a²Var(X)." },
+        { id: "s4-2", name: "Higher Moments: Skewness & Kurtosis", gap: true, formula: "\\mu_r'=\\mathbb{E}[X^r], \\; \\text{Skew}=\\frac{\\mathbb{E}[(X-\\mu)^3]}{\\sigma^3}, \\; \\text{Kurt}=\\frac{\\mathbb{E}[(X-\\mu)^4]}{\\sigma^4}", note: "1st=Mean, 2nd=Variance, 3rd=Skewness, 4th=Kurtosis." },
+        { id: "s4-3", name: "Moment Generating Function (MGF) Definition & Properties", gap: false, formula: "M_X(t)=\\mathbb{E}[e^{tX}], \\quad \\mathbb{E}[X^n]=M_X^{(n)}(0)", note: "M_{aX+b}(t)=e^{bt}M_X(at). Uniqueness determines distribution!" },
+        { id: "s4-4", name: "MGF of Sums of Independent RVs & Joint MGF", gap: false, formula: "M_{X+Y}(t)=M_X(t)M_Y(t), \\quad M_{X,Y}(s,t)=\\mathbb{E}[e^{sX+tY}]", note: "Sum of indep Poissons / Normals proved via MGF product." },
+        { id: "s4-5", name: "Chebyshev's Inequality & Weak Law of Large Numbers", gap: false, formula: "P(|X-\\mu|\\ge k)\\le \\frac{\\sigma^2}{k^2} \\iff P(|X-\\mu|\\ge k\\sigma)\\le \\frac{1}{k^2}", note: "Universal bound for any distribution with finite variance." }
       ]
     },
     {
@@ -459,112 +945,110 @@ window.PROB_DATA = {
       title: "Module 5: Joint Distributions",
       hours: "08 Hours",
       color: "#10b981",
-      description: "Bivariate distributions & properties, sums of independent RVs, variance of a sum, correlation coefficient, independent RVs, conditional densities & expectations.",
+      description: "Bivariate distributions, sums of independent RVs, variance of a sum, correlation coefficient, independent RVs, conditional densities & expectations.",
       subtopics: [
-        { id: "s5-1", name: "Bivariate Discrete & Continuous Joint Distributions", gap: false, formula: "\\sum\\sum p(x,y)=1, \\quad \\int_{-\\infty}^\\infty\\int_{-\\infty}^\\infty f(x,y)\\,dx\\,dy=1", note: "Event probability P((X,Y) ∈ A) = sum or double integral over region A." },
-        { id: "s5-2", name: "Marginal PMFs & Marginal PDFs", gap: false, formula: "p_X(x)=\\sum_y p(x,y), \\quad f_X(x)=\\int_{-\\infty}^\\infty f(x,y)\\,dy", note: "Integrate/sum over ALL values of the unwanted variable (watch variable limits!)." },
-        { id: "s5-3", name: "Independent Random Variables", gap: false, formula: "f_{X,Y}(x,y)=f_X(x)f_Y(y) \\;\\forall (x,y), \\quad \\mathbb{E}[h(X)k(Y)]=\\mathbb{E}[h(X)]\\mathbb{E}[k(Y)]", note: "Also true for discrete: p_{X,Y}(x,y) = p_X(x)p_Y(y) for every cell in the table." },
-        { id: "s5-4", name: "Sums of Independent RVs & Variance of a Sum", gap: false, formula: "\\text{Var}(X+Y)=\\text{Var}(X)+\\text{Var}(Y)+2\\text{Cov}(X,Y)", note: "If independent (or uncorrelated), Cov(X,Y)=0 so Var(X+Y)=Var(X)+Var(Y). General: Var(∑aᵢXᵢ) = ∑aᵢ²Var(Xᵢ) + 2∑_{i<j}aᵢaⱼCov(Xᵢ,Xⱼ)." },
-        { id: "s5-5", name: "Covariance & Correlation Coefficient", gap: false, formula: "\\text{Cov}(X,Y)=\\mathbb{E}[XY]-\\mathbb{E}[X]\\mathbb{E}[Y], \\quad \\rho(X,Y)=\\frac{\\text{Cov}(X,Y)}{\\sqrt{\\text{Var}(X)\\text{Var}(Y)}}", note: "−1 ≤ ρ ≤ 1. ρ>0 positively correlated, ρ<0 negatively correlated, ρ=0 uncorrelated. |ρ|=1 ⇒ linear relation Y=aX+b." },
-        { id: "s5-6", name: "Conditional Densities & Conditional Expectations (Bayes' Rule)", gap: true, formula: "f_{X\\mid Y}(x\\mid y)=\\frac{f_{X,Y}(x,y)}{f_Y(y)}, \\quad \\mathbb{E}[X\\mid Y=y]=\\int x\\,f_{X\\mid Y}(x\\mid y)\\,dx", note: "Bayes' rule for densities: f_{Y|X}(y|x) = f_{X|Y}(x|y)f_Y(y) / f_X(x). E[X|Y] is a random variable; Tower property E[E[X|Y]] = E[X]." }
+        { id: "s5-1", name: "Bivariate Discrete & Continuous Joint Distributions", gap: false, formula: "\\sum\\sum p(x,y)=1, \\quad \\int_{-\\infty}^\\infty\\int_{-\\infty}^\\infty f(x,y)\\,dx\\,dy=1", note: "P((X,Y) ∈ A) = sum or double integral over region A." },
+        { id: "s5-2", name: "Marginal PMFs & Marginal PDFs", gap: false, formula: "p_X(x)=\\sum_y p(x,y), \\quad f_X(x)=\\int_{-\\infty}^\\infty f(x,y)\\,dy", note: "Integrate/sum over ALL values of the unwanted variable." },
+        { id: "s5-3", name: "Independent Random Variables", gap: false, formula: "f_{X,Y}(x,y)=f_X(x)f_Y(y) \\;\\forall (x,y), \\quad \\mathbb{E}[h(X)k(Y)]=\\mathbb{E}[h(X)]\\mathbb{E}[k(Y)]", note: "Must hold for every pair (x,y)." },
+        { id: "s5-4", name: "Sums of Independent RVs & Variance of a Sum", gap: false, formula: "\\text{Var}(X+Y)=\\text{Var}(X)+\\text{Var}(Y)+2\\text{Cov}(X,Y)", note: "If independent or uncorrelated, Var(X+Y)=Var(X)+Var(Y)." },
+        { id: "s5-5", name: "Covariance & Correlation Coefficient", gap: false, formula: "\\text{Cov}(X,Y)=\\mathbb{E}[XY]-\\mathbb{E}[X]\\mathbb{E}[Y], \\quad \\rho(X,Y)=\\frac{\\text{Cov}(X,Y)}{\\sqrt{\\text{Var}(X)\\text{Var}(Y)}}", note: "−1 ≤ ρ ≤ 1. Independent ⇒ ρ=0 (converse not always true)." },
+        { id: "s5-6", name: "Conditional Densities & Conditional Expectations (Bayes' Rule)", gap: true, formula: "f_{X\\mid Y}(x\\mid y)=\\frac{f_{X,Y}(x,y)}{f_Y(y)}, \\quad \\mathbb{E}[X\\mid Y=y]=\\int x\\,f_{X\\mid Y}(x\\mid y)\\,dx", note: "Tower property: E[E[X|Y]] = E[X]." }
       ]
     }
   ],
 
-  // All 17 PDFs in Probability_Theory.zip
   filesChecklist: [
-    { id: "f1", name: "1 Conditional Probability.pdf", day: "Day 1", plannedStatus: "FULL", category: "Notes", desc: "Ch 4: Conditional prob, multiplication rule, Monty Hall, Gambler's ruin, Ex 4.1–4.12" },
-    { id: "f2", name: "2 Bayes Theorem and Law of Total Probability.pdf", day: "Day 1", plannedStatus: "FULL", category: "Notes", desc: "HELM 35.4: Partition of S, Total Probability, Bayes' Theorem, Ex 13–14 & 9 Exercises" },
-    { id: "f3", name: "Questions done in Class.pdf", day: "Day 1", plannedStatus: "PARTIAL", category: "Class Slides", desc: "132-slide master class deck covering Prob Basics, Tut 2, 3, 4, 5, 6, 7a, 8" },
-    { id: "f4", name: "Tutorial 2_ Binomial Distribution, Possions distribution, Bernaulli.pdf", day: "Day 2", plannedStatus: "FULL", category: "Tutorial", desc: "Ch 6: Bern(p), Binom(n,p), Pois(λ), Poisson approx, Geo, NBin, Hyp, Ex 6.1–6.14" },
-    { id: "f5", name: "Tutorial 4_Geometric Distribution.pdf", day: "Day 2", plannedStatus: "FULL", category: "Tutorial", desc: "3 conditions, PMF, CDF, Mean, Variance, SD, Problems 1–4" },
-    { id: "f6", name: "Practice Questions of Geometric Distribution.pdf", day: "Day 2", plannedStatus: "FULL", category: "Practice", desc: "11 targeted Geometric distribution practice problems" },
-    { id: "f7", name: "Tutorial 3_ Continious Distribution.pdf", day: "Day 3 → 4", plannedStatus: "HALF→FULL", category: "Tutorial", desc: "Ch 7: PDF, CDF, E[X], E[g(X)], Uniform, Ex 7.1–7.9 + solutions" },
-    { id: "f8", name: "Tutorial 6_Chebyshevs Inequality.pdf", day: "Day 3", plannedStatus: "FULL", category: "Tutorial", desc: "Chebyshev's inequality, WLLN, Income/Height/Bounds Examples 1–4 + practice" },
-    { id: "f9", name: "Tutorial 7a.pdf", day: "Day 3", plannedStatus: "FULL REVIEW", category: "Tutorial", desc: "MGF moments (1st–4th), common MGF table, properties, CS applications + Ex 13.1–13.5" },
-    { id: "f10", name: "Tutorial 7_Moment Generating Functions.pdf", day: "Day 3", plannedStatus: "PARTIAL", category: "Tutorial", desc: "Ch 13: MGF derivations (Bern, Binom, Pois, Exp, Normal), Joint MGF, Ex 13.1–13.6" },
-    { id: "f11", name: "Tutorial 5_ Joint Probability Distribution.pdf", day: "Day 4", plannedStatus: "FULL", category: "Tutorial", desc: "Discrete Joint PMF, Marginals, Conditional, Independence, Continuous Joint PDF & 3D" },
-    { id: "f12", name: "Practice Questions of Joint Probability Distribution.pdf", day: "Day 4", plannedStatus: "FULL", category: "Practice", desc: "Joint PMF tables & double-integral marginal PDF practice problems" },
-    { id: "f13", name: "Tutorial 8_Expectation.pdf", day: "Day 3 → 4", plannedStatus: "PARTIAL→FULL", category: "Tutorial", desc: "Ch 12: E[g(X,Y)], Cov(X,Y), Var(aX+bY), Correlation ρ(X,Y), Conditional E[X|Y]" },
-    { id: "f14", name: "CIE_Probability_Theory_Question_Paper_Final.pdf", day: "Day 4", plannedStatus: "SELECTED", category: "Exam Paper", desc: "CIE 1 Question Paper (20 Marks: 5 MCQs + 5 NATs)" },
-    { id: "f15", name: "CIE_Probability_Theory_Answer_Scheme_Final.pdf", day: "Day 4", plannedStatus: "SELECTED", category: "Exam Paper", desc: "CIE 1 Official Answer Scheme with step-by-step mark split" },
-    { id: "f16", name: "CS3803_Probability Theory_CIE_2_Answer.pdf", day: "Day 4", plannedStatus: "SELECTED", category: "Exam Paper", desc: "CIE 2 Answer Scheme (25 Marks: 10×2.5 — Geometric, Joint, Chebyshev) — Same pattern as SEE!" },
+    { id: "f1", name: "1 Conditional Probability.pdf", day: "Tutorial 1 (Day 1)", plannedStatus: "FULL", category: "Notes", desc: "Ch 4: Conditional prob, multiplication rule, Monty Hall, Gambler's ruin, Ex 4.1–4.12" },
+    { id: "f2", name: "2 Bayes Theorem and Law of Total Probability.pdf", day: "Tutorial 1 (Day 1)", plannedStatus: "FULL", category: "Notes", desc: "HELM 35.4: Partition of S, Total Probability, Bayes' Theorem, Ex 13–14 & 9 Exercises" },
+    { id: "f3", name: "Questions done in Class.pdf", day: "Tutorial 1 (Day 1)", plannedStatus: "PARTIAL", category: "Class Slides", desc: "132-slide master class deck covering Prob Basics, Tut 2, 3, 4, 5, 6, 7a, 8" },
+    { id: "f4", name: "Tutorial 2_ Binomial Distribution, Possions distribution, Bernaulli.pdf", day: "Tutorial 2 (Day 2)", plannedStatus: "FULL", category: "Tutorial", desc: "Ch 6: Bern(p), Binom(n,p), Pois(λ), Poisson approx, Geo, NBin, Hyp, Ex 6.1–6.14" },
+    { id: "f5", name: "Tutorial 4_Geometric Distribution.pdf", day: "Tutorial 4 (Day 2)", plannedStatus: "FULL", category: "Tutorial", desc: "3 conditions, PMF, CDF, Mean, Variance, SD, Problems 1–4" },
+    { id: "f6", name: "Practice Questions of Geometric Distribution.pdf", day: "Tutorial 4 (Day 2)", plannedStatus: "FULL", category: "Practice", desc: "11 targeted Geometric distribution practice problems" },
+    { id: "f7", name: "Tutorial 3_ Continious Distribution.pdf", day: "Tutorial 3 (Day 3→4)", plannedStatus: "HALF→FULL", category: "Tutorial", desc: "Ch 7: PDF, CDF, E[X], E[g(X)], Uniform, Ex 7.1–7.9 + solutions" },
+    { id: "f8", name: "Tutorial 6_Chebyshevs Inequality.pdf", day: "Tutorial 6 (Day 3)", plannedStatus: "FULL", category: "Tutorial", desc: "Chebyshev's inequality, WLLN, Income/Height/Bounds Examples 1–4 + practice" },
+    { id: "f9", name: "Tutorial 7a.pdf", day: "Tutorial 7 (Day 3)", plannedStatus: "FULL REVIEW", category: "Tutorial", desc: "MGF moments (1st–4th), common MGF table, properties, CS applications + Ex 13.1–13.5" },
+    { id: "f10", name: "Tutorial 7_Moment Generating Functions.pdf", day: "Tutorial 7 (Day 3)", plannedStatus: "PARTIAL", category: "Tutorial", desc: "Ch 13: MGF derivations (Bern, Binom, Pois, Exp, Normal), Joint MGF, Ex 13.1–13.6" },
+    { id: "f11", name: "Tutorial 5_ Joint Probability Distribution.pdf", day: "Tutorial 5 (Day 4)", plannedStatus: "FULL", category: "Tutorial", desc: "Discrete Joint PMF, Marginals, Conditional, Independence, Continuous Joint PDF" },
+    { id: "f12", name: "Practice Questions of Joint Probability Distribution.pdf", day: "Tutorial 5 (Day 4)", plannedStatus: "FULL", category: "Practice", desc: "Joint PMF tables & double-integral marginal PDF practice problems" },
+    { id: "f13", name: "Tutorial 8_Expectation.pdf", day: "Tutorial 8 (Day 3→4)", plannedStatus: "PARTIAL→FULL", category: "Tutorial", desc: "Ch 12: E[g(X,Y)], Cov(X,Y), Var(aX+bY), Correlation ρ(X,Y), Conditional E[X|Y]" },
+    { id: "f14", name: "CIE_Probability_Theory_Question_Paper_Final.pdf", day: "CIE Pack (Day 4)", plannedStatus: "SELECTED", category: "Exam Paper", desc: "CIE 1 Question Paper (20 Marks: 5 MCQs + 5 NATs)" },
+    { id: "f15", name: "CIE_Probability_Theory_Answer_Scheme_Final.pdf", day: "CIE Pack (Day 4)", plannedStatus: "SELECTED", category: "Exam Paper", desc: "CIE 1 Official Answer Scheme with step-by-step mark split" },
+    { id: "f16", name: "CS3803_Probability Theory_CIE_2_Answer.pdf", day: "CIE Pack (Day 4)", plannedStatus: "SELECTED", category: "Exam Paper", desc: "CIE 2 Answer Scheme (25 Marks: 10×2.5 — Geometric, Joint, Chebyshev) — Same pattern as SEE!" },
     { id: "f17", name: "probability sem 5 Syllabus.pdf", day: "Ref", plannedStatus: "REF", category: "Syllabus", desc: "Official RV University CS3803 B.Sc(H) Sem V Syllabus (5 Modules, 45 Hours)" }
   ],
 
-  // Interactive Practice Questions (from CIE 1, CIE 2, and Tutorials)
   practiceQuestions: [
     {
       id: "pq1",
-      source: "CIE 1 Q1 (Mod 1)",
+      source: "CIE 1 Q1 (Tut 1)",
       topic: "Conditional Probability",
       question: "Two fair dice are rolled. Let A be the event that the sum is 7, and B be the event that at least one die shows 6. Find P(A | B).",
       options: ["1/6", "2/11", "1/11", "7/36"],
       answerIndex: 1,
-      solution: "B has 11 outcomes: {(6,1)..(6,6),(1,6)..(5,6)}. Outcomes in A∩B (sum=7 AND at least one 6) are {(1,6),(6,1)} (2 outcomes). So P(A|B) = (2/36)/(11/36) = 2/11."
+      solution: "B has 11 outcomes. Outcomes in A∩B (sum=7 AND at least one 6) are {(1,6),(6,1)} (2 outcomes). So P(A|B) = 2/11."
     },
     {
       id: "pq2",
-      source: "CIE 1 Q6 (Mod 1)",
+      source: "CIE 1 Q6 (Tut 1)",
       topic: "Bayes' Theorem",
       question: "Two boxes are chosen with equal probability. Box 1 has 1 green and 1 red ball; Box 2 has 2 green and 3 red balls. A green ball is drawn. Find P(Box 1 | Green).",
       options: ["1/2", "4/9", "5/9", "2/5"],
       answerIndex: 2,
-      solution: "P(B₁)=P(B₂)=1/2, P(G|B₁)=1/2, P(G|B₂)=2/5. By Bayes: P(B₁|G) = [(1/2)(1/2)] / [(1/2)(1/2) + (2/5)(1/2)] = (1/4)/(9/20) = 5/9."
+      solution: "P(B₁)=P(B₂)=1/2, P(G|B₁)=1/2, P(G|B₂)=2/5. By Bayes: P(B₁|G) = (1/4)/(1/4 + 1/5) = 5/9."
     },
     {
       id: "pq3",
-      source: "CIE 2 Q2 (Mod 2)",
+      source: "CIE 2 Q2 (Tut 4)",
       topic: "Geometric Distribution",
       question: "A laboratory test gives a positive result with probability 0.20 on each independent trial. What is the probability that the FIRST positive result occurs on the 4th trial?",
       options: ["0.1024", "0.2048", "0.0819", "0.4096"],
       answerIndex: 0,
-      solution: "X ~ Geometric(0.20). P(X=4) = (1−0.20)³(0.20) = (0.8)³(0.2) = 0.512 × 0.2 = 0.1024 = 64/625."
+      solution: "X ~ Geometric(0.20). P(X=4) = (0.8)³(0.2) = 0.512 × 0.2 = 0.1024 = 64/625."
     },
     {
       id: "pq4",
-      source: "CIE 1 Q8 (Mod 2)",
+      source: "CIE 1 Q8 (Tut 2)",
       topic: "Poisson Distribution",
       question: "A help desk receives an average of 2 calls per hour (Poisson). What is the probability of receiving exactly 2 calls in a given hour?",
       options: ["e⁻²", "2e⁻²", "4e⁻²", "1 − 3e⁻²"],
       answerIndex: 1,
-      solution: "λ = 2. P(X=2) = e⁻² · (2² / 2!) = e⁻² · (4/2) = 2e⁻²."
+      solution: "λ = 2. P(X=2) = e⁻² · (2² / 2!) = 2e⁻²."
     },
     {
       id: "pq5",
-      source: "CIE 1 Q10 (Mod 3)",
+      source: "CIE 1 Q10 (Tut 3)",
       topic: "Continuous PDF & CDF",
       question: "X has PDF f(x) = 3/x⁴ for x ≥ 1, and 0 otherwise. Find P(X < 2 | X ≥ 3/2).",
       options: ["19/27", "7/8", "37/64", "27/64"],
       answerIndex: 2,
-      solution: "F(x) = ∫₁ˣ 3/t⁴ dt = 1 − 1/x³. P(X ≥ 3/2) = 1 − F(3/2) = 1/(3/2)³ = 8/27. P(3/2 ≤ X < 2) = F(2) − F(3/2) = (7/8) − (19/27) = 37/216. Ratio = (37/216)/(8/27) = 37/64."
+      solution: "F(x) = 1 − 1/x³. P(X ≥ 3/2) = 8/27. P(3/2 ≤ X < 2) = 7/8 − 19/27 = 37/216. Ratio = 37/64."
     },
     {
       id: "pq6",
-      source: "CIE 2 Q8 (Mod 4)",
+      source: "CIE 2 Q8 (Tut 6)",
       topic: "Chebyshev's Inequality",
       question: "Student heights have mean 165 cm and standard deviation 5 cm. Using Chebyshev's inequality, what is the lower bound for the percentage of students between 155 cm and 175 cm?",
       options: ["50%", "75%", "88.9%", "68%"],
       answerIndex: 1,
-      solution: "Interval [155, 175] is |X − 165| < 10, so k = 10 and σ = 5 (2 std devs). P(|X − 165| < 10) ≥ 1 − 5²/10² = 1 − 25/100 = 3/4 = 75%."
+      solution: "|X − 165| < 10, so k = 10 and σ = 5. P(|X − 165| < 10) ≥ 1 − 5²/10² = 3/4 = 75%."
     },
     {
       id: "pq7",
-      source: "Tutorial 7 (Mod 4)",
+      source: "Tutorial 7",
       topic: "Moment Generating Function",
       question: "Suppose X has MGF m(t) = e^{3(e^t − 1)}. What is P(X = 0)?",
       options: ["e⁻¹", "e⁻³", "3e⁻³", "1 − e⁻³"],
       answerIndex: 1,
-      solution: "Match m(t) = e^{λ(e^t−1)} ⇒ X ~ Poisson(λ=3). Therefore P(X=0) = e⁻³ · 3⁰/0! = e⁻³."
+      solution: "Match m(t) = e^{λ(e^t−1)} ⇒ X ~ Poisson(λ=3). P(X=0) = e⁻³."
     },
     {
       id: "pq8",
-      source: "CIE 2 Q6-7 (Mod 5)",
+      source: "CIE 2 Q6-7 (Tut 5)",
       topic: "Joint Continuous PDF",
       question: "X and Y have joint density f(x,y) = (3/11)(x + y²) for 0 ≤ x ≤ 1, 0 ≤ y ≤ 2. What is the marginal density f_X(x) on [0, 1]?",
       options: ["(3x + 4)/11", "(6x + 8)/11", "(6x + 4)/11", "(3x + 8)/11"],
       answerIndex: 1,
-      solution: "f_X(x) = ∫₀² (3/11)(x + y²) dy = (3/11)[xy + y³/3]₀² = (3/11)(2x + 8/3) = (6x + 8)/11."
+      solution: "f_X(x) = ∫₀² (3/11)(x + y²) dy = (3/11)(2x + 8/3) = (6x + 8)/11."
     }
   ]
 };
