@@ -3,38 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS3803 Probability Theory • Pookie Bunny Study Tracker 🐰🎀</title>
+  <title>CS3803 Probability Theory • Princess Bunny Study Studio 👑🐰</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Floating Sparkles & Math Symbols -->
+  <!-- Dreamy Aesthetic Watercolor Cherry-Blossom Background -->
+  <div class="aesthetic-bg" aria-hidden="true"></div>
+  <div class="aesthetic-veil" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Petals, Sparkles & Math Symbols -->
   <div class="bg-decor" aria-hidden="true">
-    <span class="float-sym" style="left:5%;top:11%;animation-delay:0s;">P(A|B)</span>
-    <span class="float-sym" style="left:87%;top:14%;animation-delay:1.8s;">∑ p(x)=1</span>
-    <span class="float-sym" style="left:11%;top:54%;animation-delay:3.2s;">𝔼[X]</span>
-    <span class="float-sym" style="left:82%;top:62%;animation-delay:2.4s;">e⁻λ λᵏ/k!</span>
-    <span class="float-sym" style="left:45%;top:84%;animation-delay:4.1s;">σ²/k²</span>
-    <span class="float-sym" style="left:91%;top:86%;animation-delay:1.1s;">Mₓ(t)</span>
-    <span class="float-petal" style="left:18%;top:22%;animation-delay:0.5s;">🌸</span>
-    <span class="float-petal" style="left:72%;top:32%;animation-delay:2.2s;">🎀</span>
-    <span class="float-petal" style="left:32%;top:72%;animation-delay:3.7s;">✨</span>
-    <span class="float-petal" style="left:65%;top:78%;animation-delay:1.5s;">🍓</span>
+    <span class="float-petal" style="left:6%;top:14%;animation-delay:0s;">🌸</span>
+    <span class="float-petal" style="left:90%;top:18%;animation-delay:1.4s;">✨</span>
+    <span class="float-petal" style="left:14%;top:62%;animation-delay:2.8s;">🌸</span>
+    <span class="float-petal" style="left:84%;top:66%;animation-delay:0.9s;">🎀</span>
+    <span class="float-petal" style="left:48%;top:85%;animation-delay:3.3s;">🌸</span>
+    <span class="float-petal" style="left:72%;top:28%;animation-delay:2.1s;">💫</span>
+    <span class="float-sym" style="left:5%;top:42%;animation-delay:0.6s;">P(A|B)</span>
+    <span class="float-sym" style="left:88%;top:45%;animation-delay:2.5s;">𝔼[X]</span>
   </div>
 
   <!-- Confetti & Particle Canvas -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Baby Bunny Unlocked Toast Banner -->
+  <!-- Baby Princess Bunny Unlocked Toast -->
   <div class="baby-toast" id="baby-toast" hidden>
-    <div class="baby-toast-icon">🎀🐇</div>
+    <div class="baby-toast-icon">👑🐇</div>
     <div>
-      <div class="baby-toast-title" id="baby-toast-title">New Baby Bunny Born!</div>
-      <div class="baby-toast-sub" id="baby-toast-sub">Boba joined in her Strawberry Bow Frock!</div>
+      <div class="baby-toast-title" id="baby-toast-title">New Princess Baby Bunny Born!</div>
+      <div class="baby-toast-sub" id="baby-toast-sub">Boba joined in her Rose Quartz Princess Ballgown!</div>
     </div>
   </div>
 
@@ -43,10 +45,10 @@
     <header class="hero-card">
       <div class="hero-top">
         <div class="brand">
-          <div class="brand-badge">CS3803 • RVU Sem V • Tutorial-Wise Tracker</div>
-          <h1>Probability Theory <span class="gradient-text">Pookie Bunny Studio</span> 🎀🐰</h1>
+          <div class="brand-badge">👑 CS3803 • RVU Sem V • Royal Study Sanctuary</div>
+          <h1>Probability Theory <span class="princess-serif">Princess Bunny Studio</span> 🌸🐰</h1>
           <p class="subtitle">
-            Complete tutorials to hatch baby bunnies in frocks, focus with the study timer & feed Mochi! •
+            Complete tutorials to welcome baby princess bunnies in ballgowns, care for Mochi's health/washroom/sleep & study with the focus timer •
             <span class="pattern-pill">SEE: 5 Qs × 2 subparts × 5 marks = 50 marks</span>
           </p>
         </div>
@@ -55,22 +57,22 @@
           <div class="countdown-label">🎯 SEE Exam • Tue 8 Dec 2026</div>
           <div class="countdown-timer" id="countdown-timer">--d --h --m</div>
           <div class="bunny-status-pill" id="bunny-level-pill">
-            <span id="bunny-level-emoji">🎀</span>
-            <span id="bunny-level-text">Level 1: Pookie Mochi</span>
+            <span id="bunny-level-emoji">👑</span>
+            <span id="bunny-level-text">Level 1: Princess Mochi</span>
           </div>
         </div>
       </div>
 
-      <!-- 3-Column Studio Grid: Overall Ring | Stats + Nursery | Focus Timer -->
+      <!-- 3-Column Studio Grid: Overall Ring | Progress + Care Suite + Nursery | Focus Timer -->
       <div class="studio-grid">
-        <!-- Left: Main Progress Ring -->
+        <!-- Left: Overall Ring -->
         <div class="ring-panel">
           <div class="ring-wrap">
             <svg class="progress-ring" viewBox="0 0 140 140">
               <defs>
                 <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6366f1" />
-                  <stop offset="50%" stop-color="#ec4899" />
+                  <stop offset="0%" stop-color="#f472b6" />
+                  <stop offset="50%" stop-color="#a855f7" />
                   <stop offset="100%" stop-color="#f59e0b" />
                 </linearGradient>
               </defs>
@@ -83,14 +85,14 @@
             </div>
           </div>
           <div class="ring-caption" id="overall-fraction">0 / 0 checkpoints</div>
-          <div class="baby-counter-pill" id="baby-counter-pill">🍼 0 / 9 Baby Bunnies</div>
+          <div class="baby-counter-pill" id="baby-counter-pill">👑 0 / 9 Princess Babies</div>
         </div>
 
-        <!-- Middle: Stats + Meadow Track + Nursery + Pantry -->
+        <!-- Middle: Breakdown + Care Suite + Nursery -->
         <div class="stats-panel">
           <div class="mini-stats-row">
             <div class="stat-tile" data-accent="pink">
-              <div class="stat-head">🎀 Tutorials Done</div>
+              <div class="stat-head">👑 Tutorials Done</div>
               <div class="stat-val" id="tut-stat">0 / 9</div>
               <div class="mini-bar"><div class="mini-fill" id="tut-bar"></div></div>
             </div>
@@ -111,11 +113,11 @@
             </div>
           </div>
 
-          <!-- Meadow Track -->
+          <!-- Meadow Road -->
           <div class="meadow-track-card">
             <div class="meadow-header">
-              <span>🌸 Mochi & Babies' Exam Road</span>
-              <span class="carrot-bank" id="carrot-count">🥕 0 Treats • 💖 Happiness 100%</span>
+              <span>🌸 Royal Study Carriage Road</span>
+              <span class="carrot-bank" id="carrot-count">🥕 0 Treats • 👑 0 Babies</span>
             </div>
             <div class="meadow-track">
               <div class="meadow-fill" id="meadow-fill"></div>
@@ -126,36 +128,73 @@
                 <span class="milestone">75%</span>
                 <span class="milestone">🎓 100%</span>
               </div>
-              <div class="track-runner" id="track-runner">🐇🎀</div>
+              <div class="track-runner" id="track-runner">🐇👑</div>
             </div>
           </div>
 
-          <!-- Pookie Baby Bunny Nursery -->
+          <!-- PRINCESS BUNNY CARE SUITE: Health, Hunger, Washroom, Sleep -->
+          <div class="care-suite-card">
+            <div class="care-suite-head">
+              <span>🏰 Princess Mochi Care & Wellness</span>
+              <span class="care-mood-pill" id="care-mood-pill">✨ Feeling Royal & Happy!</span>
+            </div>
+
+            <div class="care-meters-grid">
+              <div class="care-meter">
+                <div class="care-meter-top">
+                  <span>❤️ Health</span>
+                  <strong id="health-pct">90%</strong>
+                </div>
+                <div class="care-bar"><div class="care-fill health-fill" id="health-fill" style="width:90%"></div></div>
+              </div>
+              <div class="care-meter">
+                <div class="care-meter-top">
+                  <span>🍓 Hunger</span>
+                  <strong id="hunger-pct">75%</strong>
+                </div>
+                <div class="care-bar"><div class="care-fill hunger-fill" id="hunger-fill" style="width:75%"></div></div>
+              </div>
+              <div class="care-meter">
+                <div class="care-meter-top">
+                  <span>🫧 Washroom</span>
+                  <strong id="washroom-pct">85%</strong>
+                </div>
+                <div class="care-bar"><div class="care-fill washroom-fill" id="washroom-fill" style="width:85%"></div></div>
+              </div>
+              <div class="care-meter">
+                <div class="care-meter-top">
+                  <span>😴 Sleep</span>
+                  <strong id="sleep-pct">85%</strong>
+                </div>
+                <div class="care-bar"><div class="care-fill sleep-fill" id="sleep-fill" style="width:85%"></div></div>
+              </div>
+            </div>
+
+            <div class="care-actions-row">
+              <div class="snack-buttons" id="snack-buttons"></div>
+              <div class="room-buttons">
+                <button class="care-action-btn washroom-btn" id="washroom-btn">🚽 Washroom</button>
+                <button class="care-action-btn bath-btn" id="bath-btn">🫧 Bubble Bath</button>
+                <button class="care-action-btn sleep-btn" id="sleep-btn">🛏️ Sleep / Nap</button>
+                <button class="care-action-btn vitamin-btn" id="vitamin-btn">💊 Vitamins</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Princess Baby Bunny Nursery -->
           <div class="nursery-card">
             <div class="nursery-head">
-              <span>🍼 Pookie Baby Bunny Nursery (Complete any 1 Tutorial = 1 Baby in a Frock!)</span>
+              <span>👑 Royal Princess Nursery (Complete any 1 Tutorial = 1 Princess Baby in a Ballgown!)</span>
               <span class="nursery-sub" id="nursery-sub">0/9 roaming</span>
             </div>
             <div class="nursery-row" id="nursery-row"></div>
-          </div>
-
-          <!-- Feed the Bunny Pantry -->
-          <div class="pantry-card">
-            <div class="pantry-left">
-              <span class="pantry-title">🍓 Feed Mochi & Babies:</span>
-              <div class="snack-buttons" id="snack-buttons"></div>
-            </div>
-            <div class="belly-meter-wrap">
-              <span class="belly-label">Belly Joy: <strong id="belly-pct">60%</strong></span>
-              <div class="belly-bar"><div class="belly-fill" id="belly-fill" style="width:60%"></div></div>
-            </div>
           </div>
         </div>
 
         <!-- Right: Study Focus Timer -->
         <aside class="focus-panel" id="focus-panel">
           <div class="focus-header">
-            <span>⏱️ Focus Timer</span>
+            <span>⏱️ Study Focus Timer</span>
             <button class="sound-toggle" id="sound-toggle" title="Toggle completion chime">🔔</button>
           </div>
           <div class="focus-topic-label" id="focus-topic-label">Ready to focus on CS3803!</div>
@@ -179,19 +218,19 @@
             <button class="focus-start-btn" id="focus-start-btn">▶ Start</button>
             <button class="focus-reset-btn" id="focus-reset-btn" title="Reset Timer">↺</button>
           </div>
-          <div class="focus-sessions-pill" id="focus-sessions-pill">🌟 0 Focus Sessions (+3 🥕/session)</div>
+          <div class="focus-sessions-pill" id="focus-sessions-pill">🌟 0 Focus Sessions (+3 🥕)</div>
         </aside>
       </div>
 
       <!-- Bunny Controls & Utility Actions -->
       <div class="toolbar-row">
         <div class="bunny-controls">
-          <span class="ctrl-label">🐰 Pookie Squad:</span>
-          <button class="pill-btn active" data-bunny-mode="roam">🌿 Roam Screen</button>
+          <span class="ctrl-label">👑 Royal Squad:</span>
+          <button class="pill-btn active" data-bunny-mode="roam">🌸 Roam Meadow</button>
           <button class="pill-btn" data-bunny-mode="follow">✨ Follow Cursor</button>
           <button class="pill-btn" data-bunny-mode="corner">🛋️ Cozy Corner</button>
-          <button class="pill-btn frock-btn" id="cycle-frock-btn">👗 Change Mochi's Frock</button>
-          <button class="pill-btn" id="pet-bunny-btn">💖 Cheer Squad!</button>
+          <button class="pill-btn frock-btn" id="cycle-frock-btn">👗 Change Princess Gown</button>
+          <button class="pill-btn" id="pet-bunny-btn">💖 Pet & Cheer!</button>
         </div>
         <div class="data-controls">
           <button class="ghost-btn" id="export-btn">⬇ Export</button>
@@ -200,9 +239,9 @@
       </div>
     </header>
 
-    <!-- Navigation Tabs (Tutorial-Wise Default!) -->
+    <!-- Navigation Tabs -->
     <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="tutorials">🎀 Tutorial-Wise (1–9)</button>
+      <button class="nav-tab active" data-tab="tutorials">👑 Tutorial-Wise (1–9)</button>
       <button class="nav-tab" data-tab="plan">📅 5-Day Study Plan</button>
       <button class="nav-tab" data-tab="syllabus">📚 Syllabus Modules (1–5)</button>
       <button class="nav-tab" data-tab="pdfs">📄 All 17 PDFs</button>
@@ -224,13 +263,12 @@
       </div>
     </div>
 
-    <!-- Dynamic Tab Content -->
     <main id="main-content" class="main-content"></main>
 
     <footer class="exam-footer">
       <div class="footer-card">
         <h3>🏆 SEE Exam Day Golden Rules • Tue 8 Dec 2026</h3>
-        <p>Attempt all 5 questions (5 × 2 × 5 = 50 marks) • Theory + Numericals • Show Formula → Substitution → Steps → Final Answer • Mochi & her Pookie Squad believe in you! 💜🎀</p>
+        <p>Attempt all 5 questions (5 × 2 × 5 = 50 marks) • Theory + Numericals • Show Formula → Substitution → Steps → Final Answer • Princess Mochi & her Royal Babies believe in you! 👑🌸</p>
       </div>
     </footer>
   </div>
@@ -259,115 +297,218 @@
     </div>
   </div>
 
-  <!-- Mama Mochi the Pookie Bunny (Wearing Ruffled Frock + Bow!) -->
-  <div id="roaming-bunny" class="roaming-bunny" role="button" tabindex="0" aria-label="Mama Mochi the Pookie Bunny — click to pet!">
-    <div class="bunny-bubble" id="bunny-bubble" hidden>Finish 1 Tutorial to get a Pookie Baby Bunny! 🎀</div>
+  <!-- REALISTIC CUTE PRINCESS BUNNY MOCHI (Painterly Gradients, Glossy Lashes, Princess Ballgown & Tiara + Sleep Bed + Washroom Tub!) -->
+  <div id="roaming-bunny" class="roaming-bunny" role="button" tabindex="0" aria-label="Princess Bunny Mochi — click to pet!">
+    <div class="bunny-bubble" id="bunny-bubble" hidden>Finish 1 Tutorial to welcome a Princess Baby Bunny! 👑</div>
+    <div class="sleep-zzz" aria-hidden="true"><span>Z</span><span>z</span><span>z</span><span>💤</span></div>
+    <div class="washroom-bubbles" aria-hidden="true"><span>🫧</span><span>✨</span><span>🫧</span></div>
+
     <div class="bunny-sprite" id="bunny-sprite">
-      <svg class="bunny-svg" viewBox="0 0 130 140" width="106" height="114">
-        <ellipse class="b-shadow" cx="65" cy="128" rx="32" ry="7" fill="rgba(236,72,153,0.18)" />
+      <svg class="bunny-svg" viewBox="0 0 160 175" width="122" height="134">
+        <defs>
+          <!-- Realistic Soft Fur Gradients -->
+          <radialGradient id="furHeadGrad" cx="44%" cy="34%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="68%" stop-color="#fff9fb" />
+            <stop offset="100%" stop-color="#f1e4f3" />
+          </radialGradient>
+          <radialGradient id="furBodyGrad" cx="45%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="72%" stop-color="#fdf4f8" />
+            <stop offset="100%" stop-color="#eadbec" />
+          </radialGradient>
+          <linearGradient id="earInnerGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fbcfe8" />
+            <stop offset="60%" stop-color="#f9a8d4" />
+            <stop offset="100%" stop-color="#f472b6" stop-opacity="0.7" />
+          </linearGradient>
+          <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="irisGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#4c1d95" />
+            <stop offset="60%" stop-color="#1e1b4b" />
+            <stop offset="100%" stop-color="#09071a" />
+          </radialGradient>
+          <linearGradient id="mamaGownGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" class="gown-stop-top" stop-color="#f9a8d4" />
+            <stop offset="55%" class="gown-stop-mid" stop-color="#f472b6" />
+            <stop offset="100%" class="gown-stop-bot" stop-color="#db2777" />
+          </linearGradient>
+          <linearGradient id="goldTiaraGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+        </defs>
 
-        <!-- Hero Cape (75%+) -->
-        <path class="b-cape" d="M38 72 Q15 96 24 118 Q48 110 56 102 Z" fill="#f43f5e" opacity="0" />
-
-        <!-- Fluffy Tail -->
-        <circle class="b-tail" cx="30" cy="103" r="10" fill="#ffffff" stroke="#e2d9f3" stroke-width="2" />
-
-        <!-- Feet -->
-        <ellipse cx="50" cy="121" rx="11" ry="6" fill="#fff8fb" stroke="#d8c8ec" stroke-width="2" />
-        <ellipse cx="78" cy="121" rx="11" ry="6" fill="#ffffff" stroke="#d8c8ec" stroke-width="2" />
-
-        <!-- Bunny Upper Torso -->
-        <ellipse cx="64" cy="84" rx="22" ry="18" fill="#ffffff" stroke="#d8c8ec" stroke-width="2" />
-
-        <!-- POOKIE FROCK (Flared Ruffled Dress + Lace + Polka Dots + Bow) -->
-        <g class="pookie-frock">
-          <!-- Scalloped Lace Trim Under Skirt -->
-          <path d="M35 112 Q42 119 49 112 Q56 119 64 112 Q72 119 79 112 Q86 119 93 112 L88 104 L40 104 Z" class="frock-trim" fill="#fbcfe8" stroke="#f9a8d4" stroke-width="1.4" />
-          <!-- Main Flared Skirt -->
-          <path d="M47 76 Q64 79 81 76 L94 111 Q64 117 34 111 Z" class="frock-dress" fill="#f472b6" stroke="#db2777" stroke-width="2" stroke-linejoin="round" />
-          <!-- Cute Peter Pan Lace Collar -->
-          <path d="M49 74 Q56 83 64 76 Q72 83 79 74 Z" class="frock-trim" fill="#fbcfe8" stroke="#db2777" stroke-width="1.3" />
-          <!-- Polka Dots on Frock -->
-          <circle cx="51" cy="95" r="2.6" class="frock-dots" fill="#fff1f2" opacity="0.9" />
-          <circle cx="64" cy="102" r="2.8" class="frock-dots" fill="#fff1f2" opacity="0.9" />
-          <circle cx="77" cy="94" r="2.6" class="frock-dots" fill="#fff1f2" opacity="0.9" />
-          <circle cx="57" cy="107" r="2.1" class="frock-dots" fill="#fff1f2" opacity="0.85" />
-          <circle cx="72" cy="106" r="2.1" class="frock-dots" fill="#fff1f2" opacity="0.85" />
-          <!-- Waist Ribbon + Bow -->
-          <path d="M45 84 Q64 88 83 84" fill="none" class="frock-bow-stroke" stroke="#db2777" stroke-width="3.5" stroke-linecap="round" />
-          <polygon points="64,85 55,80 55,90" class="frock-bow" fill="#db2777" />
-          <polygon points="64,85 73,80 73,90" class="frock-bow" fill="#db2777" />
-          <circle cx="64" cy="85" r="2.8" fill="#fdf2f8" />
+        <!-- Cozy Princess Canopy Pillow Bed (visible when sleeping) -->
+        <g class="b-sleep-bed" opacity="0">
+          <ellipse cx="80" cy="148" rx="64" ry="18" fill="#fbcfe8" stroke="#f472b6" stroke-width="2.5" />
+          <ellipse cx="80" cy="143" rx="54" ry="13" fill="#fff1f2" stroke="#f9a8d4" stroke-width="1.5" />
+          <path d="M26 142 Q80 128 134 142 Q128 162 80 163 Q32 162 26 142 Z" fill="#f9a8d4" opacity="0.65" />
         </g>
 
-        <!-- Ears -->
+        <!-- Cozy Washroom Porcelain Bubble Tub (visible in washroom/bath) -->
+        <g class="b-washroom-tub" opacity="0">
+          <ellipse cx="80" cy="153" rx="54" ry="12" fill="#bae6fd" opacity="0.55" />
+          <path d="M32 126 Q32 154 80 154 Q128 154 128 126 Z" fill="#ffffff" stroke="#7dd3fc" stroke-width="2.6" />
+          <ellipse cx="80" cy="126" rx="48" ry="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2" />
+          <!-- Fluffy Soap Bubbles on Rim -->
+          <circle cx="44" cy="123" r="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
+          <circle cx="57" cy="120" r="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
+          <circle cx="104" cy="122" r="9" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
+          <circle cx="116" cy="125" r="7" fill="#ffffff" stroke="#bae6fd" stroke-width="1.4" />
+        </g>
+
+        <!-- Soft Ground Shadow -->
+        <ellipse class="b-shadow" cx="80" cy="156" rx="42" ry="9" fill="rgba(190, 24, 93, 0.16)" />
+
+        <!-- Fluffy Cotton Tail -->
+        <g class="b-tail">
+          <circle cx="34" cy="124" r="12" fill="url(#furBodyGrad)" stroke="#dfc9e6" stroke-width="1.8" />
+          <circle cx="31" cy="120" r="6" fill="#ffffff" opacity="0.7" />
+        </g>
+
+        <!-- Realistic Soft Bunny Feet -->
+        <ellipse cx="62" cy="148" rx="13" ry="7" fill="url(#furBodyGrad)" stroke="#d8c4e0" stroke-width="1.8" />
+        <ellipse cx="98" cy="148" rx="13" ry="7" fill="url(#furBodyGrad)" stroke="#d8c4e0" stroke-width="1.8" />
+        <ellipse cx="64" cy="149" rx="4" ry="2.2" fill="#fbcfe8" />
+        <ellipse cx="100" cy="149" rx="4" ry="2.2" fill="#fbcfe8" />
+
+        <!-- PRINCESS BALLGOWN FROCK (Multi-tiered Satin + Shimmering Tulle + Lace + Puff Sleeves + Pearls) -->
+        <g class="princess-gown">
+          <!-- Back Full Tulle Underskirt -->
+          <path d="M48 94 Q80 86 112 94 L132 142 Q80 156 28 142 Z" class="frock-tulle" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" opacity="0.92" />
+          <!-- Scalloped Lace Hem -->
+          <path d="M27 140 Q36 149 45 141 Q54 150 63 142 Q72 151 80 142 Q88 151 97 142 Q106 150 115 141 Q124 149 133 140 L127 132 L33 132 Z" class="frock-trim" fill="#fff1f2" stroke="#f9a8d4" stroke-width="1.4" />
+          <!-- Main Satin Princess Skirt -->
+          <path d="M56 91 Q80 96 104 91 L126 136 Q80 148 34 136 Z" fill="url(#mamaGownGrad)" stroke="#be185d" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Draping Princess Overskirt Swags -->
+          <path d="M56 93 Q68 118 80 107 Q92 118 104 93" fill="#ffffff" opacity="0.28" />
+          <path d="M44 114 Q62 128 80 116 Q98 128 116 114" fill="none" class="frock-trim-stroke" stroke="#fff1f2" stroke-width="2" stroke-dasharray="3 3" opacity="0.85" />
+          <!-- Sparkling Skirt Gems / Stars -->
+          <polygon points="56,120 58,124 62,124 59,127 60,131 56,128 52,131 53,127 50,124 54,124" class="frock-gem" fill="#fde047" opacity="0.9" />
+          <polygon points="104,120 106,124 110,124 107,127 108,131 104,128 100,131 101,127 98,124 102,124" class="frock-gem" fill="#fde047" opacity="0.9" />
+          <circle cx="80" cy="126" r="2.8" class="frock-gem" fill="#fde047" />
+          <!-- Puff Princess Sleeves -->
+          <ellipse cx="48" cy="87" rx="11" ry="9" class="frock-tulle" fill="#fbcfe8" stroke="#be185d" stroke-width="1.6" />
+          <ellipse cx="112" cy="87" rx="11" ry="9" class="frock-tulle" fill="#fbcfe8" stroke="#be185d" stroke-width="1.6" />
+          <!-- Sweetheart Bodice -->
+          <path d="M57 82 Q80 88 103 82 L104 95 Q80 99 56 95 Z" class="frock-dress" fill="#f472b6" stroke="#be185d" stroke-width="1.6" />
+          <!-- Pearl Necklace -->
+          <circle cx="67" cy="81" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
+          <circle cx="72" cy="83" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
+          <circle cx="77" cy="84" r="2.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
+          <circle cx="83" cy="84" r="2.2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
+          <circle cx="88" cy="83" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
+          <circle cx="93" cy="81" r="2.1" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.7" />
+          <!-- Satin Waist Ribbon & Princess Bow -->
+          <path d="M55 94 Q80 100 105 94" fill="none" class="frock-bow-stroke" stroke="#be185d" stroke-width="4" stroke-linecap="round" />
+          <polygon points="80,96 68,89 68,103" class="frock-bow" fill="#be185d" />
+          <polygon points="80,96 92,89 92,103" class="frock-bow" fill="#be185d" />
+          <circle cx="80" cy="96" r="3.4" class="frock-gem" fill="#fde047" stroke="#be185d" stroke-width="1" />
+        </g>
+
+        <!-- Realistic Fluffy Bunny Ears (with soft shading & inner fur) -->
         <g class="b-ear-left">
-          <ellipse cx="50" cy="30" rx="9" ry="23" transform="rotate(-10 50 30)" fill="#ffffff" stroke="#d8c8ec" stroke-width="2.4" />
-          <ellipse cx="50" cy="32" rx="4.5" ry="15" transform="rotate(-10 50 32)" fill="#fbcfe8" />
+          <path d="M62 48 C50 18, 52 5, 62 6 C71 7, 74 26, 71 48 Z" fill="url(#furHeadGrad)" stroke="#d8c4e0" stroke-width="2" />
+          <path d="M62 44 C56 23, 57 12, 62 12 C67 13, 68 25, 67 44 Z" fill="url(#earInnerGrad)" />
         </g>
         <g class="b-ear-right">
-          <ellipse cx="78" cy="29" rx="9" ry="23" transform="rotate(10 78 29)" fill="#ffffff" stroke="#d8c8ec" stroke-width="2.4" />
-          <ellipse cx="78" cy="31" rx="4.5" ry="15" transform="rotate(10 78 31)" fill="#fbcfe8" />
-          <!-- Matching Pookie Ear Bow! -->
-          <g transform="translate(83, 38) rotate(16)">
-            <polygon points="0,0 -8,-5 -8,5" class="frock-bow" fill="#db2777" />
-            <polygon points="0,0 8,-5 8,5" class="frock-bow" fill="#db2777" />
-            <circle cx="0" cy="0" r="2.5" fill="#fff" />
+          <path d="M98 48 C110 18, 108 5, 98 6 C89 7, 86 26, 89 48 Z" fill="url(#furHeadGrad)" stroke="#d8c4e0" stroke-width="2" />
+          <path d="M98 44 C104 23, 103 12, 98 12 C93 13, 92 25, 93 44 Z" fill="url(#earInnerGrad)" />
+          <!-- Satin Ear Bow -->
+          <g transform="translate(103, 35) rotate(18)">
+            <polygon points="0,0 -10,-6 -10,6" class="frock-bow" fill="#be185d" />
+            <polygon points="0,0 10,-6 10,6" class="frock-bow" fill="#be185d" />
+            <circle cx="0" cy="0" r="3" fill="#fff1f2" />
           </g>
         </g>
 
-        <!-- Head -->
-        <ellipse cx="64" cy="57" rx="25" ry="22" fill="#ffffff" stroke="#d8c8ec" stroke-width="2.4" />
+        <!-- Realistic Cute Bunny Head (soft pear cheeks & forehead fluff) -->
+        <path d="M46 61 C44 43, 60 35, 80 35 C100 35, 116 43, 114 61 C116 74, 104 84, 80 84 C56 84, 44 74, 46 61 Z"
+              fill="url(#furHeadGrad)" stroke="#d8c4e0" stroke-width="2" />
+        <!-- Fluffy Forehead Tuft -->
+        <path d="M75 36 Q78 30 81 36 Q84 31 86 36" fill="url(#furHeadGrad)" stroke="#d8c4e0" stroke-width="1.3" stroke-linecap="round" />
 
-        <!-- Grad Cap (100%) -->
+        <!-- Golden Princess Tiara / Crown -->
+        <g class="princess-tiara">
+          <path d="M64 38 L68 26 L75 33 L80 22 L85 33 L92 26 L96 38 Z" fill="url(#goldTiaraGrad)" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round" />
+          <circle cx="80" cy="31" r="2.8" class="frock-gem" fill="#ec4899" />
+          <circle cx="70" cy="34" r="1.7" fill="#ffffff" />
+          <circle cx="90" cy="34" r="1.7" fill="#ffffff" />
+        </g>
+
+        <!-- Grad Cap Overlay at 100% -->
         <g class="b-gradcap" opacity="0">
-          <polygon points="64,28 39,37 64,45 89,37" fill="#312e81" stroke="#1e1b4b" stroke-width="1.5" />
-          <rect x="52" y="40" width="24" height="7" rx="2" fill="#312e81" />
-          <line x1="87" y1="37" x2="89" y2="51" stroke="#fbbf24" stroke-width="2.5" />
-          <circle cx="89" cy="52" r="3" fill="#fbbf24" />
+          <polygon points="80,14 54,23 80,31 106,23" fill="#312e81" stroke="#1e1b4b" stroke-width="1.5" />
+          <rect x="68" y="26" width="24" height="6" rx="2" fill="#312e81" />
+          <line x1="104" y1="23" x2="106" y2="37" stroke="#fbbf24" stroke-width="2.4" />
+          <circle cx="106" cy="38" r="3" fill="#fbbf24" />
         </g>
 
-        <!-- Rosy Cheeks -->
-        <ellipse cx="47" cy="62" rx="5.5" ry="3.5" fill="#fda4af" opacity="0.75" />
-        <ellipse cx="81" cy="62" rx="5.5" ry="3.5" fill="#fda4af" opacity="0.75" />
+        <!-- Soft Watercolor Cheek Blush -->
+        <ellipse cx="56" cy="68" rx="9" ry="5.5" fill="url(#blushGrad)" />
+        <ellipse cx="104" cy="68" rx="9" ry="5.5" fill="url(#blushGrad)" />
 
-        <!-- Eyes -->
+        <!-- Glossy Realistic Cute Eyes + Eyelashes -->
         <g class="b-eyes-open">
-          <circle cx="54" cy="55" r="4.1" fill="#1e1b4b" />
-          <circle cx="55.5" cy="53.5" r="1.4" fill="#ffffff" />
-          <circle cx="74" cy="55" r="4.1" fill="#1e1b4b" />
-          <circle cx="75.5" cy="53.5" r="1.4" fill="#ffffff" />
+          <!-- Left Eye -->
+          <ellipse cx="66" cy="59" rx="6.2" ry="7.2" fill="url(#irisGrad)" />
+          <circle cx="64" cy="56" r="2.4" fill="#ffffff" />
+          <circle cx="68.2" cy="61.5" r="1.2" fill="#ffffff" opacity="0.9" />
+          <path d="M59 56 Q61 51 64 52" fill="none" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M58 58 L60 56" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" />
+          <!-- Right Eye -->
+          <ellipse cx="94" cy="59" rx="6.2" ry="7.2" fill="url(#irisGrad)" />
+          <circle cx="92" cy="56" r="2.4" fill="#ffffff" />
+          <circle cx="96.2" cy="61.5" r="1.2" fill="#ffffff" opacity="0.9" />
+          <path d="M101 56 Q99 51 96 52" fill="none" stroke="#1e1b4b" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M102 58 L100 56" stroke="#1e1b4b" stroke-width="1.5" stroke-linecap="round" />
         </g>
+
+        <!-- Happy / Sleeping Closed Eyelashes -->
         <g class="b-eyes-happy" opacity="0">
-          <path d="M49 56 Q54 50 59 56" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M69 56 Q74 50 79 56" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M59 60 Q66 53 73 60" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M87 60 Q94 53 101 60" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+        <g class="b-eyes-sleep" opacity="0">
+          <path d="M59 59 Q66 64 73 59" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M58 60 L56 62" stroke="#1e1b4b" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M87 59 Q94 64 101 59" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M102 60 L104 62" stroke="#1e1b4b" stroke-width="1.4" stroke-linecap="round" />
         </g>
 
-        <!-- Glasses (25%+) -->
+        <!-- Smart Study Glasses (25%+) -->
         <g class="b-glasses" opacity="0">
-          <circle cx="54" cy="55" r="7" fill="none" stroke="#6366f1" stroke-width="2" />
-          <circle cx="74" cy="55" r="7" fill="none" stroke="#6366f1" stroke-width="2" />
-          <line x1="61" y1="55" x2="67" y2="55" stroke="#6366f1" stroke-width="2" />
+          <circle cx="66" cy="59" r="9" fill="none" stroke="#a855f7" stroke-width="1.8" />
+          <circle cx="94" cy="59" r="9" fill="none" stroke="#a855f7" stroke-width="1.8" />
+          <line x1="75" y1="59" x2="85" y2="59" stroke="#a855f7" stroke-width="1.8" />
         </g>
 
-        <!-- Nose & Mouth -->
-        <ellipse cx="64" cy="60" rx="3" ry="2.2" fill="#f472b6" />
-        <path d="M60 64 Q64 67 64 62.5 Q64 67 68 64" fill="none" stroke="#4c1d95" stroke-width="1.8" stroke-linecap="round" />
+        <!-- Fluffy Bunny Muzzle, Shiny Pink Nose & Mouth -->
+        <ellipse cx="75.5" cy="70" rx="5.5" ry="4" fill="#ffffff" opacity="0.85" />
+        <ellipse cx="84.5" cy="70" rx="5.5" ry="4" fill="#ffffff" opacity="0.85" />
+        <path d="M76 64 Q80 62 84 64 Q82 68.5 80 68.5 Q78 68.5 76 64 Z" fill="#f472b6" stroke="#db2777" stroke-width="0.8" />
+        <circle cx="78.8" cy="64.8" r="1.1" fill="#ffffff" opacity="0.85" />
+        <path d="M75 72 Q78 75.5 80 70.5 Q82 75.5 85 72" fill="none" stroke="#6b21a8" stroke-width="1.8" stroke-linecap="round" />
 
-        <!-- Whiskers -->
-        <line x1="36" y1="58" x2="45" y2="59" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" />
-        <line x1="36" y1="63" x2="45" y2="62" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" />
-        <line x1="83" y1="59" x2="92" y2="58" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" />
-        <line x1="83" y1="62" x2="92" y2="63" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" />
+        <!-- Delicate Whiskers -->
+        <line x1="40" y1="64" x2="54" y2="66" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
+        <line x1="39" y1="70" x2="54" y2="69" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
+        <line x1="120" y1="64" x2="106" y2="66" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
+        <line x1="121" y1="70" x2="106" y2="69" stroke="#d8b4fe" stroke-width="1.3" stroke-linecap="round" />
 
-        <!-- Cute Paws -->
-        <ellipse cx="45" cy="87" rx="6" ry="4.5" fill="#ffffff" stroke="#d8c8ec" stroke-width="2" />
-        <ellipse cx="83" cy="87" rx="6" ry="4.5" fill="#ffffff" stroke="#d8c8ec" stroke-width="2" />
+        <!-- Soft Rounded Paws -->
+        <ellipse cx="55" cy="99" rx="7" ry="5" fill="url(#furHeadGrad)" stroke="#d8c4e0" stroke-width="1.6" />
+        <ellipse cx="105" cy="99" rx="7" ry="5" fill="url(#furHeadGrad)" stroke="#d8c4e0" stroke-width="1.6" />
       </svg>
     </div>
   </div>
 
-  <!-- Container for Roaming Pookie Baby Bunnies! -->
+  <!-- Container for Roaming Princess Baby Bunnies! -->
   <div id="baby-bunnies-layer" aria-hidden="false"></div>
 
   <script src="data.js"></script>

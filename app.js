@@ -19,7 +19,11 @@
           done: parsed.done || {},
           quizSolved: parsed.quizSolved || {},
           bonusCarrots: Number(parsed.bonusCarrots || 0),
-          bellyJoy: Number(parsed.bellyJoy ?? 65),
+          health: Number(parsed.health ?? 92),
+          hunger: Number(parsed.hunger ?? 78),
+          washroom: Number(parsed.washroom ?? 86),
+          sleep: Number(parsed.sleep ?? 88),
+          sleeping: Boolean(parsed.sleeping || false),
           frockIdx: Number(parsed.frockIdx || 0),
           focusSessions: Number(parsed.focusSessions || 0)
         };
@@ -29,7 +33,11 @@
       done: {},
       quizSolved: {},
       bonusCarrots: 0,
-      bellyJoy: 65,
+      health: 92,
+      hunger: 78,
+      washroom: 86,
+      sleep: 88,
+      sleeping: false,
       frockIdx: 0,
       focusSessions: 0
     };
@@ -242,10 +250,9 @@
 
     document.getElementById("meadow-fill").style.width = `${m.overallPct}%`;
     document.getElementById("track-runner").style.left = `${Math.min(97, Math.max(3, m.overallPct))}%`;
-    document.getElementById("carrot-count").textContent = `🥕 ${m.treats} Treats • 💖 Joy ${state.bellyJoy}%`;
+    document.getElementById("carrot-count").textContent = `🥕 ${m.treats} Treats • 👑 ${m.tutCompletedCount} Babies`;
 
-    document.getElementById("belly-pct").textContent = `${state.bellyJoy}%`;
-    document.getElementById("belly-fill").style.width = `${state.bellyJoy}%`;
+    updateCareUI();
 
     const lvl = getBunnyLevel(m.overallPct);
     document.getElementById("bunny-level-emoji").textContent = lvl.emoji;
@@ -796,13 +803,50 @@
   });
 
   // ===================================================
-  // FEED THE BUNNY PANTRY & FROCK THEME
+  // PRINCESS BUNNY CARE: HEALTH, HUNGER, WASHROOM, SLEEP
   // ===================================================
+  function clampCare(v) {
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+
+  function updateCareUI() {
+    state.health = clampCare(state.health);
+    state.hunger = clampCare(state.hunger);
+    state.washroom = clampCare(state.washroom);
+    state.sleep = clampCare(state.sleep);
+
+    document.getElementById("health-pct").textContent = `${state.health}%`;
+    document.getElementById("health-fill").style.width = `${state.health}%`;
+
+    document.getElementById("hunger-pct").textContent = `${state.hunger}%`;
+    document.getElementById("hunger-fill").style.width = `${state.hunger}%`;
+
+    document.getElementById("washroom-pct").textContent = `${state.washroom}%`;
+    document.getElementById("washroom-fill").style.width = `${state.washroom}%`;
+
+    document.getElementById("sleep-pct").textContent = `${state.sleep}%`;
+    document.getElementById("sleep-fill").style.width = `${state.sleep}%`;
+
+    const sleepBtn = document.getElementById("sleep-btn");
+    if (sleepBtn) {
+      sleepBtn.classList.toggle("is-active", state.sleeping);
+      sleepBtn.textContent = state.sleeping ? "☀️ Wake Up" : "🛏️ Sleep / Nap";
+    }
+
+    const moodEl = document.getElementById("care-mood-pill");
+    if (state.sleeping) moodEl.textContent = "💤 Napping peacefully in princess bed...";
+    else if (state.health < 45) moodEl.textContent = "💊 Needs Vitamins & Care!";
+    else if (state.washroom < 40) moodEl.textContent = "🚽 Needs Washroom Break!";
+    else if (state.hunger < 40) moodEl.textContent = "🍓 Tummy rumbles! Feed Mochi!";
+    else if (state.sleep < 40) moodEl.textContent = "😴 Getting sleepy! Time for a nap!";
+    else moodEl.textContent = "✨ Feeling Royal & Happy!";
+  }
+
   function renderPantry() {
     const wrap = document.getElementById("snack-buttons");
     wrap.innerHTML = DATA.snacks
       .map(
-        (s) => `<button class="snack-btn" data-snack-id="${s.id}" title="Feed ${s.name} (+${s.energy}% Joy)">${s.emoji} ${s.name.split(" ")[1] || s.name}</button>`
+        (s) => `<button class="snack-btn" data-snack-id="${s.id}" title="Feed ${s.name} (+${s.hunger}% Hunger, +${s.health}% Health)">${s.emoji} ${s.name.split(" ")[1] || s.name}</button>`
       )
       .join("");
   }
@@ -812,7 +856,10 @@
     if (!btn) return;
     const snack = DATA.snacks.find((s) => s.id === btn.getAttribute("data-snack-id"));
     if (!snack) return;
-    state.bellyJoy = Math.min(100, state.bellyJoy + snack.energy);
+    state.sleeping = false;
+    state.hunger = clampCare(state.hunger + snack.hunger);
+    state.health = clampCare(state.health + snack.health);
+    state.washroom = clampCare(state.washroom - 6); // Eating increases washroom need slightly!
     state.bonusCarrots += 1;
     saveState();
     updateDashboard(false);
@@ -821,13 +868,68 @@
     }
   });
 
+  document.getElementById("washroom-btn").addEventListener("click", () => {
+    state.sleeping = false;
+    state.washroom = 100;
+    state.health = clampCare(state.health + 6);
+    saveState();
+    updateCareUI();
+    if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(false);
+  });
+
+  document.getElementById("bath-btn").addEventListener("click", () => {
+    state.sleeping = false;
+    state.washroom = 100;
+    state.health = clampCare(state.health + 12);
+    saveState();
+    updateCareUI();
+    if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(true);
+  });
+
+  document.getElementById("vitamin-btn").addEventListener("click", (e) => {
+    state.sleeping = false;
+    state.health = 100;
+    saveState();
+    updateCareUI();
+    spawnPopText(e.clientX, e.clientY - 12, "❤️ Health 100%!");
+    if (window.BunnyCompanion) window.BunnyCompanion.celebrate("💊 Royal vitamins taken! Health 100%! ❤️👑");
+  });
+
+  document.getElementById("sleep-btn").addEventListener("click", () => {
+    state.sleeping = !state.sleeping;
+    saveState();
+    updateCareUI();
+    if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(state.sleeping);
+  });
+
+  // Gentle real-time wellness loop (every 12s)
+  setInterval(() => {
+    if (state.sleeping) {
+      state.sleep = clampCare(state.sleep + 6);
+      state.health = clampCare(state.health + 2);
+      if (state.sleep >= 100) {
+        state.sleeping = false;
+        if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(false);
+      }
+    } else {
+      state.hunger = clampCare(state.hunger - 1);
+      state.sleep = clampCare(state.sleep - 1);
+      state.washroom = clampCare(state.washroom - 1);
+      if (state.hunger < 25 || state.washroom < 25 || state.sleep < 25) {
+        state.health = clampCare(state.health - 1);
+      }
+    }
+    saveState();
+    updateCareUI();
+  }, 12000);
+
   document.getElementById("cycle-frock-btn").addEventListener("click", () => {
     state.frockIdx = (state.frockIdx + 1) % DATA.frockThemes.length;
     saveState();
     const theme = DATA.frockThemes[state.frockIdx];
     if (window.BunnyCompanion) {
       window.BunnyCompanion.setFrockTheme(theme);
-      window.BunnyCompanion.celebrate(`👗 Mochi put on her ${theme.name} frock! 🎀`);
+      window.BunnyCompanion.celebrate(`👑 Mochi changed into ${theme.name}! ✨`);
     }
   });
 
@@ -1031,14 +1133,26 @@
   });
 
   document.getElementById("reset-btn").addEventListener("click", () => {
-    if (!confirm("Reset all checked topics, baby bunnies, and treats back to 0?")) return;
-    state = { done: {}, quizSolved: {}, bonusCarrots: 0, bellyJoy: 65, frockIdx: state.frockIdx, focusSessions: 0 };
+    if (!confirm("Reset all checked topics, princess babies, and treats back to 0?")) return;
+    state = {
+      done: {},
+      quizSolved: {},
+      bonusCarrots: 0,
+      health: 92,
+      hunger: 78,
+      washroom: 86,
+      sleep: 88,
+      sleeping: false,
+      frockIdx: state.frockIdx,
+      focusSessions: 0
+    };
     lastMilestone = 0;
     knownUnlockedTutIds = new Set();
     saveState();
+    if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(false);
     updateDashboard(false);
     renderActiveTab();
-    if (window.BunnyCompanion) window.BunnyCompanion.say("Fresh start! Complete 1 Tutorial to hatch Boba! 🎀", 3000);
+    if (window.BunnyCompanion) window.BunnyCompanion.say("Fresh start! Complete 1 Tutorial to welcome Princess Boba! 👑", 3000);
   });
 
   // Live Exam Countdown
@@ -1064,6 +1178,7 @@
   renderFocusTimer();
   if (window.BunnyCompanion) {
     window.BunnyCompanion.setFrockTheme(DATA.frockThemes[state.frockIdx % DATA.frockThemes.length]);
+    if (state.sleeping) window.BunnyCompanion.setSleeping(true);
   }
   updateDashboard(false);
   renderActiveTab();

@@ -13,18 +13,18 @@ window.PROB_DATA = {
   },
 
   snacks: [
-    { id: "carrot", emoji: "🥕", name: "Crunchy Carrot", energy: 15, mood: "Nom nom! Crunchy & sweet!" },
-    { id: "strawberry", emoji: "🍓", name: "Pookie Berry", energy: 20, mood: "Berry delicious!! 💕" },
-    { id: "lettuce", emoji: "🥬", name: "Fresh Leaf", energy: 12, mood: "So crisp & healthy! 🌿" },
-    { id: "cupcake", emoji: "🧁", name: "Study Cupcake", energy: 30, mood: "Sugar boost for formulas! ✨" }
+    { id: "carrot", emoji: "🥕", name: "Honey Carrot", hunger: 18, health: 6, mood: "Nom nom! Sweet honey carrot!" },
+    { id: "strawberry", emoji: "🍓", name: "Glazed Berry", hunger: 22, health: 8, mood: "Berrylicious princess snack! 💕" },
+    { id: "lettuce", emoji: "🥬", name: "Dewy Greens", hunger: 14, health: 12, mood: "So fresh & healthy! 🌿" },
+    { id: "cupcake", emoji: "🧁", name: "Royal Cupcake", hunger: 28, health: 4, mood: "Sweet fairy boost! ✨" }
   ],
 
   frockThemes: [
-    { name: "Strawberry Pookie", dress: "#f472b6", trim: "#fbcfe8", bow: "#db2777", dots: "#fff1f2" },
-    { name: "Lavender Dream", dress: "#a78bfa", trim: "#ddd6fe", bow: "#7c3aed", dots: "#f5f3ff" },
-    { name: "Mint Blossom", dress: "#34d399", trim: "#a7f3d0", bow: "#059669", dots: "#ecfdf5" },
-    { name: "Buttercup Bow", dress: "#fbbf24", trim: "#fef08a", bow: "#d97706", dots: "#fffbeb" },
-    { name: "Sky Cloud", dress: "#38bdf8", trim: "#bae6fd", bow: "#0284c7", dots: "#f0f9ff" }
+    { name: "Rose Quartz Princess", dress: "#f472b6", dressDark: "#db2777", tulle: "#fbcfe8", trim: "#fff1f2", bow: "#be185d", gem: "#fde047" },
+    { name: "Lilac Fairy Ballgown", dress: "#a78bfa", dressDark: "#7c3aed", tulle: "#ddd6fe", trim: "#f5f3ff", bow: "#6d28d9", gem: "#f9a8d4" },
+    { name: "Cinderella Sky Gown", dress: "#60a5fa", dressDark: "#2563eb", tulle: "#bfdbfe", trim: "#eff6ff", bow: "#1d4ed8", gem: "#fef08a" },
+    { name: "Enchanted Mint Gown", dress: "#34d399", dressDark: "#059669", tulle: "#a7f3d0", trim: "#ecfdf5", bow: "#047857", gem: "#fbcfe8" },
+    { name: "Golden Royal Ballgown", dress: "#fbbf24", dressDark: "#d97706", tulle: "#fef08a", trim: "#fffbeb", bow: "#b45309", gem: "#f43f5e" }
   ],
 
   // Everything divided Tutorial-Wise (each completed Tutorial unlocks a Baby Bunny in a Pookie Frock!)
@@ -40,11 +40,13 @@ window.PROB_DATA = {
       pdfs: ["1 Conditional Probability.pdf", "2 Bayes Theorem and Law of Total Probability.pdf", "Questions done in Class.pdf (Selected)"],
       baby: {
         name: "Boba",
-        frockName: "Strawberry Bow Frock",
+        frockName: "Rose Quartz Princess Ballgown",
         dress: "#f472b6",
-        trim: "#fbcfe8",
-        bow: "#db2777",
-        dots: "#fff1f2"
+        dressDark: "#db2777",
+        tulle: "#fbcfe8",
+        trim: "#fff1f2",
+        bow: "#be185d",
+        gem: "#fde047"
       },
       items: [
         {
@@ -100,11 +102,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 2_ Binomial Distribution, Possions distribution, Bernaulli.pdf"],
       baby: {
         name: "Lulu",
-        frockName: "Lavender Polka Frock",
+        frockName: "Lilac Fairy Princess Gown",
         dress: "#a78bfa",
-        trim: "#ddd6fe",
-        bow: "#7c3aed",
-        dots: "#f5f3ff"
+        dressDark: "#7c3aed",
+        tulle: "#ddd6fe",
+        trim: "#f5f3ff",
+        bow: "#6d28d9",
+        gem: "#f9a8d4"
       },
       items: [
         {
@@ -160,11 +164,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 3_ Continious Distribution.pdf", "probability sem 5 Syllabus.pdf (Mod 3)"],
       baby: {
         name: "Mimi",
-        frockName: "Mint Blossom Frock",
+        frockName: "Enchanted Mint Princess Gown",
         dress: "#34d399",
-        trim: "#a7f3d0",
-        bow: "#059669",
-        dots: "#ecfdf5"
+        dressDark: "#059669",
+        tulle: "#a7f3d0",
+        trim: "#ecfdf5",
+        bow: "#047857",
+        gem: "#fbcfe8"
       },
       items: [
         {
@@ -220,11 +226,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 4_Geometric Distribution.pdf", "Practice Questions of Geometric Distribution.pdf"],
       baby: {
         name: "Pip",
-        frockName: "Rosebud Ruffle Frock",
+        frockName: "Crimson Rose Princess Gown",
         dress: "#fb7185",
-        trim: "#ffe4e6",
-        bow: "#e11d48",
-        dots: "#fff1f2"
+        dressDark: "#e11d48",
+        tulle: "#fecdd3",
+        trim: "#fff1f2",
+        bow: "#be123c",
+        gem: "#fef08a"
       },
       items: [
         {
@@ -270,11 +278,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 5_ Joint Probability Distribution.pdf", "Practice Questions of Joint Probability Distribution.pdf"],
       baby: {
         name: "Clover",
-        frockName: "Sky Ribbon Frock",
-        dress: "#38bdf8",
-        trim: "#bae6fd",
-        bow: "#0284c7",
-        dots: "#f0f9ff"
+        frockName: "Cinderella Sky Ballgown",
+        dress: "#60a5fa",
+        dressDark: "#2563eb",
+        tulle: "#bfdbfe",
+        trim: "#eff6ff",
+        bow: "#1d4ed8",
+        gem: "#fef08a"
       },
       items: [
         {
@@ -320,11 +330,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 6_Chebyshevs Inequality.pdf"],
       baby: {
         name: "Coco",
-        frockName: "Buttercup Star Frock",
+        frockName: "Belle Golden Ballgown",
         dress: "#fbbf24",
-        trim: "#fef08a",
-        bow: "#d97706",
-        dots: "#fffbeb"
+        dressDark: "#d97706",
+        tulle: "#fef08a",
+        trim: "#fffbeb",
+        bow: "#b45309",
+        gem: "#f43f5e"
       },
       items: [
         {
@@ -360,11 +372,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 7a.pdf", "Tutorial 7_Moment Generating Functions.pdf"],
       baby: {
         name: "Pudding",
-        frockName: "Peach Blossom Frock",
+        frockName: "Peach Sunset Princess Gown",
         dress: "#fb923c",
-        trim: "#fed7aa",
-        bow: "#ea580c",
-        dots: "#fff7ed"
+        dressDark: "#ea580c",
+        tulle: "#fed7aa",
+        trim: "#fff7ed",
+        bow: "#c2410c",
+        gem: "#fde047"
       },
       items: [
         {
@@ -410,11 +424,13 @@ window.PROB_DATA = {
       pdfs: ["Tutorial 8_Expectation.pdf"],
       baby: {
         name: "Daisy",
-        frockName: "Periwinkle Lace Frock",
-        dress: "#60a5fa",
-        trim: "#dbeafe",
-        bow: "#2563eb",
-        dots: "#eff6ff"
+        frockName: "Sapphire Pearl Princess Gown",
+        dress: "#818cf8",
+        dressDark: "#4f46e5",
+        tulle: "#c7d2fe",
+        trim: "#eef2ff",
+        bow: "#3730a3",
+        gem: "#fbcfe8"
       },
       items: [
         {
@@ -460,11 +476,13 @@ window.PROB_DATA = {
       pdfs: ["CIE_Probability_Theory_Question_Paper_Final.pdf", "CIE_Probability_Theory_Answer_Scheme_Final.pdf", "CS3803_Probability Theory_CIE_2_Answer.pdf"],
       baby: {
         name: "Princess",
-        frockName: "Golden Crown Frock",
+        frockName: "Royal Empress Tiara Gown",
         dress: "#f59e0b",
-        trim: "#fef3c7",
-        bow: "#b45309",
-        dots: "#fffbeb"
+        dressDark: "#b45309",
+        tulle: "#fde68a",
+        trim: "#fffbeb",
+        bow: "#92400e",
+        gem: "#ec4899"
       },
       items: [
         {
