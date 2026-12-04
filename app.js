@@ -632,6 +632,18 @@
 
         <div class="palace-grid">
           <div class="room-stage room-${activeRoom} ${activeRoom === "bedroom" && state.sleeping ? "lights-off" : ""}">
+            <div class="room-sparkles" aria-hidden="true">
+              <span style="left:8%;top:18%;animation-delay:0s;">✨</span>
+              <span style="left:24%;top:32%;animation-delay:0.6s;">✦</span>
+              <span style="left:42%;top:14%;animation-delay:1.1s;">✧</span>
+              <span style="left:65%;top:22%;animation-delay:0.3s;">✨</span>
+              <span style="left:86%;top:28%;animation-delay:1.5s;">✦</span>
+              <span style="left:14%;top:68%;animation-delay:0.9s;">✧</span>
+              <span style="left:36%;top:74%;animation-delay:1.7s;">✨</span>
+              <span style="left:62%;top:72%;animation-delay:0.4s;">✦</span>
+              <span style="left:82%;top:64%;animation-delay:1.2s;">✨</span>
+              <span style="left:52%;top:42%;animation-delay:2.0s;">✧</span>
+            </div>
             <div class="room-top-hud">
               <span class="room-title-badge">${roomTitle}</span>
               <span class="room-title-badge">❤️ ${state.health}% • 🍓 ${state.hunger}% • 🫧 ${state.washroom}% • 😴 ${state.sleep}%</span>

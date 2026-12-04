@@ -220,57 +220,95 @@
     return dataUrl;
   }
 
-  // Hair anchored cleanly around real bunny head (x: 54..100, ears top y: 8..44, crown y: 40)
+  // Soft Watercolor Silk Hair — tucked smoothly behind cheeks/neck (y: 53..114) so it flows behind her ears/head cleanly!
   function renderBackHairSVG(style, hc, uid) {
     if (!style || style === "classic") return "";
     if (style === "twintails") {
       return `
-        <g class="anime-hair-back">
-          <path d="M55 48 C34 48, 22 76, 30 112 C38 106, 44 94, 49 82 C54 70, 56 58, 56 48 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
-          <path d="M101 48 C124 48, 136 76, 128 112 C120 106, 114 94, 109 82 C104 70, 102 58, 101 48 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
-          <circle cx="52" cy="50" r="4.2" fill="${hc.dark}" />
-          <circle cx="104" cy="50" r="4.2" fill="${hc.dark}" />
+        <g class="anime-hair-back" filter="url(#softHair_${uid})">
+          <!-- Left Flowing Curl behind cheek & shoulder -->
+          <path d="M62 56 C52 55, 42 63, 40 78 C38 92, 33 102, 40 110 C48 108, 52 97, 55 85 C58 74, 62 64, 64 56 Z" fill="url(#hair_${uid})" opacity="0.93" />
+          <path d="M55 62 C47 72, 44 86, 42 101" fill="none" stroke="${hc.shine}" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+          <!-- Right Flowing Curl behind cheek & shoulder -->
+          <path d="M94 56 C104 55, 114 63, 116 78 C118 92, 123 102, 116 110 C108 108, 104 97, 101 85 C98 74, 94 64, 92 56 Z" fill="url(#hair_${uid})" opacity="0.93" />
+          <path d="M101 62 C109 72, 112 86, 114 101" fill="none" stroke="${hc.shine}" stroke-width="2" stroke-linecap="round" opacity="0.75" />
         </g>`;
     }
     if (style === "bob") {
       return `
-        <g class="anime-hair-back">
-          <path d="M52 46 C42 64, 46 82, 58 84 L98 84 C112 82, 114 64, 104 46 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" opacity="0.92" />
+        <g class="anime-hair-back" filter="url(#softHair_${uid})">
+          <path d="M58 53 C46 60, 44 76, 53 84 Q78 89 103 84 C112 76, 110 60, 98 53 Z" fill="url(#hair_${uid})" opacity="0.90" />
+          <path d="M51 61 C48 69, 50 76, 55 80" fill="none" stroke="${hc.shine}" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+          <path d="M105 61 C108 69, 106 76, 101 80" fill="none" stroke="${hc.shine}" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
         </g>`;
     }
     if (style === "braids") {
       return `
-        <g class="anime-hair-back">
-          <path d="M54 48 C45 64, 44 82, 50 102 C56 92, 58 76, 58 58 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
-          <path d="M102 48 C111 64, 112 82, 106 102 C100 92, 98 76, 98 58 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" />
-          <circle cx="50" cy="70" r="4.8" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" />
-          <circle cx="51" cy="82" r="4.5" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" />
-          <circle cx="106" cy="70" r="4.8" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" />
-          <circle cx="105" cy="82" r="4.5" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" />
+        <g class="anime-hair-back" filter="url(#softHair_${uid})">
+          <!-- Left Pastel Braid tucked smoothly behind shoulder -->
+          <ellipse cx="56" cy="62" rx="5.2" ry="6" fill="url(#hair_${uid})" />
+          <ellipse cx="53" cy="72" rx="5" ry="5.8" fill="url(#hair_${uid})" />
+          <ellipse cx="52" cy="82" rx="4.6" ry="5.2" fill="url(#hair_${uid})" />
+          <ellipse cx="53" cy="91" rx="4" ry="4.8" fill="url(#hair_${uid})" />
+          <path d="M53 96 Q50 102 54 107" fill="none" stroke="${hc.mid}" stroke-width="2.8" stroke-linecap="round" />
+          <!-- Right Pastel Braid tucked smoothly behind shoulder -->
+          <ellipse cx="100" cy="62" rx="5.2" ry="6" fill="url(#hair_${uid})" />
+          <ellipse cx="103" cy="72" rx="5" ry="5.8" fill="url(#hair_${uid})" />
+          <ellipse cx="104" cy="82" rx="4.6" ry="5.2" fill="url(#hair_${uid})" />
+          <ellipse cx="103" cy="91" rx="4" ry="4.8" fill="url(#hair_${uid})" />
+          <path d="M103 96 Q106 102 102 107" fill="none" stroke="${hc.mid}" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="53" cy="94" r="2.2" fill="#fff" stroke="${hc.dark}" stroke-width="0.6" />
+          <circle cx="103" cy="94" r="2.2" fill="#fff" stroke="${hc.dark}" stroke-width="0.6" />
         </g>`;
     }
     if (style === "hime") {
       return `
-        <g class="anime-hair-back">
-          <path d="M51 46 C38 78, 36 106, 44 126 Q79 132 114 126 C122 106, 120 78, 105 46 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" opacity="0.92" />
+        <g class="anime-hair-back" filter="url(#softHair_${uid})">
+          <path d="M58 53 C46 66, 42 94, 48 112 Q78 120 108 112 C114 94, 110 66, 98 53 Z" fill="url(#hair_${uid})" opacity="0.90" />
+          <path d="M50 62 C47 78, 47 95, 51 106" fill="none" stroke="${hc.shine}" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+          <path d="M106 62 C109 78, 109 95, 105 106" fill="none" stroke="${hc.shine}" stroke-width="2" stroke-linecap="round" opacity="0.72" />
         </g>`;
     }
-    // waves
+    // Soft Flowing Princess Waves
     return `
-      <g class="anime-hair-back">
-        <path d="M52 46 C35 72, 30 102, 40 120 C48 114, 54 118, 58 122 L100 122 C104 118, 110 114, 118 120 C128 102, 123 72, 104 46 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.3" opacity="0.92" />
+      <g class="anime-hair-back" filter="url(#softHair_${uid})">
+        <path d="M58 53 C42 64, 36 86, 41 106 C46 112, 53 111, 59 115 L97 115 C103 111, 110 112, 115 106 C120 86, 114 64, 98 53 Z" fill="url(#hair_${uid})" opacity="0.90" />
+        <path d="M48 62 C43 77, 43 92, 48 104" fill="none" stroke="${hc.shine}" stroke-width="2" stroke-linecap="round" opacity="0.72" />
+        <path d="M108 62 C113 77, 113 92, 108 104" fill="none" stroke="${hc.shine}" stroke-width="2" stroke-linecap="round" opacity="0.72" />
       </g>`;
   }
 
   function renderFrontBangsSVG(style, hc, uid) {
     if (!style || style === "classic") return "";
-    // Delicate side locks & top hairline curve leaving her realistic eyes (68,61 and 93,60) clear!
+    // Dainty satin ribbon ties seated right on the top of each curl/braid behind the cheeks!
+    if (style === "twintails" || style === "braids") {
+      return `
+        <g class="anime-hair-ribbons">
+          <g transform="translate(52, 60) rotate(-18)">
+            <polygon points="0,0 -6.5,-3.8 -5.5,3.8" fill="${hc.dark}" stroke="#fff" stroke-width="0.6" />
+            <polygon points="0,0 6.5,-3.8 5.5,3.8" fill="${hc.dark}" stroke="#fff" stroke-width="0.6" />
+            <circle cx="0" cy="0" r="1.8" fill="#fff" />
+          </g>
+          <g transform="translate(104, 60) rotate(18)">
+            <polygon points="0,0 -6.5,-3.8 -5.5,3.8" fill="${hc.dark}" stroke="#fff" stroke-width="0.6" />
+            <polygon points="0,0 6.5,-3.8 5.5,3.8" fill="${hc.dark}" stroke="#fff" stroke-width="0.6" />
+            <circle cx="0" cy="0" r="1.8" fill="#fff" />
+          </g>
+        </g>`;
+    }
+    return "";
+  }
+
+  function renderSparklesSVG(uid) {
     return `
-      <g class="anime-hair-front">
-        <path d="M55 46 C50 58, 50 72, 55 81 C57 71, 57 58, 59 49 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" opacity="0.92" />
-        <path d="M101 46 C106 58, 106 72, 101 81 C99 71, 99 58, 97 49 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" opacity="0.92" />
-        <path d="M57 44 Q67 39 78 44 Q89 39 99 44 Q91 49 78 46 Q65 49 57 44 Z" fill="url(#hair_${uid})" stroke="${hc.dark}" stroke-width="1.1" />
-        <path d="M62 43 Q78 39 94 43" fill="none" stroke="${hc.shine}" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+      <g class="bunny-sparkles-layer" pointer-events="none">
+        <path class="b-sparkle sp-1" d="M26 38 L28 43 L33 45 L28 47 L26 52 L24 47 L19 45 L24 43 Z" fill="#fef08a" />
+        <path class="b-sparkle sp-2" d="M132 32 L134 37 L139 39 L134 41 L132 46 L130 41 L125 39 L130 37 Z" fill="#fbcfe8" />
+        <path class="b-sparkle sp-3" d="M22 104 L24 109 L29 111 L24 113 L22 118 L20 113 L15 111 L20 109 Z" fill="#ffffff" />
+        <path class="b-sparkle sp-4" d="M136 96 L138 101 L143 103 L138 105 L136 110 L134 105 L129 103 L134 101 Z" fill="#fde047" />
+        <path class="b-sparkle sp-5" d="M78 12 L79.5 16 L83.5 17.5 L79.5 19 L78 23 L76.5 19 L72.5 17.5 L76.5 16 Z" fill="#ffffff" />
+        <circle class="b-sparkle sp-6" cx="38" cy="134" r="2.2" fill="#fef08a" />
+        <circle class="b-sparkle sp-7" cx="122" cy="132" r="2.2" fill="#fbcfe8" />
       </g>`;
   }
 
@@ -370,9 +408,13 @@
     return `
       <svg class="bunny-svg" viewBox="0 0 160 165" width="${sizeW}" height="${sizeH}">
         <defs>
-          <linearGradient id="hair_${uid}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${hc.main}" />
-            <stop offset="55%" stop-color="${hc.mid}" />
+          <filter id="softHair_${uid}" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" />
+          </filter>
+          <linearGradient id="hair_${uid}" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="${hc.shine}" />
+            <stop offset="28%" stop-color="${hc.main}" />
+            <stop offset="72%" stop-color="${hc.mid}" />
             <stop offset="100%" stop-color="${hc.dark}" />
           </linearGradient>
           <linearGradient id="gold_${uid}" x1="0" y1="0" x2="1" y2="1">
@@ -464,6 +506,9 @@
             <path d="M-4 0 Q2 -8 8 0" fill="none" stroke="#be185d" stroke-width="1.8" />
             <path d="M-7 1 C-7 -3, 2 -1, 2 3 C2 -1, 11 -3, 11 1 C11 8, 2 14, 2 14 C2 14, -7 8, -7 1 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.3" />
           </g>` : ""}
+
+        <!-- Animated Fairy Sparkles around every bunny! -->
+        ${renderSparklesSVG(uid)}
       </svg>
     `;
   }

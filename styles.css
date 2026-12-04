@@ -590,6 +590,53 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
 .roaming-bunny.has-glasses .b-glasses { opacity: 1; }
 .roaming-bunny.has-gradcap .b-gradcap { opacity: 1; }
 
+/* Animated Sparkles on Bunnies, Palace Rooms & Page Decor */
+.b-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bunnySparkleTwinkle 2.2s ease-in-out infinite;
+}
+.b-sparkle.sp-1 { animation-delay: 0s; }
+.b-sparkle.sp-2 { animation-delay: 0.4s; }
+.b-sparkle.sp-3 { animation-delay: 0.8s; }
+.b-sparkle.sp-4 { animation-delay: 1.1s; }
+.b-sparkle.sp-5 { animation-delay: 1.5s; }
+.b-sparkle.sp-6 { animation-delay: 0.25s; }
+.b-sparkle.sp-7 { animation-delay: 1.35s; }
+
+@keyframes bunnySparkleTwinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.45) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(35deg); }
+}
+
+.room-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.room-sparkles span {
+  position: absolute;
+  font-size: 1.1rem;
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 14px rgba(244, 114, 182, 0.75);
+  animation: roomSparkleFloat 2.8s ease-in-out infinite;
+}
+@keyframes roomSparkleFloat {
+  0%, 100% { opacity: 0.25; transform: translateY(4px) scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: translateY(-9px) scale(1.22) rotate(20deg); }
+}
+
+.bg-twinkle {
+  position: fixed;
+  font-size: 1.35rem;
+  color: #fbbf24;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 18px rgba(236, 72, 153, 0.65);
+  pointer-events: none;
+  animation: roomSparkleFloat 3.1s ease-in-out infinite;
+}
+
 .baby-name-tag { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.93); border: 1px solid #f9a8d4; color: #be185d; font-size: 0.62rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
 
 .bunny-bubble { position: absolute; bottom: 132px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.96); color: var(--ink); border: 2px solid #f472b6; border-radius: 16px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; max-width: 270px; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 10px 25px rgba(236, 72, 153, 0.22); pointer-events: none; }
