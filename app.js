@@ -751,12 +751,56 @@
   }
 
   function renderPlanView(container, justCheckedId) {
+    const meta = DATA.meta || {};
+    const bannerHtml = !searchQuery && activeFilter === "all" ? `
+      <section class="day-card plan-overview-card">
+        <div class="plan-strategy-grid">
+          <div class="plan-info-pill">
+            <span class="plan-info-label">🎯 Current Status</span>
+            <strong>${meta.currentStatus || "Starting from Zero (No Prior Knowledge)"}</strong>
+          </div>
+          <div class="plan-info-pill">
+            <span class="plan-info-label">🕒 Study Time</span>
+            <strong>${meta.studyTimePerDay || "4 Hours / Day (Focused Study)"}</strong>
+          </div>
+          <div class="plan-info-pill">
+            <span class="plan-info-label">📝 Strategy</span>
+            <strong>${meta.strategy || "Learn Concepts → Solve Numericals → Revise"}</strong>
+          </div>
+          <div class="plan-info-pill goal-pill">
+            <span class="plan-info-label">🏆 Goal • You've Got This! ♡</span>
+            <strong>${meta.goal || "Score 50/50!"}</strong>
+          </div>
+        </div>
+      </section>
+    ` : "";
+
     const html = DATA.days
       .map((day) => {
         const doneCount = day.topics.filter((t) => state.done[t.id]).length;
         const pct = Math.round((doneCount / day.topics.length) * 100);
         const visibleTopics = day.topics.filter((t) => matchesFilter(t, !!state.done[t.id]));
         if (visibleTopics.length === 0 && (searchQuery || activeFilter !== "all")) return "";
+
+        const headingPrefix = day.dayLabel || `Day ${day.dayNum}`;
+        const quickRev = Array.isArray(day.quickRevision) ? day.quickRevision : [];
+        const endCheck = Array.isArray(day.endChecklist) ? day.endChecklist : [];
+        const extrasHtml = (quickRev.length || endCheck.length) ? `
+          <div class="plan-extras-grid">
+            ${quickRev.length ? `
+              <div class="plan-extra-box quick-rev-box">
+                <div class="plan-extra-title">✅ Quick Revision</div>
+                <ul>${quickRev.map((item) => `<li>${item}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+            ${endCheck.length ? `
+              <div class="plan-extra-box end-check-box">
+                <div class="plan-extra-title">📋 End of Day Checklist</div>
+                <ul>${endCheck.map((item) => `<li>${item}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+          </div>
+        ` : "";
 
         return `
           <section class="day-card">
@@ -767,7 +811,7 @@
                   <span class="d-time">${day.timeSlot}</span>
                 </div>
                 <div class="day-title-wrap">
-                  <h2>Day ${day.dayNum}: ${day.title}</h2>
+                  <h2>${headingPrefix}: ${day.title}</h2>
                   <p>${day.subtitle}</p>
                 </div>
               </div>
@@ -782,7 +826,7 @@
             <div class="pdf-chip-row">
               ${day.pdfs.map((p) => `<span class="pdf-chip">📄 ${p.name} <span class="status-tag status-${p.status}">${p.status}</span></span>`).join("")}
             </div>
-            <div class="day-note">💡 ${day.note}</div>
+            <div class="day-note">🎯 ${day.note}</div>
 
             <div class="topics-list">
               ${visibleTopics
@@ -810,12 +854,34 @@
                 })
                 .join("")}
             </div>
+
+            ${extrasHtml}
           </section>
         `;
       })
       .join("");
 
-    container.innerHTML = `<div class="section-stack">${html || emptyStateHtml()}</div>`;
+    const tips = Array.isArray(meta.studyTips) ? meta.studyTips : [];
+    const tipsHtml = (!searchQuery && activeFilter === "all" && (tips.length || meta.rememberNote)) ? `
+      <section class="day-card plan-tips-card">
+        <div class="plan-extras-grid">
+          ${tips.length ? `
+            <div class="plan-extra-box tips-box">
+              <div class="plan-extra-title">📊 Study Tips</div>
+              <ul>${tips.map((tip) => `<li>${tip}</li>`).join("")}</ul>
+            </div>
+          ` : ""}
+          ${meta.rememberNote ? `
+            <div class="plan-extra-box remember-box">
+              <div class="plan-extra-title">🚩 Remember</div>
+              <p class="remember-text">${meta.rememberNote}</p>
+            </div>
+          ` : ""}
+        </div>
+      </section>
+    ` : "";
+
+    container.innerHTML = `<div class="section-stack">${html ? `${bannerHtml}${html}${tipsHtml}` : emptyStateHtml()}</div>`;
   }
 
   function renderSyllabusView(container, justCheckedId) {
@@ -1523,7 +1589,7 @@
       const id = inspectPlanBtn.getAttribute("data-inspect-plan");
       for (const d of DATA.days) {
         const found = d.topics.find((t) => t.id === id);
-        if (found) return openTopicModal(found, `Day ${d.dayNum} • ${found.tag}`);
+        if (found) return openTopicModal(found, `${d.dayLabel || `Day ${d.dayNum}`} • ${found.tag}`);
       }
       return;
     }
@@ -1567,7 +1633,7 @@
       saveState();
       if (!allDone) {
         launchConfetti(85, e.clientX, e.clientY);
-        if (window.BunnyCompanion) window.BunnyCompanion.celebrate(`Day ${day.dayNum} CRUSHED! 🎉`);
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate(`${day.dayLabel || `Day ${day.dayNum}`} CRUSHED! 🎉`);
       }
       updateDashboard(!allDone);
       renderActiveTab();

@@ -950,3 +950,51 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
   .inspect-btn { align-self: flex-end; }
   .nursery-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* 3-Day Study Plan Overview, Quick Revision & Tips */
+.plan-overview-card { padding: 16px 18px; }
+.plan-strategy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.plan-info-pill {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #f3e8ff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.plan-info-pill.goal-pill {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(253, 242, 248, 0.92));
+  border-color: #fbbf24;
+}
+.plan-info-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.plan-info-pill strong { font-size: 0.86rem; color: var(--ink); line-height: 1.3; }
+
+.plan-extras-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.plan-tips-card .plan-extras-grid { margin-top: 0; }
+.plan-extra-box {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid #e9d5ff;
+  background: rgba(255, 255, 255, 0.85);
+}
+.quick-rev-box { background: rgba(236, 253, 245, 0.88); border-color: #a7f3d0; }
+.end-check-box { background: rgba(253, 242, 248, 0.88); border-color: #fbcfe8; }
+.tips-box { background: rgba(255, 247, 237, 0.9); border-color: #fed7aa; }
+.remember-box {
+  background: linear-gradient(135deg, rgba(245, 243, 255, 0.94), rgba(253, 242, 248, 0.94));
+  border-color: #d8b4fe;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.plan-extra-title { font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.plan-extra-box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; font-weight: 700; color: #3b2a4d; }
+.remember-text { margin: 2px 0 0; font-size: 0.95rem; font-weight: 800; color: #6d28d9; line-height: 1.45; }
+
+@media (max-width: 960px) {
+  .plan-strategy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .plan-strategy-grid, .plan-extras-grid { grid-template-columns: 1fr; }
+}
