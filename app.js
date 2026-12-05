@@ -5,6 +5,7 @@
   const IDB_STORE = "progress";
   const IDB_KEY = "state";
   const VALID_TABS = new Set(["tutorials", "palace", "plan", "syllabus", "pdfs", "formulas", "quiz"]);
+  const BASE_TITLE = document.title;
   const DATA = window.PROB_DATA;
 
   const DEFAULT_OUTFIT = {
@@ -22,6 +23,8 @@
 
   function normalizeState(parsed) {
     const p = parsed && typeof parsed === "object" ? parsed : {};
+    const f = p.focus && typeof p.focus === "object" ? p.focus : {};
+    const totalFocusSec = Math.max(60, Number(f.totalSeconds || 25 * 60));
     return {
       done: p.done && typeof p.done === "object" ? { ...p.done } : {},
       extraChecks: p.extraChecks && typeof p.extraChecks === "object" ? { ...p.extraChecks } : {},
@@ -35,6 +38,14 @@
       frockIdx: Number(p.frockIdx || 0),
       outfit: { ...DEFAULT_OUTFIT, ...(p.outfit || {}) },
       focusSessions: Number(p.focusSessions || 0),
+      focus: {
+        totalSeconds: totalFocusSec,
+        remainingSeconds: Math.max(0, Math.min(totalFocusSec, Number(f.remainingSeconds ?? totalFocusSec))),
+        running: Boolean(f.running || false),
+        endAt: Number(f.endAt || 0),
+        soundOn: f.soundOn !== false,
+        topicLabel: typeof f.topicLabel === "string" ? f.topicLabel : "Ready to focus on CS3803!"
+      },
       activeTab: VALID_TABS.has(p.activeTab) ? p.activeTab : "tutorials",
       activeRoom: typeof p.activeRoom === "string" ? p.activeRoom : "closet",
       updatedAt: Number(p.updatedAt || 0)
@@ -1154,19 +1165,12 @@
   }
 
   // ===================================================
-  // STUDY FOCUS TIMER CONTROLLER
+  // STUDY FOCUS TIMER CONTROLLER (Exact Wall-Clock Sync)
   // ===================================================
-  const focus = {
-    totalSeconds: 25 * 60,
-    remainingSeconds: 25 * 60,
-    running: false,
-    intervalId: null,
-    soundOn: true,
-    topicLabel: "Ready to focus on CS3803!"
-  };
+  let focusIntervalId = null;
 
   function playChime() {
-    if (!focus.soundOn) return;
+    if (!state.focus.soundOn) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       const ac = new AC();
@@ -1186,76 +1190,137 @@
     } catch (_) {}
   }
 
+  function syncFocusPresetUI() {
+    const activeMins = Math.round(state.focus.totalSeconds / 60);
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.getAttribute("data-mins")) === activeMins);
+    });
+    const soundBtn = document.getElementById("sound-toggle");
+    if (soundBtn) soundBtn.textContent = state.focus.soundOn ? "🔔" : "🔕";
+  }
+
   function renderFocusTimer() {
-    const mins = Math.floor(focus.remainingSeconds / 60);
-    const secs = focus.remainingSeconds % 60;
-    document.getElementById("focus-clock").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    document.getElementById("focus-topic-label").textContent = focus.topicLabel;
-    document.getElementById("focus-state-tag").textContent = focus.running ? "FOCUSING ✨" : "READY";
-    document.getElementById("focus-start-btn").textContent = focus.running ? "⏸ Pause" : "▶ Start";
-    document.getElementById("focus-panel").classList.toggle("is-running", focus.running);
+    const f = state.focus;
+    const mins = Math.floor(f.remainingSeconds / 60);
+    const secs = f.remainingSeconds % 60;
+    const clockText = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    document.getElementById("focus-clock").textContent = clockText;
+    document.getElementById("focus-topic-label").textContent = f.topicLabel;
+    document.getElementById("focus-state-tag").textContent = f.running ? "FOCUSING ✨" : "READY";
+    document.getElementById("focus-start-btn").textContent = f.running ? "⏸ Pause" : "▶ Start";
+    document.getElementById("focus-panel").classList.toggle("is-running", f.running);
     document.getElementById("focus-sessions-pill").textContent = `🌟 ${state.focusSessions} Focus Sessions (+3 🥕/session)`;
+    document.title = f.running ? `⏱️ ${clockText} • ${BASE_TITLE}` : BASE_TITLE;
 
     const circ = 314.16;
-    const ratio = focus.totalSeconds > 0 ? focus.remainingSeconds / focus.totalSeconds : 0;
+    const ratio = f.totalSeconds > 0 ? f.remainingSeconds / f.totalSeconds : 0;
     document.getElementById("focus-ring-circle").style.strokeDashoffset = `${circ * (1 - ratio)}`;
   }
 
-  function setFocusDuration(minutes, label) {
-    stopFocus();
-    focus.totalSeconds = minutes * 60;
-    focus.remainingSeconds = minutes * 60;
-    if (label) focus.topicLabel = label;
-    document.querySelectorAll(".preset-btn").forEach((b) => {
-      b.classList.toggle("active", Number(b.getAttribute("data-mins")) === minutes);
-    });
+  function clearFocusTicker() {
+    clearInterval(focusIntervalId);
+    focusIntervalId = null;
+  }
+
+  function stopFocus(shouldSave = true) {
+    if (state.focus.running && state.focus.endAt > 0) {
+      state.focus.remainingSeconds = Math.max(0, Math.ceil((state.focus.endAt - Date.now()) / 1000));
+    }
+    state.focus.running = false;
+    state.focus.endAt = 0;
+    clearFocusTicker();
+    if (shouldSave) saveState();
     renderFocusTimer();
   }
 
-  function stopFocus() {
-    focus.running = false;
-    clearInterval(focus.intervalId);
-    focus.intervalId = null;
+  function completeFocusSession() {
+    state.focus.running = false;
+    state.focus.endAt = 0;
+    clearFocusTicker();
+    playChime();
+    state.focusSessions += 1;
+    state.bonusCarrots += 3;
+    state.focus.remainingSeconds = state.focus.totalSeconds;
+    saveState();
+    updateDashboard(false);
+    launchConfetti(90);
+    if (window.BunnyCompanion) {
+      window.BunnyCompanion.celebrate("Focus Session Complete! +3 🥕 Treats! 🎉");
+    }
+    renderFocusTimer();
+  }
+
+  function tickFocus() {
+    if (!state.focus.running || !state.focus.endAt) return;
+    const rem = Math.ceil((state.focus.endAt - Date.now()) / 1000);
+    if (rem <= 0) {
+      completeFocusSession();
+      return;
+    }
+    if (rem !== state.focus.remainingSeconds) {
+      state.focus.remainingSeconds = rem;
+      renderFocusTimer();
+    }
+  }
+
+  function ensureFocusTicker() {
+    clearFocusTicker();
+    if (state.focus.running) {
+      focusIntervalId = setInterval(tickFocus, 250);
+    }
+  }
+
+  function resumeFocusIfNeeded() {
+    clearFocusTicker();
+    syncFocusPresetUI();
+    if (state.focus.running && state.focus.endAt > 0) {
+      tickFocus();
+      if (state.focus.running) ensureFocusTicker();
+    } else {
+      state.focus.running = false;
+      renderFocusTimer();
+    }
+  }
+
+  function setFocusDuration(minutes, label) {
+    stopFocus(false);
+    state.focus.totalSeconds = minutes * 60;
+    state.focus.remainingSeconds = minutes * 60;
+    state.focus.endAt = 0;
+    if (label) state.focus.topicLabel = label;
+    saveState();
+    syncFocusPresetUI();
     renderFocusTimer();
   }
 
   function startFocus() {
-    if (focus.running) {
-      stopFocus();
+    if (state.focus.running) {
+      stopFocus(true);
       return;
     }
-    focus.running = true;
+    if (state.focus.remainingSeconds <= 0) {
+      state.focus.remainingSeconds = state.focus.totalSeconds;
+    }
+    state.focus.running = true;
+    state.focus.endAt = Date.now() + state.focus.remainingSeconds * 1000;
+    saveState();
     renderFocusTimer();
     if (window.BunnyCompanion) window.BunnyCompanion.say(`Focus timer started! You got this! ⏱️`, 2500);
-    focus.intervalId = setInterval(() => {
-      focus.remainingSeconds -= 1;
-      if (focus.remainingSeconds <= 0) {
-        focus.remainingSeconds = 0;
-        stopFocus();
-        playChime();
-        state.focusSessions += 1;
-        state.bonusCarrots += 3;
-        saveState();
-        updateDashboard(false);
-        launchConfetti(90);
-        if (window.BunnyCompanion) {
-          window.BunnyCompanion.celebrate("Focus Session Complete! +3 🥕 Treats! 🎉");
-        }
-        focus.remainingSeconds = focus.totalSeconds;
-      }
-      renderFocusTimer();
-    }, 1000);
+    ensureFocusTicker();
   }
 
   document.getElementById("focus-start-btn").addEventListener("click", startFocus);
   document.getElementById("focus-reset-btn").addEventListener("click", () => {
-    stopFocus();
-    focus.remainingSeconds = focus.totalSeconds;
+    stopFocus(false);
+    state.focus.remainingSeconds = state.focus.totalSeconds;
+    state.focus.endAt = 0;
+    saveState();
     renderFocusTimer();
   });
-  document.getElementById("sound-toggle").addEventListener("click", (e) => {
-    focus.soundOn = !focus.soundOn;
-    e.currentTarget.textContent = focus.soundOn ? "🔔" : "🔕";
+  document.getElementById("sound-toggle").addEventListener("click", () => {
+    state.focus.soundOn = !state.focus.soundOn;
+    saveState();
+    syncFocusPresetUI();
   });
   document.querySelectorAll(".preset-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1842,6 +1907,7 @@
         saveState();
         syncTabButtons();
         syncOutfitToBunny();
+        resumeFocusIfNeeded();
         updateDashboard(false);
         renderActiveTab();
         if (window.BunnyCompanion) window.BunnyCompanion.celebrate("💾 Progress restored from backup! 🌸");
@@ -1854,6 +1920,7 @@
 
   document.getElementById("reset-btn").addEventListener("click", () => {
     if (!confirm("Reset all checked topics, princess babies, and treats back to 0?")) return;
+    clearFocusTicker();
     state = {
       done: {},
       extraChecks: {},
@@ -1867,6 +1934,14 @@
       frockIdx: state.frockIdx,
       outfit: state.outfit,
       focusSessions: 0,
+      focus: {
+        totalSeconds: state.focus.totalSeconds,
+        remainingSeconds: state.focus.totalSeconds,
+        running: false,
+        endAt: 0,
+        soundOn: state.focus.soundOn,
+        topicLabel: "Ready to focus on CS3803!"
+      },
       activeTab,
       activeRoom,
       updatedAt: Date.now()
@@ -1875,33 +1950,42 @@
     knownUnlockedTutIds = new Set();
     saveState();
     if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(false);
+    resumeFocusIfNeeded();
     updateDashboard(false);
     renderActiveTab();
     if (window.BunnyCompanion) window.BunnyCompanion.say("Fresh start! Complete 1 Tutorial to welcome Princess Boba! 👑", 3000);
   });
 
-  // Live Exam Countdown
+  // Live Exam Countdown & Exact Local Clock (ticks every second)
   function updateCountdown() {
+    const now = new Date();
     const target = new Date(DATA.meta.examDateISO).getTime();
-    const diff = target - Date.now();
+    const diff = target - now.getTime();
     const el = document.getElementById("countdown-timer");
     if (diff <= 0) {
       el.textContent = "EXAM DAY! Good Luck! 🎓";
-      return;
+    } else {
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s left`;
     }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    el.textContent = `${d}d ${h}h ${m}m left`;
+    const clockEl = document.getElementById("live-clock-pill");
+    if (clockEl) {
+      const dateStr = now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      clockEl.textContent = `🕒 ${dateStr} • ${timeStr}`;
+    }
   }
   updateCountdown();
-  setInterval(updateCountdown, 30000);
+  setInterval(updateCountdown, 250);
 
   // Initial Setup
   knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
   syncTabButtons();
   renderPantry();
-  renderFocusTimer();
+  resumeFocusIfNeeded();
   syncOutfitToBunny();
   if (window.BunnyCompanion && state.sleeping) {
     window.BunnyCompanion.setSleeping(true);
@@ -1933,6 +2017,7 @@
         } catch (_) {}
         syncTabButtons();
         syncOutfitToBunny();
+        resumeFocusIfNeeded();
         updateDashboard(false);
         renderActiveTab();
       }
@@ -1948,10 +2033,18 @@
           state = incoming;
           knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
           syncOutfitToBunny();
+          resumeFocusIfNeeded();
           updateDashboard(false);
           renderActiveTab();
         }
       } catch (_) {}
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      updateCountdown();
+      tickFocus();
     }
   });
 

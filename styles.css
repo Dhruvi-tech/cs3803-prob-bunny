@@ -1069,3 +1069,23 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
   background: linear-gradient(135deg, #10b981, #059669);
   border-color: transparent;
 }
+
+.countdown-timer {
+  font-variant-numeric: tabular-nums;
+}
+.live-clock-pill {
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #5b21b6;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e9d5ff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.focus-clock {
+  font-variant-numeric: tabular-nums;
+}
