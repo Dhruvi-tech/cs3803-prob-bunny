@@ -566,9 +566,13 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
 @keyframes zzzFloat { 0% { opacity: 0; transform: translateY(4px) scale(0.8); } 50% { opacity: 1; transform: translateY(-8px) scale(1.1); } 100% { opacity: 0; transform: translateY(-20px) scale(0.9); } }
 
 /* Washroom / Bubble Bath State */
-.roaming-bunny.is-washroom .b-washroom-tub { opacity: 1; }
+.roaming-bunny.is-washroom .b-washroom-tub,
+.palace-mama-wrap.is-washroom .b-washroom-tub { opacity: 1; }
+.roaming-bunny.is-potty .b-washroom-toilet,
+.palace-mama-wrap.is-potty .b-washroom-toilet { opacity: 1; }
 .washroom-bubbles { position: absolute; top: -8px; left: 10px; display: none; gap: 14px; font-size: 1.15rem; pointer-events: none; }
-.roaming-bunny.is-washroom .washroom-bubbles { display: flex; }
+.roaming-bunny.is-washroom .washroom-bubbles,
+.palace-mama-wrap.is-washroom .washroom-bubbles { display: flex; }
 .washroom-bubbles span { animation: bubbleRise 1.6s ease-in-out infinite; }
 .washroom-bubbles span:nth-child(2) { animation-delay: 0.4s; }
 .washroom-bubbles span:nth-child(3) { animation-delay: 0.8s; }
@@ -639,7 +643,7 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
 
 .baby-name-tag { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.93); border: 1px solid #f9a8d4; color: #be185d; font-size: 0.62rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
 
-.bunny-bubble { position: absolute; bottom: 132px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.96); color: var(--ink); border: 2px solid #f472b6; border-radius: 16px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; max-width: 270px; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 10px 25px rgba(236, 72, 153, 0.22); pointer-events: none; }
+.bunny-bubble { position: absolute; bottom: 112px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.96); color: var(--ink); border: 2px solid #f472b6; border-radius: 16px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; max-width: 270px; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 10px 25px rgba(236, 72, 153, 0.22); pointer-events: none; }
 .bunny-bubble::after { content: ""; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 11px; height: 11px; background: #fff; border-right: 2px solid #f472b6; border-bottom: 2px solid #f472b6; }
 
 .floating-pop { position: fixed; pointer-events: none; z-index: 1050; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.05rem; animation: floatUpFade 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -1089,3 +1093,108 @@ h1, h2, h3, .ring-pct, .countdown-timer, .focus-clock {
 .focus-clock {
   font-variant-numeric: tabular-nums;
 }
+
+/* ===================================================
+   SMALL BOTTOM ROYAL BUNNY GARDEN BAR
+   =================================================== */
+.app-shell {
+  padding-bottom: 144px;
+}
+body.garden-collapsed .app-shell {
+  padding-bottom: 58px;
+}
+
+.bunny-garden-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 118px;
+  z-index: 920;
+  background: url("assets/bunny-garden.jpg?v=20261205e") center 72% / cover no-repeat;
+  border-top: 3px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 -10px 30px rgba(109, 40, 217, 0.16), inset 0 12px 24px rgba(255, 255, 255, 0.35);
+  transition: height 0.28s ease;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.bunny-garden-bar.is-minimized {
+  height: 36px;
+}
+.garden-sky-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 45%, rgba(16, 185, 129, 0.08) 100%);
+  pointer-events: none;
+}
+.garden-flowers-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.garden-flowers-decor span {
+  position: absolute;
+  font-size: 1rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+  animation: roomSparkleFloat 3.4s ease-in-out infinite;
+}
+.bunny-garden-bar.is-minimized .garden-flowers-decor {
+  display: none;
+}
+.garden-tag {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #f9a8d4;
+  color: #9d174d;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.16);
+  pointer-events: none;
+}
+.garden-toggle-btn {
+  position: absolute;
+  right: 14px;
+  top: 7px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #e9d5ff;
+  color: #5b21b6;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.14);
+}
+.garden-toggle-btn:hover {
+  background: #fdf2f8;
+  border-color: #ec4899;
+  color: #be185d;
+}
+
+body.garden-collapsed #roaming-bunny,
+body.garden-collapsed #baby-bunnies-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Palace realistic bathtub/bed staging */
+.palace-mama-wrap .sleep-zzz,
+.palace-mama-wrap .washroom-bubbles {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  display: none;
+  gap: 4px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  color: #7c3aed;
+  pointer-events: none;
+}
+.palace-mama-wrap.is-sleeping .sleep-zzz { display: flex; }
+.palace-mama-wrap.is-washroom .washroom-bubbles { display: flex; left: 18px; right: auto; }

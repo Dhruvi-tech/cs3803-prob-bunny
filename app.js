@@ -48,6 +48,7 @@
       },
       activeTab: VALID_TABS.has(p.activeTab) ? p.activeTab : "tutorials",
       activeRoom: typeof p.activeRoom === "string" ? p.activeRoom : "closet",
+      gardenCollapsed: Boolean(p.gardenCollapsed || false),
       updatedAt: Number(p.updatedAt || 0)
     };
   }
@@ -55,7 +56,7 @@
   let state = loadState();
   let activeTab = state.activeTab || "tutorials";
   let activeRoom = state.activeRoom || "closet"; // 'kitchen' | 'washroom' | 'bedroom' | 'closet'
-  let roomBathActive = false;
+  let roomWashroomMode = "bath"; // 'bath' | 'potty' | 'idle'
   let activeFilter = "all";
   let searchQuery = "";
   let displayedOverallPct = 0;
@@ -502,12 +503,13 @@
 
     const mamaCfg = {
       ...outfit,
-      showBed: activeRoom === "bedroom" && state.sleeping,
-      showTub: activeRoom === "washroom" && roomBathActive
+      showBed: activeRoom === "bedroom",
+      showTub: activeRoom === "washroom" && roomWashroomMode === "bath",
+      showPotty: activeRoom === "washroom" && roomWashroomMode === "potty"
     };
 
     const mamaSVG = window.BunnyCompanion
-      ? window.BunnyCompanion.renderBunnySVG(mamaCfg, 220, 226, "palace_mama")
+      ? window.BunnyCompanion.renderBunnySVG(mamaCfg, 232, 232, "palace_mama")
       : "";
 
     const babiesHtml = unlockedTuts
@@ -736,7 +738,9 @@
             </div>
 
             <div class="room-characters-stage">
-              <div class="palace-mama-wrap ${state.sleeping ? "is-sleeping" : ""} ${roomBathActive ? "is-washroom" : ""}" id="palace-mama-stage" title="Click Princess Mochi!">
+              <div class="palace-mama-wrap ${state.sleeping ? "is-sleeping" : ""} ${activeRoom === "washroom" && roomWashroomMode === "bath" ? "is-washroom" : ""} ${activeRoom === "washroom" && roomWashroomMode === "potty" ? "is-potty" : ""}" id="palace-mama-stage" title="Click Princess Mochi!">
+                <div class="sleep-zzz" aria-hidden="true"><span>Z</span><span>z</span><span>z</span><span>💤</span></div>
+                <div class="washroom-bubbles" aria-hidden="true"><span>🫧</span><span>✨</span><span>🫧</span></div>
                 ${mamaSVG}
               </div>
               ${
@@ -1398,30 +1402,22 @@
     state.sleeping = false;
     state.washroom = 100;
     state.health = clampCare(state.health + 6);
-    roomBathActive = true;
+    roomWashroomMode = "potty";
     saveState();
     updateCareUI();
     if (activeTab === "palace") renderActiveTab();
-    if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(false);
-    setTimeout(() => {
-      roomBathActive = false;
-      if (activeTab === "palace") renderActiveTab();
-    }, 3400);
+    if (window.BunnyCompanion) window.BunnyCompanion.doWashroom("potty");
   });
 
   document.getElementById("bath-btn").addEventListener("click", () => {
     state.sleeping = false;
     state.washroom = 100;
     state.health = clampCare(state.health + 12);
-    roomBathActive = true;
+    roomWashroomMode = "bath";
     saveState();
     updateCareUI();
     if (activeTab === "palace") renderActiveTab();
-    if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(true);
-    setTimeout(() => {
-      roomBathActive = false;
-      if (activeTab === "palace") renderActiveTab();
-    }, 3400);
+    if (window.BunnyCompanion) window.BunnyCompanion.doWashroom("bath");
   });
 
   document.getElementById("vitamin-btn").addEventListener("click", (e) => {
@@ -1645,13 +1641,14 @@
         state.sleeping = false;
         state.washroom = 100;
         state.health = clampCare(state.health + (act === "bath" ? 12 : 6));
-        roomBathActive = true;
+        roomWashroomMode = act;
         saveState();
         updateCareUI();
         renderActiveTab();
-        if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(act === "bath");
-        setTimeout(() => { roomBathActive = false; if (activeTab === "palace") renderActiveTab(); }, 3400);
+        if (window.BunnyCompanion) window.BunnyCompanion.doWashroom(act);
       } else if (act === "dry") {
+        roomWashroomMode = "idle";
+        renderActiveTab();
         spawnPopText(e.clientX, e.clientY - 12, "✨ Fresh & Sparkly!");
         if (window.BunnyCompanion) window.BunnyCompanion.celebrate("Blow-dried fluffy fur & rose perfume! 🌸✨");
       } else if (act === "vitamins") {
@@ -1994,9 +1991,28 @@
   updateCountdown();
   setInterval(updateCountdown, 250);
 
+  function applyGardenCollapsedUI() {
+    const bar = document.getElementById("bunny-garden-bar");
+    const btn = document.getElementById("garden-toggle-btn");
+    const collapsed = Boolean(state.gardenCollapsed);
+    document.body.classList.toggle("garden-collapsed", collapsed);
+    if (bar) bar.classList.toggle("is-minimized", collapsed);
+    if (btn) btn.textContent = collapsed ? "🌸 Show Garden" : "▼ Hide Garden";
+  }
+
+  const gardenToggleBtn = document.getElementById("garden-toggle-btn");
+  if (gardenToggleBtn) {
+    gardenToggleBtn.addEventListener("click", () => {
+      state.gardenCollapsed = !state.gardenCollapsed;
+      applyGardenCollapsedUI();
+      saveState();
+    });
+  }
+
   // Initial Setup
   knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
   syncTabButtons();
+  applyGardenCollapsedUI();
   renderPantry();
   resumeFocusIfNeeded();
   syncOutfitToBunny();

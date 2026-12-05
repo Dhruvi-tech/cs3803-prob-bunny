@@ -25,11 +25,11 @@
     sleeping: false,
     washroomTimer: null,
     x: 65,
-    y: Math.max(120, window.innerHeight - 170),
-    targetX: Math.min(window.innerWidth - 155, 320),
-    targetY: Math.max(120, window.innerHeight - 170),
+    y: Math.max(20, window.innerHeight - 115),
+    targetX: Math.min(window.innerWidth - 130, 320),
+    targetY: Math.max(20, window.innerHeight - 115),
     mouseX: window.innerWidth / 2,
-    mouseY: window.innerHeight - 170,
+    mouseY: window.innerHeight - 60,
     hopping: false,
     pauseUntil: performance.now() + 900,
     bubbleTimer: null,
@@ -403,10 +403,11 @@
     const acc = cfg.accessory || "pearls";
     const showBed = cfg.showBed || false;
     const showTub = cfg.showTub || false;
+    const showPotty = cfg.showPotty || false;
     const imgSrc = getTintedBunnyUrl(cfg);
 
     return `
-      <svg class="bunny-svg" viewBox="0 0 160 165" width="${sizeW}" height="${sizeH}">
+      <svg class="bunny-svg" viewBox="-12 -4 184 172" width="${sizeW}" height="${sizeH}">
         <defs>
           <filter id="softHair_${uid}" x="-15%" y="-15%" width="130%" height="130%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" />
@@ -422,21 +423,81 @@
             <stop offset="50%" stop-color="#fbbf24" />
             <stop offset="100%" stop-color="#d97706" />
           </linearGradient>
+          <linearGradient id="porcelain_${uid}" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#f8fafc" />
+            <stop offset="100%" stop-color="#cbd5e1" />
+          </linearGradient>
+          <linearGradient id="bathWater_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe" />
+            <stop offset="50%" stop-color="#bae6fd" />
+            <stop offset="100%" stop-color="#ddd6fe" />
+          </linearGradient>
+          <linearGradient id="rosegold_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="50%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+          <linearGradient id="headboard_${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff1f2" />
+            <stop offset="55%" stop-color="#fbcfe8" />
+            <stop offset="100%" stop-color="#f472b6" />
+          </linearGradient>
+          <linearGradient id="duvet_${uid}" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#fdf2f8" />
+            <stop offset="45%" stop-color="#fbcfe8" />
+            <stop offset="100%" stop-color="#f472b6" />
+          </linearGradient>
         </defs>
 
-        <!-- Sleep Bed -->
+        <!-- Realistic Princess Bed (Back Layer: Carved Headboard, Lace Pillows & Mattress) -->
         <g class="b-sleep-bed" opacity="${showBed ? 1 : 0}">
-          <ellipse cx="80" cy="148" rx="64" ry="16" fill="#fbcfe8" stroke="#f472b6" stroke-width="2.4" />
-          <ellipse cx="80" cy="143" rx="54" ry="11" fill="#fff1f2" />
+          <ellipse cx="80" cy="159" rx="74" ry="8" fill="rgba(88, 28, 135, 0.16)" />
+          <!-- Carved Ivory Frame & Velvet Arched Headboard -->
+          <path d="M16 124 L16 62 Q16 38 42 36 Q80 28 118 36 Q144 38 144 62 L144 124 Z" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <path d="M23 122 L23 64 Q23 44 46 42 Q80 35 114 42 Q137 44 137 64 L137 122 Z" fill="url(#headboard_${uid})" stroke="#f472b6" stroke-width="1.2" />
+          <!-- Tufted Headboard Crown & Buttons -->
+          <path d="M68 35 L72 25 L77 31 L80 22 L83 31 L88 25 L92 35 Z" fill="url(#rosegold_${uid})" stroke="#b45309" stroke-width="1" />
+          <circle cx="52" cy="58" r="1.8" fill="#fff1f2" opacity="0.9" />
+          <circle cx="80" cy="54" r="1.8" fill="#fff1f2" opacity="0.9" />
+          <circle cx="108" cy="58" r="1.8" fill="#fff1f2" opacity="0.9" />
+          <!-- Plump Lace Pillows Behind Head -->
+          <rect x="30" y="79" width="44" height="24" rx="10" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.5" transform="rotate(-6 52 91)" />
+          <rect x="86" y="79" width="44" height="24" rx="10" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.5" transform="rotate(6 108 91)" />
+          <rect x="52" y="76" width="56" height="24" rx="11" fill="#fff1f2" stroke="#f472b6" stroke-width="1.5" />
+          <!-- Bedposts & Mattress Base -->
+          <rect x="8" y="114" width="144" height="39" rx="10" fill="#fffbeb" stroke="#e2b879" stroke-width="1.8" />
+          <rect x="13" y="146" width="10" height="12" rx="3" fill="url(#rosegold_${uid})" />
+          <rect x="137" y="146" width="10" height="12" rx="3" fill="url(#rosegold_${uid})" />
         </g>
 
-        <!-- Washroom Bubble Tub -->
+        <!-- Realistic Clawfoot Porcelain Bathtub (Back Layer: Faucet, Water & Towel) -->
         <g class="b-washroom-tub" opacity="${showTub ? 1 : 0}">
-          <path d="M32 124 Q32 152 80 152 Q128 152 128 124 Z" fill="#ffffff" stroke="#7dd3fc" stroke-width="2.5" />
-          <ellipse cx="80" cy="124" rx="48" ry="9" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.8" />
-          <circle cx="44" cy="121" r="7.5" fill="#ffffff" stroke="#bae6fd" stroke-width="1.3" />
-          <circle cx="57" cy="118" r="9.5" fill="#ffffff" stroke="#bae6fd" stroke-width="1.3" />
-          <circle cx="104" cy="120" r="8.5" fill="#ffffff" stroke="#bae6fd" stroke-width="1.3" />
+          <ellipse cx="80" cy="159" rx="68" ry="7.5" fill="rgba(14, 116, 144, 0.16)" />
+          <!-- Rose-Gold Swan-Neck Faucet & Handles -->
+          <path d="M27 108 L27 78 Q27 65 38 65 Q46 65 46 74" fill="none" stroke="url(#rosegold_${uid})" stroke-width="4.2" stroke-linecap="round" />
+          <circle cx="21" cy="95" r="3.4" fill="url(#rosegold_${uid})" />
+          <circle cx="33" cy="95" r="3.4" fill="url(#rosegold_${uid})" />
+          <path d="M46 77 Q45 86 48 95" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round" />
+          <!-- Porcelain Back Rim & Shimmering Bathwater -->
+          <ellipse cx="80" cy="106" rx="61" ry="13" fill="url(#porcelain_${uid})" stroke="#94a3b8" stroke-width="1.8" />
+          <ellipse cx="80" cy="107" rx="54" ry="9.5" fill="url(#bathWater_${uid})" stroke="#7dd3fc" stroke-width="1.2" />
+          <!-- Folded Pink Towel on Right Rim -->
+          <path d="M126 101 Q138 99 140 112 L138 134 Q130 137 123 132 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" />
+        </g>
+
+        <!-- Realistic Porcelain Royal Washroom (Back Layer: Rug, Cistern Tank & Seat) -->
+        <g class="b-washroom-toilet" opacity="${showPotty ? 1 : 0}">
+          <ellipse cx="80" cy="156" rx="58" ry="10" fill="#fce7f3" stroke="#f472b6" stroke-width="1.6" stroke-dasharray="4 3" />
+          <ellipse cx="80" cy="156" rx="44" ry="7" fill="#fff1f2" />
+          <!-- Porcelain Tank & Rose-Gold Lever -->
+          <rect x="46" y="70" width="68" height="48" rx="9" fill="url(#porcelain_${uid})" stroke="#cbd5e1" stroke-width="1.8" />
+          <rect x="42" y="65" width="76" height="9" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+          <circle cx="80" cy="62" r="3.2" fill="url(#rosegold_${uid})" />
+          <path d="M114 78 L124 78" stroke="url(#rosegold_${uid})" stroke-width="3" stroke-linecap="round" />
+          <circle cx="125" cy="78" r="2.5" fill="url(#rosegold_${uid})" />
+          <!-- Padded Seat Ring -->
+          <ellipse cx="80" cy="122" rx="34" ry="11" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.8" />
         </g>
 
         <ellipse class="b-shadow" cx="80" cy="155" rx="44" ry="7" fill="rgba(190, 24, 93, 0.14)" />
@@ -507,6 +568,47 @@
             <path d="M-7 1 C-7 -3, 2 -1, 2 3 C2 -1, 11 -3, 11 1 C11 8, 2 14, 2 14 C2 14, -7 8, -7 1 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.3" />
           </g>` : ""}
 
+        <!-- FOREGROUND BED BLANKET (Tucks Mochi snugly inside bed from waist down!) -->
+        <g class="b-sleep-bed" opacity="${showBed ? 1 : 0}" pointer-events="none">
+          <path d="M12 108 Q80 99 148 108 L150 150 Q80 157 10 150 Z" fill="url(#duvet_${uid})" stroke="#ec4899" stroke-width="1.6" />
+          <path d="M13 107 Q80 98 147 107 L148 117 Q80 109 12 117 Z" fill="#fff1f2" stroke="#f9a8d4" stroke-width="1.3" />
+          <path d="M34 121 L52 148 M64 117 L82 150 M96 117 L114 150 M126 121 L138 146" stroke="#f472b6" stroke-width="0.9" opacity="0.35" />
+          <path d="M46 146 L68 118 M78 150 L100 118 M110 148 L128 122" stroke="#f472b6" stroke-width="0.9" opacity="0.35" />
+        </g>
+
+        <!-- FOREGROUND CLAWFOOT BATHTUB SHELL & 3D BUBBLES (Mochi sits INSIDE the tub!) -->
+        <g class="b-washroom-tub" opacity="${showTub ? 1 : 0}" pointer-events="none">
+          <!-- Golden Claw Feet -->
+          <path d="M37 148 Q33 157 42 158 Q46 157 45 148 Z" fill="url(#rosegold_${uid})" stroke="#92400e" stroke-width="1" />
+          <path d="M115 148 Q114 157 118 158 Q127 157 123 148 Z" fill="url(#rosegold_${uid})" stroke="#92400e" stroke-width="1" />
+          <!-- Deep Sculpted Porcelain Tub Shell -->
+          <path d="M19 106 Q48 114 80 114 Q112 114 141 106 Q139 151 80 151 Q21 151 19 106 Z" fill="url(#porcelain_${uid})" stroke="#94a3b8" stroke-width="1.8" />
+          <path d="M19 106 Q50 115 80 115 Q110 115 141 106" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M36 126 Q55 143 96 143" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+          <!-- Frothy Layered Soap Bubbles & Tiny Rubber Ducky -->
+          <circle cx="32" cy="107" r="7.5" fill="#ffffff" stroke="#bae6fd" stroke-width="1.1" />
+          <circle cx="44" cy="104" r="9" fill="#ffffff" stroke="#bae6fd" stroke-width="1.1" />
+          <circle cx="58" cy="108" r="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.1" />
+          <circle cx="72" cy="107" r="9.5" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.1" />
+          <circle cx="88" cy="108" r="8.5" fill="#ffffff" stroke="#bae6fd" stroke-width="1.1" />
+          <circle cx="102" cy="105" r="9" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.1" />
+          <circle cx="116" cy="108" r="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.1" />
+          <circle cx="129" cy="105" r="7" fill="#ffffff" stroke="#bae6fd" stroke-width="1.1" />
+          <!-- Cute Floating Rubber Ducky -->
+          <g transform="translate(113, 98)">
+            <ellipse cx="0" cy="4" rx="6.5" ry="4.5" fill="#fde047" stroke="#d97706" stroke-width="0.9" />
+            <circle cx="-3.5" cy="-1" r="3.6" fill="#fde047" stroke="#d97706" stroke-width="0.9" />
+            <polygon points="-7,-1 -10,0.5 -7,1.5" fill="#fb923c" />
+            <circle cx="-4.5" cy="-1.6" r="0.7" fill="#1e293b" />
+          </g>
+        </g>
+
+        <!-- FOREGROUND PORCELAIN WASHROOM BOWL RIM -->
+        <g class="b-washroom-toilet" opacity="${showPotty ? 1 : 0}" pointer-events="none">
+          <path d="M46 123 Q80 132 114 123 Q110 153 80 153 Q50 153 46 123 Z" fill="url(#porcelain_${uid})" stroke="#94a3b8" stroke-width="1.6" />
+          <path d="M46 123 Q80 132 114 123" fill="none" stroke="#fbcfe8" stroke-width="3.2" stroke-linecap="round" />
+        </g>
+
         <!-- Animated Fairy Sparkles around every bunny! -->
         ${renderSparklesSVG(uid)}
       </svg>
@@ -515,13 +617,13 @@
 
   function refreshMamaSprite() {
     if (!spriteEl) return;
-    spriteEl.innerHTML = renderBunnySVG(state.outfit, 124, 130, "mama");
+    spriteEl.innerHTML = renderBunnySVG(state.outfit, 106, 112, "mama");
   }
 
   function refreshAllBabySprites() {
     state.babies.forEach((b) => {
       const sp = b.el.querySelector(".bunny-sprite");
-      if (sp) sp.innerHTML = renderBunnySVG(b.cfg, 84, 88, b.id);
+      if (sp) sp.innerHTML = renderBunnySVG(b.cfg, 72, 76, b.id);
     });
   }
 
@@ -530,33 +632,31 @@
     refreshMamaSprite();
   }
 
-  function clampPosition(x, y, sizeW = 135, sizeH = 148) {
+  const GARDEN_HEIGHT = 118;
+
+  function getGardenBounds(sizeW = 106, sizeH = 112) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     const padX = 14;
-    const maxX = Math.max(padX, window.innerWidth - sizeW);
-    const minY = 85;
-    const maxY = Math.max(minY, window.innerHeight - sizeH);
+    const maxX = Math.max(padX, w - sizeW - 14);
+    const minY = Math.max(20, h - GARDEN_HEIGHT - 8);
+    const maxY = Math.max(minY, h - sizeH - 3);
+    return { padX, maxX, minY, maxY };
+  }
+
+  function clampPosition(x, y, sizeW = 106, sizeH = 112) {
+    const b = getGardenBounds(sizeW, sizeH);
     return {
-      x: Math.min(Math.max(x, padX), maxX),
-      y: Math.min(Math.max(y, minY), maxY)
+      x: Math.min(Math.max(x, b.padX), b.maxX),
+      y: Math.min(Math.max(y, b.minY), b.maxY)
     };
   }
 
   function pickNextRoamTarget() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const zone = Math.random();
-    let tx, ty;
-    if (zone < 0.55) {
-      tx = 24 + Math.random() * Math.max(80, w - 180);
-      ty = h - 155 - Math.random() * 45;
-    } else if (zone < 0.8) {
-      tx = Math.random() < 0.5 ? 18 + Math.random() * 55 : Math.max(20, w - 165 - Math.random() * 45);
-      ty = 130 + Math.random() * Math.max(100, h - 290);
-    } else {
-      tx = 50 + Math.random() * Math.max(100, w - 220);
-      ty = 160 + Math.random() * Math.max(100, h - 320);
-    }
-    const c = clampPosition(tx, ty);
+    const b = getGardenBounds(106, 112);
+    const tx = b.padX + Math.random() * Math.max(40, b.maxX - b.padX);
+    const ty = b.minY + Math.random() * Math.max(4, b.maxY - b.minY);
+    const c = clampPosition(tx, ty, 106, 112);
     state.targetX = c.x;
     state.targetY = c.y;
   }
@@ -603,28 +703,30 @@
     state.sleeping = sleeping;
     bunnyEl.classList.toggle("is-sleeping", sleeping);
     if (sleeping) {
-      bunnyEl.classList.remove("is-hopping", "is-washroom");
+      bunnyEl.classList.remove("is-hopping", "is-washroom", "is-potty");
       state.hopping = false;
       for (const b of state.babies) {
         b.el.classList.add("is-sleeping");
         b.el.classList.remove("is-hopping");
       }
-      say("Sweet princess dreams... Zzz 💤", 3200);
+      say("Sweet princess dreams in her plush bed... Zzz 💤", 3200);
     } else {
       for (const b of state.babies) b.el.classList.remove("is-sleeping");
       celebrate("Good morning! Refreshed & ready! ☀️👑");
     }
   }
 
-  function doWashroom(isBath = false) {
+  function doWashroom(mode = false) {
     if (state.sleeping) setSleeping(false);
-    bunnyEl.classList.add("is-washroom", "happy-eyes");
+    const isBath = mode === true || mode === "bath";
+    bunnyEl.classList.remove("is-washroom", "is-potty");
+    bunnyEl.classList.add(isBath ? "is-washroom" : "is-potty", "happy-eyes");
     clearTimeout(state.washroomTimer);
-    say(isBath ? "Splish splash! Princess bubble bath! 🫧👑" : "Washroom break done! Squeaky clean! 🚽✨", 3400);
-    spawnPop(state.x + 56, state.y + 10, "🫧✨");
+    say(isBath ? "Splish splash in the clawfoot bubble tub! 🫧👑" : "Porcelain royal washroom done! Squeaky clean! 🚽✨", 3800);
+    spawnPop(state.x + 48, state.y + 8, isBath ? "🫧✨" : "✨🌸");
     state.washroomTimer = setTimeout(() => {
-      bunnyEl.classList.remove("is-washroom", "happy-eyes");
-    }, 3400);
+      bunnyEl.classList.remove("is-washroom", "is-potty", "happy-eyes");
+    }, 3800);
   }
 
   function syncBabies(unlockedList) {
@@ -664,10 +766,10 @@
         accessory: idx % 2 === 0 ? "pearls" : "wings"
       };
 
-      el.innerHTML = `<div class="bunny-sprite">${renderBunnySVG(babyCfg, 84, 88, item.id)}</div><div class="baby-name-tag">👑 ${item.baby.name}</div>`;
+      el.innerHTML = `<div class="bunny-sprite">${renderBunnySVG(babyCfg, 72, 76, item.id)}</div><div class="baby-name-tag">👑 ${item.baby.name}</div>`;
 
-      const offset = (state.babies.length % 2 === 0 ? -1 : 1) * (50 + state.babies.length * 16);
-      const pos = clampPosition(state.x + offset, state.y + 34, 88, 94);
+      const offset = (state.babies.length % 2 === 0 ? -1 : 1) * (46 + state.babies.length * 14);
+      const pos = clampPosition(state.x + offset, state.y + 22, 74, 80);
       el.style.left = `${pos.x}px`;
       el.style.top = `${pos.y}px`;
 
@@ -719,7 +821,7 @@
       celebrate(`${snack.emoji} ${snack.mood}`);
       spawnPop(destX, destY - 12, `${snack.emoji}💕`);
       state.babies.forEach((b, idx) => {
-        const p = clampPosition(state.x + (idx % 2 === 0 ? -62 : 84), state.y + 38, 88, 94);
+        const p = clampPosition(state.x + (idx % 2 === 0 ? -54 : 74), state.y + 20, 74, 80);
         b.targetX = p.x;
         b.targetY = p.y;
         b.pauseUntil = performance.now();
@@ -730,16 +832,17 @@
   function setMode(mode) {
     state.mode = mode;
     if (state.sleeping) setSleeping(false);
+    const gb = getGardenBounds(106, 112);
     if (mode === "corner") {
-      const c = clampPosition(window.innerWidth - 150, window.innerHeight - 158);
+      const c = clampPosition(gb.maxX - 10, gb.maxY, 106, 112);
       state.targetX = c.x;
       state.targetY = c.y;
-      say("Royal squad resting in the cozy corner! 🛋️", 2400);
+      say("Royal squad resting on the garden flower bench! 🌸", 2400);
     } else if (mode === "follow") {
-      say("Royal parade following your cursor! 👑✨", 2400);
+      say("Following your cursor along the Royal Garden! 👑✨", 2400);
     } else {
       pickNextRoamTarget();
-      say("Princess squad roaming the blossom meadow! 🌸", 2400);
+      say("Princess squad hopping in the Royal Bunny Garden! 🌸", 2400);
     }
   }
 
@@ -753,12 +856,13 @@
     state.lastFrame = now;
 
     if (!state.sleeping) {
+      const gb = getGardenBounds(106, 112);
       if (state.mode === "follow") {
-        const c = clampPosition(state.mouseX - 58, state.mouseY - 70);
+        const c = clampPosition(state.mouseX - 52, gb.minY + (gb.maxY - gb.minY) * 0.55, 106, 112);
         state.targetX = c.x;
         state.targetY = c.y;
       } else if (state.mode === "corner") {
-        const c = clampPosition(window.innerWidth - 150, window.innerHeight - 158);
+        const c = clampPosition(gb.maxX - 10, gb.maxY, 106, 112);
         state.targetX = c.x;
         state.targetY = c.y;
       }
@@ -768,7 +872,7 @@
       const dist = Math.hypot(dx, dy);
 
       if (dist > 6 && now >= state.pauseUntil) {
-        const speed = state.mode === "follow" ? 210 : 122;
+        const speed = state.mode === "follow" ? 210 : 108;
         const step = Math.min(dist, speed * dt);
         state.x += (dx / dist) * step;
         state.y += (dy / dist) * step;
@@ -783,16 +887,16 @@
           bunnyEl.classList.remove("is-hopping");
         }
         if (state.mode === "roam" && dist <= 6 && now >= state.pauseUntil) {
-          state.pauseUntil = now + 1600 + Math.random() * 2400;
+          state.pauseUntil = now + 1500 + Math.random() * 2200;
           setTimeout(() => {
             if (state.mode === "roam" && !state.sleeping) pickNextRoamTarget();
-          }, 1200 + Math.random() * 1400);
+          }, 1000 + Math.random() * 1200);
           if (Math.random() < 0.22) say(QUOTES[Math.floor(Math.random() * QUOTES.length)], 3000);
         }
       }
     }
 
-    const cm = clampPosition(state.x, state.y);
+    const cm = clampPosition(state.x, state.y, 106, 112);
     state.x = cm.x;
     state.y = cm.y;
     bunnyEl.style.left = `${state.x}px`;
@@ -800,24 +904,23 @@
 
     state.babies.forEach((b) => {
       if (!state.sleeping) {
+        const bgb = getGardenBounds(74, 80);
         if (state.mode === "follow" || state.mode === "corner") {
           const idx = state.babies.indexOf(b);
-          const spacing = 56 + idx * 42;
+          const spacing = 46 + idx * 36;
           const side = bunnyEl.classList.contains("facing-left") ? 1 : -1;
-          const rowY = state.y + 38 + (idx % 2 === 0 ? 4 : -6);
-          const c = clampPosition(state.x + side * spacing, rowY, 88, 94);
+          const rowY = state.y + 24 + (idx % 2 === 0 ? 3 : -4);
+          const c = clampPosition(state.x + side * spacing, rowY, 74, 80);
           b.targetX = c.x;
           b.targetY = c.y;
         } else if (now >= b.pauseUntil && Math.hypot(b.targetX - b.x, b.targetY - b.y) <= 6) {
-          b.pauseUntil = now + 1200 + Math.random() * 2400;
+          b.pauseUntil = now + 1200 + Math.random() * 2200;
           const nearMama = Math.random() < 0.65;
           const tx = nearMama
-            ? state.x + (Math.random() - 0.5) * 270
-            : 25 + Math.random() * Math.max(80, window.innerWidth - 120);
-          const ty = nearMama
-            ? state.y + (Math.random() - 0.5) * 115
-            : window.innerHeight - 120 - Math.random() * 65;
-          const c = clampPosition(tx, ty, 88, 94);
+            ? state.x + (Math.random() - 0.5) * 240
+            : bgb.padX + Math.random() * Math.max(40, bgb.maxX - bgb.padX);
+          const ty = bgb.minY + Math.random() * Math.max(4, bgb.maxY - bgb.minY);
+          const c = clampPosition(tx, ty, 74, 80);
           b.targetX = c.x;
           b.targetY = c.y;
         }
@@ -826,7 +929,7 @@
         const bdy = b.targetY - b.y;
         const bdist = Math.hypot(bdx, bdy);
         if (bdist > 5 && (state.mode !== "roam" || now >= b.pauseUntil)) {
-          const bspeed = state.mode === "follow" ? 190 : 102;
+          const bspeed = state.mode === "follow" ? 190 : 94;
           const bstep = Math.min(bdist, bspeed * dt);
           b.x += (bdx / bdist) * bstep;
           b.y += (bdy / bdist) * bstep;
@@ -841,7 +944,7 @@
         }
       }
 
-      const cb = clampPosition(b.x, b.y, 88, 94);
+      const cb = clampPosition(b.x, b.y, 74, 80);
       b.x = cb.x;
       b.y = cb.y;
       b.el.style.left = `${b.x}px`;
