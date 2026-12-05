@@ -1973,9 +1973,22 @@
     }
     const clockEl = document.getElementById("live-clock-pill");
     if (clockEl) {
-      const dateStr = now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
-      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      clockEl.textContent = `🕒 ${dateStr} • ${timeStr}`;
+      const dateStr = now.toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      });
+      const timeStr = now
+        .toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        })
+        .toUpperCase();
+      clockEl.textContent = `🇮🇳 ${dateStr} • ${timeStr} IST`;
     }
   }
   updateCountdown();
