@@ -1,5 +1,10 @@
 (function () {
   const STORAGE_KEY = "cs3803_pookie_bunny_v2";
+  const BACKUP_STORAGE_KEY = "cs3803_pookie_bunny_backup_v2";
+  const IDB_NAME = "cs3803_bunny_db";
+  const IDB_STORE = "progress";
+  const IDB_KEY = "state";
+  const VALID_TABS = new Set(["tutorials", "palace", "plan", "syllabus", "pdfs", "formulas", "quiz"]);
   const DATA = window.PROB_DATA;
 
   const DEFAULT_OUTFIT = {
@@ -15,49 +20,49 @@
     accessory: "pearls"
   };
 
+  function normalizeState(parsed) {
+    const p = parsed && typeof parsed === "object" ? parsed : {};
+    return {
+      done: p.done && typeof p.done === "object" ? { ...p.done } : {},
+      extraChecks: p.extraChecks && typeof p.extraChecks === "object" ? { ...p.extraChecks } : {},
+      quizSolved: p.quizSolved && typeof p.quizSolved === "object" ? { ...p.quizSolved } : {},
+      bonusCarrots: Number(p.bonusCarrots || 0),
+      health: Number(p.health ?? 92),
+      hunger: Number(p.hunger ?? 78),
+      washroom: Number(p.washroom ?? 86),
+      sleep: Number(p.sleep ?? 88),
+      sleeping: Boolean(p.sleeping || false),
+      frockIdx: Number(p.frockIdx || 0),
+      outfit: { ...DEFAULT_OUTFIT, ...(p.outfit || {}) },
+      focusSessions: Number(p.focusSessions || 0),
+      activeTab: VALID_TABS.has(p.activeTab) ? p.activeTab : "tutorials",
+      activeRoom: typeof p.activeRoom === "string" ? p.activeRoom : "closet",
+      updatedAt: Number(p.updatedAt || 0)
+    };
+  }
+
   let state = loadState();
-  let activeTab = "tutorials";
-  let activeRoom = "closet"; // 'kitchen' | 'washroom' | 'bedroom' | 'closet'
+  let activeTab = state.activeTab || "tutorials";
+  let activeRoom = state.activeRoom || "closet"; // 'kitchen' | 'washroom' | 'bedroom' | 'closet'
   let roomBathActive = false;
   let activeFilter = "all";
   let searchQuery = "";
   let displayedOverallPct = 0;
   let lastMilestone = 0;
   let knownUnlockedTutIds = new Set();
+  let saveFlashTimer = null;
 
   function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("cs3803_bunny_tracker_v1");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          done: parsed.done || {},
-          quizSolved: parsed.quizSolved || {},
-          bonusCarrots: Number(parsed.bonusCarrots || 0),
-          health: Number(parsed.health ?? 92),
-          hunger: Number(parsed.hunger ?? 78),
-          washroom: Number(parsed.washroom ?? 86),
-          sleep: Number(parsed.sleep ?? 88),
-          sleeping: Boolean(parsed.sleeping || false),
-          frockIdx: Number(parsed.frockIdx || 0),
-          outfit: { ...DEFAULT_OUTFIT, ...(parsed.outfit || {}) },
-          focusSessions: Number(parsed.focusSessions || 0)
-        };
-      }
-    } catch (_) {}
-    return {
-      done: {},
-      quizSolved: {},
-      bonusCarrots: 0,
-      health: 92,
-      hunger: 78,
-      washroom: 86,
-      sleep: 88,
-      sleeping: false,
-      frockIdx: 0,
-      outfit: { ...DEFAULT_OUTFIT },
-      focusSessions: 0
-    };
+    const keys = [STORAGE_KEY, BACKUP_STORAGE_KEY, "cs3803_bunny_tracker_v1"];
+    for (const k of keys) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          return normalizeState(JSON.parse(raw));
+        }
+      } catch (_) {}
+    }
+    return normalizeState(null);
   }
 
   function getResolvedOutfit() {
@@ -82,10 +87,80 @@
     }
   }
 
+  function openProgressDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbWriteState(snapshot) {
+    openProgressDB()
+      .then((db) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(snapshot, IDB_KEY);
+      })
+      .catch(() => {});
+  }
+
+  function idbReadState() {
+    return openProgressDB().then(
+      (db) =>
+        new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        })
+    );
+  }
+
+  function updateSaveIndicator(ok) {
+    const pill = document.getElementById("save-status-pill");
+    if (!pill) return;
+    if (!ok) {
+      pill.textContent = "⚠️ Use Export to save";
+      pill.classList.remove("is-saving");
+      pill.classList.add("is-warn");
+      return;
+    }
+    pill.classList.remove("is-warn");
+    pill.textContent = "💾 Saved ✓";
+    pill.classList.add("is-saving");
+    clearTimeout(saveFlashTimer);
+    saveFlashTimer = setTimeout(() => {
+      pill.classList.remove("is-saving");
+      pill.textContent = "💾 Auto-saved";
+    }, 1200);
+  }
+
   function saveState() {
+    state.activeTab = activeTab;
+    state.activeRoom = activeRoom;
+    state.updatedAt = Date.now();
+    const serialized = JSON.stringify(state);
+    let lsOk = false;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, serialized);
+      localStorage.setItem(BACKUP_STORAGE_KEY, serialized);
+      lsOk = true;
     } catch (_) {}
+    idbWriteState(state);
+    updateSaveIndicator(lsOk);
+  }
+
+  function syncTabButtons() {
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === activeTab);
+    });
   }
 
   // Confetti Particle System
@@ -790,13 +865,21 @@
             ${quickRev.length ? `
               <div class="plan-extra-box quick-rev-box">
                 <div class="plan-extra-title">✅ Quick Revision</div>
-                <ul>${quickRev.map((item) => `<li>${item}</li>`).join("")}</ul>
+                <ul class="extra-check-list">${quickRev.map((item, idx) => {
+                  const key = `${day.id}-qr-${idx}`;
+                  const checked = !!state.extraChecks[key];
+                  return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${item}</span></li>`;
+                }).join("")}</ul>
               </div>
             ` : ""}
             ${endCheck.length ? `
               <div class="plan-extra-box end-check-box">
                 <div class="plan-extra-title">📋 End of Day Checklist</div>
-                <ul>${endCheck.map((item) => `<li>${item}</li>`).join("")}</ul>
+                <ul class="extra-check-list">${endCheck.map((item, idx) => {
+                  const key = `${day.id}-ec-${idx}`;
+                  const checked = !!state.extraChecks[key];
+                  return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${item}</span></li>`;
+                }).join("")}</ul>
               </div>
             ` : ""}
           </div>
@@ -1295,9 +1378,8 @@
 
   document.getElementById("palace-jump-btn").addEventListener("click", () => {
     activeTab = "palace";
-    document.querySelectorAll(".nav-tab").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-tab") === "palace");
-    });
+    syncTabButtons();
+    saveState();
     renderActiveTab();
     document.getElementById("main-content").scrollIntoView({ behavior: "smooth" });
   });
@@ -1369,6 +1451,7 @@
     const roomBtn = e.target.closest("[data-room]");
     if (roomBtn) {
       activeRoom = roomBtn.getAttribute("data-room");
+      saveState();
       renderActiveTab();
       return;
     }
@@ -1678,6 +1761,16 @@
       return;
     }
 
+    const extraEl = e.target.closest("[data-toggle-extra]");
+    if (extraEl) {
+      const key = extraEl.getAttribute("data-toggle-extra");
+      if (state.extraChecks[key]) delete state.extraChecks[key];
+      else state.extraChecks[key] = true;
+      saveState();
+      renderActiveTab();
+      return;
+    }
+
     const row = e.target.closest("[data-toggle-id]");
     if (row) {
       toggleItem(row.getAttribute("data-toggle-id"), e, row.getAttribute("data-title"));
@@ -1687,9 +1780,9 @@
   // Tabs & Filters
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       activeTab = btn.getAttribute("data-tab");
+      syncTabButtons();
+      saveState();
       renderActiveTab();
     });
   });
@@ -1730,10 +1823,40 @@
     URL.revokeObjectURL(url);
   });
 
+  const importFileInput = document.getElementById("import-file-input");
+  document.getElementById("import-btn").addEventListener("click", () => {
+    importFileInput.value = "";
+    importFileInput.click();
+  });
+  importFileInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = normalizeState(JSON.parse(String(reader.result || "{}")));
+        state = imported;
+        activeTab = state.activeTab || activeTab;
+        activeRoom = state.activeRoom || activeRoom;
+        knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
+        saveState();
+        syncTabButtons();
+        syncOutfitToBunny();
+        updateDashboard(false);
+        renderActiveTab();
+        if (window.BunnyCompanion) window.BunnyCompanion.celebrate("💾 Progress restored from backup! 🌸");
+      } catch (_) {
+        alert("Could not read that JSON backup file. Please select a valid exported cs3803-pookie-progress.json file.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
   document.getElementById("reset-btn").addEventListener("click", () => {
     if (!confirm("Reset all checked topics, princess babies, and treats back to 0?")) return;
     state = {
       done: {},
+      extraChecks: {},
       quizSolved: {},
       bonusCarrots: 0,
       health: 92,
@@ -1743,7 +1866,10 @@
       sleeping: false,
       frockIdx: state.frockIdx,
       outfit: state.outfit,
-      focusSessions: 0
+      focusSessions: 0,
+      activeTab,
+      activeRoom,
+      updatedAt: Date.now()
     };
     lastMilestone = 0;
     knownUnlockedTutIds = new Set();
@@ -1773,6 +1899,7 @@
 
   // Initial Setup
   knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
+  syncTabButtons();
   renderPantry();
   renderFocusTimer();
   syncOutfitToBunny();
@@ -1781,6 +1908,55 @@
   }
   updateDashboard(false);
   renderActiveTab();
+
+  // Restore from IndexedDB backup if localStorage was wiped/empty
+  idbReadState()
+    .then((idbState) => {
+      if (!idbState) {
+        if (Object.keys(state.done).length || Object.keys(state.extraChecks).length || Object.keys(state.quizSolved).length) {
+          saveState();
+        }
+        return;
+      }
+      const restored = normalizeState(idbState);
+      const localCount = Object.keys(state.done).length + Object.keys(state.extraChecks).length + Object.keys(state.quizSolved).length;
+      const idbCount = Object.keys(restored.done).length + Object.keys(restored.extraChecks).length + Object.keys(restored.quizSolved).length;
+      if ((localCount === 0 && idbCount > 0) || restored.updatedAt > state.updatedAt) {
+        state = restored;
+        activeTab = state.activeTab || activeTab;
+        activeRoom = state.activeRoom || activeRoom;
+        knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
+        try {
+          const serialized = JSON.stringify(state);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          localStorage.setItem(BACKUP_STORAGE_KEY, serialized);
+        } catch (_) {}
+        syncTabButtons();
+        syncOutfitToBunny();
+        updateDashboard(false);
+        renderActiveTab();
+      }
+    })
+    .catch(() => {});
+
+  // Keep multiple open tabs synchronized so one tab never overwrites another's ticks
+  window.addEventListener("storage", (e) => {
+    if ((e.key === STORAGE_KEY || e.key === BACKUP_STORAGE_KEY) && e.newValue) {
+      try {
+        const incoming = normalizeState(JSON.parse(e.newValue));
+        if (incoming.updatedAt >= state.updatedAt) {
+          state = incoming;
+          knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
+          syncOutfitToBunny();
+          updateDashboard(false);
+          renderActiveTab();
+        }
+      } catch (_) {}
+    }
+  });
+
+  window.addEventListener("pagehide", saveState);
+  window.addEventListener("beforeunload", saveState);
 
   window.addEventListener("bunny-assets-ready", () => {
     if (activeTab === "palace") renderActiveTab();

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20261205a" />
+  <link rel="stylesheet" href="styles.css?v=20261205b" />
 </head>
 <body>
   <!-- Dreamy Aesthetic Watercolor Cherry-Blossom Background -->
@@ -240,7 +240,10 @@
           <button class="pill-btn" id="pet-bunny-btn">💖 Pet & Cheer!</button>
         </div>
         <div class="data-controls">
+          <span class="save-status-pill" id="save-status-pill" title="Your ticked progress is saved automatically in your browser">💾 Saved</span>
           <button class="ghost-btn" id="export-btn">⬇ Export</button>
+          <button class="ghost-btn" id="import-btn" title="Restore progress from an exported JSON file">⬆ Import</button>
+          <input type="file" id="import-file-input" accept="application/json,.json" hidden />
           <button class="ghost-btn" id="reset-btn">↺ Reset</button>
         </div>
       </div>
@@ -318,6 +321,6 @@
 
   <script src="data.js?v=20261205a"></script>
   <script src="bunny.js?v=20261204e"></script>
-  <script src="app.js?v=20261205a"></script>
+  <script src="app.js?v=20261205b"></script>
 </body>
 </html>
