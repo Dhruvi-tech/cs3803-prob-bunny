@@ -846,20 +846,20 @@
       <section class="day-card plan-overview-card">
         <div class="plan-strategy-grid">
           <div class="plan-info-pill">
-            <span class="plan-info-label">🎯 Current Status</span>
-            <strong>${meta.currentStatus || "Starting from Zero (No Prior Knowledge)"}</strong>
+            <span class="plan-info-label">🎯 Your Goal</span>
+            <strong>${meta.currentStatus || "Cover entire syllabus, understand concepts & solve important questions."}</strong>
           </div>
           <div class="plan-info-pill">
-            <span class="plan-info-label">🕒 Study Time</span>
-            <strong>${meta.studyTimePerDay || "4 Hours / Day (Focused Study)"}</strong>
+            <span class="plan-info-label">🕒 Study Time per Day</span>
+            <strong>${meta.studyTimePerDay || "≈ 4 Hours / Day (Focused Study)"}</strong>
           </div>
           <div class="plan-info-pill">
             <span class="plan-info-label">📝 Strategy</span>
-            <strong>${meta.strategy || "Learn Concepts → Solve Numericals → Revise"}</strong>
+            <strong>${meta.strategy || "Learn → Practise → Revise • Focus on important topics"}</strong>
           </div>
           <div class="plan-info-pill goal-pill">
-            <span class="plan-info-label">🏆 Goal • You've Got This! ♡</span>
-            <strong>${meta.goal || "Score 50/50!"}</strong>
+            <span class="plan-info-label">🏆 You've got this! ♡</span>
+            <strong>${meta.goal || "Target Score: 50/50 ♡"}</strong>
           </div>
         </div>
       </section>
@@ -873,32 +873,8 @@
         if (visibleTopics.length === 0 && (searchQuery || activeFilter !== "all")) return "";
 
         const headingPrefix = day.dayLabel || `Day ${day.dayNum}`;
-        const quickRev = Array.isArray(day.quickRevision) ? day.quickRevision : [];
-        const endCheck = Array.isArray(day.endChecklist) ? day.endChecklist : [];
-        const extrasHtml = (quickRev.length || endCheck.length) ? `
-          <div class="plan-extras-grid">
-            ${quickRev.length ? `
-              <div class="plan-extra-box quick-rev-box">
-                <div class="plan-extra-title">✅ Quick Revision</div>
-                <ul class="extra-check-list">${quickRev.map((item, idx) => {
-                  const key = `${day.id}-qr-${idx}`;
-                  const checked = !!state.extraChecks[key];
-                  return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${item}</span></li>`;
-                }).join("")}</ul>
-              </div>
-            ` : ""}
-            ${endCheck.length ? `
-              <div class="plan-extra-box end-check-box">
-                <div class="plan-extra-title">📋 End of Day Checklist</div>
-                <ul class="extra-check-list">${endCheck.map((item, idx) => {
-                  const key = `${day.id}-ec-${idx}`;
-                  const checked = !!state.extraChecks[key];
-                  return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${item}</span></li>`;
-                }).join("")}</ul>
-              </div>
-            ` : ""}
-          </div>
-        ` : "";
+        const breaks = Array.isArray(day.breaks) ? day.breaks : [];
+        const showBreaks = !searchQuery && activeFilter === "all";
 
         return `
           <section class="day-card">
@@ -909,7 +885,7 @@
                   <span class="d-time">${day.timeSlot}</span>
                 </div>
                 <div class="day-title-wrap">
-                  <h2>${headingPrefix}: ${day.title}</h2>
+                  <h2>${headingPrefix} – ${day.title}</h2>
                   <p>${day.subtitle}</p>
                 </div>
               </div>
@@ -931,6 +907,23 @@
                 .map((t) => {
                   const isDone = !!state.done[t.id];
                   const popClass = justCheckedId === t.id && isDone ? "just-checked" : "";
+                  const afterBreaks = showBreaks ? breaks.filter((b) => b.afterTopicId === t.id) : [];
+                  const breaksHtml = afterBreaks
+                    .map((b) => {
+                      const bDone = !!state.extraChecks[b.id];
+                      return `
+                        <div class="break-slot-row ${bDone ? "is-done" : ""}" data-toggle-extra="${b.id}">
+                          <div class="break-slot-left">
+                            <span class="extra-check-box">${bDone ? "✓" : ""}</span>
+                            <span class="meta-chip break-time-chip">🕒 ${b.timeRange}</span>
+                            <span class="break-slot-label">${b.label}</span>
+                          </div>
+                          <span class="break-slot-tag">☕ Short Break</span>
+                        </div>
+                      `;
+                    })
+                    .join("");
+
                   return `
                     <div class="topic-item ${isDone ? "is-done" : ""} ${popClass}" data-toggle-id="${t.id}" data-title="${escapeHtml(t.title)}">
                       <div class="topic-left">
@@ -938,8 +931,8 @@
                         <div class="topic-body">
                           <div class="topic-title">${t.title}</div>
                           <div class="topic-meta">
+                            ${t.timeRange ? `<span class="meta-chip time-range-chip">🕒 ${t.timeRange}</span>` : ""}
                             <span class="meta-chip">⏱ ${t.minutes} min</span>
-                            <span class="meta-chip">${t.tag}</span>
                             ${t.highYield ? '<span class="meta-chip fire">🔥 High-Yield</span>' : ""}
                             <span class="meta-chip">📖 ${t.source}</span>
                           </div>
@@ -948,38 +941,49 @@
                       </div>
                       <button class="inspect-btn" data-inspect-plan="${t.id}">📐 Formula & Example</button>
                     </div>
+                    ${breaksHtml}
                   `;
                 })
                 .join("")}
             </div>
-
-            ${extrasHtml}
           </section>
         `;
       })
       .join("");
 
-    const tips = Array.isArray(meta.studyTips) ? meta.studyTips : [];
-    const tipsHtml = (!searchQuery && activeFilter === "all" && (tips.length || meta.rememberNote)) ? `
+    const sylCov = Array.isArray(meta.syllabusCoverageChecklist) ? meta.syllabusCoverageChecklist : [];
+    const keyFocus = Array.isArray(meta.keyTopicsToFocus) ? meta.keyTopicsToFocus : [];
+    const remList = Array.isArray(meta.rememberList) ? meta.rememberList : [];
+    const bottomSummaryHtml = !searchQuery && activeFilter === "all" && (sylCov.length || keyFocus.length || remList.length) ? `
       <section class="day-card plan-tips-card">
-        <div class="plan-extras-grid">
-          ${tips.length ? `
-            <div class="plan-extra-box tips-box">
-              <div class="plan-extra-title">📊 Study Tips</div>
-              <ul>${tips.map((tip) => `<li>${tip}</li>`).join("")}</ul>
+        <div class="plan-summary-3col">
+          ${sylCov.length ? `
+            <div class="plan-extra-box quick-rev-box">
+              <div class="plan-extra-title">📋 Syllabus Coverage Checklist</div>
+              <ul class="extra-check-list">${sylCov.map((item, idx) => {
+                const key = `sylcov-${idx}`;
+                const checked = !!state.extraChecks[key];
+                return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${item}</span></li>`;
+              }).join("")}</ul>
             </div>
           ` : ""}
-          ${meta.rememberNote ? `
-            <div class="plan-extra-box remember-box">
-              <div class="plan-extra-title">🚩 Remember</div>
-              <p class="remember-text">${meta.rememberNote}</p>
+          ${keyFocus.length ? `
+            <div class="plan-extra-box focus-topics-box">
+              <div class="plan-extra-title">⭐ Key Topics to Focus On</div>
+              <ul class="key-topics-list">${keyFocus.map((item) => `<li><span>⭐</span><span>${item}</span></li>`).join("")}</ul>
+              ${meta.theoryWarning ? `<div class="theory-warning-pill">💖 ${meta.theoryWarning}</div>` : ""}
             </div>
           ` : ""}
+          <div class="plan-extra-box remember-box">
+            <div class="plan-extra-title">🚩 Remember</div>
+            ${remList.length ? `<ul class="remember-bullets">${remList.map((r) => `<li>✅ ${r}</li>`).join("")}</ul>` : ""}
+            ${meta.rememberNote ? `<p class="remember-text">${meta.rememberNote}</p>` : ""}
+          </div>
         </div>
       </section>
     ` : "";
 
-    container.innerHTML = `<div class="section-stack">${html ? `${bannerHtml}${html}${tipsHtml}` : emptyStateHtml()}</div>`;
+    container.innerHTML = `<div class="section-stack">${html ? `${bannerHtml}${html}${bottomSummaryHtml}` : emptyStateHtml()}</div>`;
   }
 
   function renderSyllabusView(container, justCheckedId) {
