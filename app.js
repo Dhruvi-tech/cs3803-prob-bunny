@@ -4,6 +4,8 @@
   const IDB_NAME = "cs3803_bunny_db";
   const IDB_STORE = "progress";
   const IDB_KEY = "state";
+  const CACHE_NAME = "cs3803_bunny_state_v1";
+  const CACHE_URL = "/cs3803-bunny-progress-snapshot.json";
   const VALID_TABS = new Set(["tutorials", "palace", "plan", "syllabus", "pdfs", "formulas", "quiz"]);
   const BASE_TITLE = document.title;
   const DATA = window.PROB_DATA;
@@ -135,6 +137,45 @@
     );
   }
 
+  function cacheWriteState(serialized) {
+    if (!("caches" in window)) return;
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache.put(
+          CACHE_URL,
+          new Response(serialized, { headers: { "Content-Type": "application/json" } })
+        )
+      )
+      .catch(() => {});
+  }
+
+  function cacheReadState() {
+    if (!("caches" in window)) return Promise.resolve(null);
+    return caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.match(CACHE_URL))
+      .then((res) => (res ? res.json() : null))
+      .catch(() => null);
+  }
+
+  function requestPersistentStorage() {
+    if (navigator.storage && typeof navigator.storage.persist === "function") {
+      navigator.storage.persist().catch(() => {});
+    }
+  }
+
+  function countStateProgress(s) {
+    if (!s) return 0;
+    return (
+      Object.keys(s.done || {}).length +
+      Object.keys(s.extraChecks || {}).length +
+      Object.keys(s.quizSolved || {}).length +
+      Number(s.focusSessions || 0) +
+      Number(s.bonusCarrots || 0)
+    );
+  }
+
   function updateSaveIndicator(ok) {
     const pill = document.getElementById("save-status-pill");
     if (!pill) return;
@@ -154,7 +195,22 @@
     }, 1200);
   }
 
-  function saveState() {
+  function saveState(forceOverwrite = false) {
+    if (!forceOverwrite) {
+      try {
+        const existingRaw = localStorage.getItem(STORAGE_KEY);
+        if (existingRaw) {
+          const remote = normalizeState(JSON.parse(existingRaw));
+          if (remote.updatedAt > state.updatedAt && countStateProgress(remote) > countStateProgress(state)) {
+            state.done = { ...remote.done, ...state.done };
+            state.extraChecks = { ...remote.extraChecks, ...state.extraChecks };
+            state.quizSolved = { ...remote.quizSolved, ...state.quizSolved };
+            state.bonusCarrots = Math.max(state.bonusCarrots, remote.bonusCarrots);
+            state.focusSessions = Math.max(state.focusSessions, remote.focusSessions);
+          }
+        }
+      } catch (_) {}
+    }
     state.activeTab = activeTab;
     state.activeRoom = activeRoom;
     state.updatedAt = Date.now();
@@ -166,6 +222,7 @@
       lsOk = true;
     } catch (_) {}
     idbWriteState(state);
+    cacheWriteState(serialized);
     updateSaveIndicator(lsOk);
   }
 
@@ -1928,7 +1985,7 @@
         activeTab = state.activeTab || activeTab;
         activeRoom = state.activeRoom || activeRoom;
         knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
-        saveState();
+        saveState(true);
         syncTabButtons();
         syncOutfitToBunny();
         resumeFocusIfNeeded();
@@ -1972,7 +2029,7 @@
     };
     lastMilestone = 0;
     knownUnlockedTutIds = new Set();
-    saveState();
+    saveState(true);
     if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(false);
     resumeFocusIfNeeded();
     updateDashboard(false);
@@ -2037,6 +2094,7 @@
   }
 
   // Initial Setup
+  requestPersistentStorage();
   knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
   syncTabButtons();
   applyGardenCollapsedUI();
@@ -2049,20 +2107,20 @@
   updateDashboard(false);
   renderActiveTab();
 
-  // Restore from IndexedDB backup if localStorage was wiped/empty
-  idbReadState()
-    .then((idbState) => {
-      if (!idbState) {
-        if (Object.keys(state.done).length || Object.keys(state.extraChecks).length || Object.keys(state.quizSolved).length) {
-          saveState();
-        }
+  // Restore from IndexedDB or Cache API backup if localStorage was cleared
+  Promise.all([idbReadState().catch(() => null), cacheReadState().catch(() => null)])
+    .then(([idbState, cacheState]) => {
+      const candidates = [idbState, cacheState].filter(Boolean).map(normalizeState);
+      if (!candidates.length) {
+        if (countStateProgress(state) > 0) saveState();
         return;
       }
-      const restored = normalizeState(idbState);
-      const localCount = Object.keys(state.done).length + Object.keys(state.extraChecks).length + Object.keys(state.quizSolved).length;
-      const idbCount = Object.keys(restored.done).length + Object.keys(restored.extraChecks).length + Object.keys(restored.quizSolved).length;
-      if ((localCount === 0 && idbCount > 0) || restored.updatedAt > state.updatedAt) {
-        state = restored;
+      candidates.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const best = candidates[0];
+      const localCount = countStateProgress(state);
+      const bestCount = countStateProgress(best);
+      if ((localCount === 0 && bestCount > 0) || best.updatedAt > state.updatedAt) {
+        state = best;
         activeTab = state.activeTab || activeTab;
         activeRoom = state.activeRoom || activeRoom;
         knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
@@ -2072,40 +2130,66 @@
           localStorage.setItem(BACKUP_STORAGE_KEY, serialized);
         } catch (_) {}
         syncTabButtons();
+        applyGardenCollapsedUI();
+        syncOutfitToBunny();
+        if (window.BunnyCompanion) window.BunnyCompanion.setSleeping(Boolean(state.sleeping));
+        resumeFocusIfNeeded();
+        updateDashboard(false);
+        renderActiveTab();
+      } else if (localCount > 0 && bestCount === 0) {
+        saveState();
+      }
+    })
+    .catch(() => {});
+
+  function syncFromLocalStorageIfNewer() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const incoming = normalizeState(JSON.parse(raw));
+      if (incoming.updatedAt > state.updatedAt) {
+        state = incoming;
+        activeTab = state.activeTab || activeTab;
+        activeRoom = state.activeRoom || activeRoom;
+        knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
+        syncTabButtons();
+        applyGardenCollapsedUI();
         syncOutfitToBunny();
         resumeFocusIfNeeded();
         updateDashboard(false);
         renderActiveTab();
       }
-    })
-    .catch(() => {});
+    } catch (_) {}
+  }
 
   // Keep multiple open tabs synchronized so one tab never overwrites another's ticks
   window.addEventListener("storage", (e) => {
     if ((e.key === STORAGE_KEY || e.key === BACKUP_STORAGE_KEY) && e.newValue) {
-      try {
-        const incoming = normalizeState(JSON.parse(e.newValue));
-        if (incoming.updatedAt >= state.updatedAt) {
-          state = incoming;
-          knownUnlockedTutIds = new Set(getUnlockedTutorials().map((t) => t.id));
-          syncOutfitToBunny();
-          resumeFocusIfNeeded();
-          updateDashboard(false);
-          renderActiveTab();
-        }
-      } catch (_) {}
+      syncFromLocalStorageIfNewer();
     }
+  });
+
+  window.addEventListener("pageshow", () => {
+    syncFromLocalStorageIfNewer();
+    updateCountdown();
+    tickFocus();
+  });
+  window.addEventListener("focus", () => {
+    syncFromLocalStorageIfNewer();
+    updateCountdown();
+    tickFocus();
   });
 
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
+      syncFromLocalStorageIfNewer();
       updateCountdown();
       tickFocus();
     }
   });
 
-  window.addEventListener("pagehide", saveState);
-  window.addEventListener("beforeunload", saveState);
+  window.addEventListener("pagehide", () => saveState());
+  window.addEventListener("beforeunload", () => saveState());
 
   window.addEventListener("bunny-assets-ready", () => {
     if (activeTab === "palace") renderActiveTab();
