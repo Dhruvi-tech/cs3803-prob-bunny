@@ -289,6 +289,18 @@
     const totalDone = tutItemsDone + planDone + syllabusDone + filesDone;
     const overallPct = totalItems ? Math.round((totalDone / totalItems) * 100) : 0;
 
+    const targetIds = DATA.days.flatMap((d) => (d.targets || []).map((_, idx) => `${d.id}-target-${idx}`));
+    const targetsDone = targetIds.filter((k) => state.extraChecks[k]).length;
+    const treats = totalDone + state.bonusCarrots;
+    const tutShare = tutItems.length ? (tutItemsDone / tutItems.length) * 30 : 0;
+    const babyShare = DATA.tutorials.length ? (unlockedTuts.length / DATA.tutorials.length) * 20 : 0;
+    const planDenom = planTopics.length + targetIds.length;
+    const planShare = planDenom ? ((planDone + targetsDone) / planDenom) * 25 : 0;
+    const refDenom = syllabusTopics.length + filesTotal;
+    const refShare = refDenom ? ((syllabusDone + filesDone) / refDenom) * 15 : 0;
+    const treatShare = Math.min(1, treats / 60) * 10;
+    const roadPct = Math.min(100, Math.round(tutShare + babyShare + planShare + refShare + treatShare));
+
     return {
       tutCompletedCount: unlockedTuts.length,
       tutTotalCount: DATA.tutorials.length,
@@ -306,7 +318,8 @@
       totalDone,
       totalItems,
       overallPct,
-      treats: totalDone + state.bonusCarrots
+      roadPct,
+      treats
     };
   }
 
@@ -374,8 +387,10 @@
     document.getElementById("pdfs-stat").textContent = `${m.filesDone} / ${m.filesTotal}`;
     document.getElementById("pdfs-bar").style.width = `${m.filesPct}%`;
 
-    document.getElementById("meadow-fill").style.width = `${m.overallPct}%`;
-    document.getElementById("track-runner").style.left = `${Math.min(97, Math.max(3, m.overallPct))}%`;
+    document.getElementById("meadow-fill").style.width = `${m.roadPct}%`;
+    document.getElementById("track-runner").style.left = `${Math.min(97, Math.max(2, m.roadPct))}%`;
+    const meadowPctEl = document.getElementById("meadow-pct");
+    if (meadowPctEl) meadowPctEl.textContent = `${m.roadPct}%`;
     document.getElementById("carrot-count").textContent = `🥕 ${m.treats} Treats • 👑 ${m.tutCompletedCount} Babies`;
 
     updateCareUI();
@@ -1840,6 +1855,7 @@
       if (state.extraChecks[key]) delete state.extraChecks[key];
       else state.extraChecks[key] = true;
       saveState();
+      updateDashboard(false);
       renderActiveTab();
       return;
     }
