@@ -1313,3 +1313,36 @@ body.garden-collapsed #baby-bunnies-layer {
 @media (max-width: 960px) {
   .plan-summary-3col { grid-template-columns: 1fr; }
 }
+
+.day-targets-card {
+  margin-top: 14px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid #fbcfe8;
+  background: rgba(253, 242, 248, 0.88);
+}
+.key-formulas-list, .quick-tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.key-formulas-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: #14532d;
+  overflow-x: auto;
+}
+.kf-star { flex-shrink: 0; }
+.quick-tips-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #7c2d12;
+}

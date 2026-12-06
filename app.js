@@ -846,20 +846,20 @@
       <section class="day-card plan-overview-card">
         <div class="plan-strategy-grid">
           <div class="plan-info-pill">
-            <span class="plan-info-label">🎯 Your Goal</span>
-            <strong>${meta.currentStatus || "Cover entire syllabus, understand concepts & solve important questions."}</strong>
+            <span class="plan-info-label">🚀 Starting Now</span>
+            <strong>${meta.currentStatus || "Day 1 Starts Now: 8:00 PM (Sun 6 Dec)"}</strong>
           </div>
           <div class="plan-info-pill">
-            <span class="plan-info-label">🕒 Study Time per Day</span>
-            <strong>${meta.studyTimePerDay || "≈ 4 Hours / Day (Focused Study)"}</strong>
+            <span class="plan-info-label">🕒 Schedule</span>
+            <strong>${meta.studyTimePerDay || "Day 1: 8:00 PM – 12:30 AM • Day 2: 9:00 AM – 1:00 PM"}</strong>
           </div>
           <div class="plan-info-pill">
             <span class="plan-info-label">📝 Strategy</span>
-            <strong>${meta.strategy || "Learn → Practise → Revise • Focus on important topics"}</strong>
+            <strong>${meta.strategy || "Learn concepts first, then practice questions"}</strong>
           </div>
           <div class="plan-info-pill goal-pill">
-            <span class="plan-info-label">🏆 You've got this! ♡</span>
-            <strong>${meta.goal || "Target Score: 50/50 ♡"}</strong>
+            <span class="plan-info-label">💗 Exam: Tuesday, 8 December</span>
+            <strong>${meta.goal || "All the best for your SEE! 💗"}</strong>
           </div>
         </div>
       </section>
@@ -875,6 +875,17 @@
         const headingPrefix = day.dayLabel || `Day ${day.dayNum}`;
         const breaks = Array.isArray(day.breaks) ? day.breaks : [];
         const showBreaks = !searchQuery && activeFilter === "all";
+        const targets = Array.isArray(day.targets) ? day.targets : [];
+        const targetsHtml = targets.length ? `
+          <div class="day-targets-card">
+            <div class="plan-extra-title">${day.targetsTitle || `🎯 ${headingPrefix} Targets`}</div>
+            <ul class="extra-check-list">${targets.map((tgt, idx) => {
+              const key = `${day.id}-target-${idx}`;
+              const checked = !!state.extraChecks[key];
+              return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${tgt}</span></li>`;
+            }).join("")}</ul>
+          </div>
+        ` : "";
 
         return `
           <section class="day-card">
@@ -946,38 +957,34 @@
                 })
                 .join("")}
             </div>
+
+            ${targetsHtml}
           </section>
         `;
       })
       .join("");
 
-    const sylCov = Array.isArray(meta.syllabusCoverageChecklist) ? meta.syllabusCoverageChecklist : [];
-    const keyFocus = Array.isArray(meta.keyTopicsToFocus) ? meta.keyTopicsToFocus : [];
-    const remList = Array.isArray(meta.rememberList) ? meta.rememberList : [];
-    const bottomSummaryHtml = !searchQuery && activeFilter === "all" && (sylCov.length || keyFocus.length || remList.length) ? `
+    const keyFormulas = Array.isArray(meta.keyFormulasToRemember) ? meta.keyFormulasToRemember : [];
+    const quickTips = Array.isArray(meta.quickTips) ? meta.quickTips : [];
+    const bottomSummaryHtml = !searchQuery && activeFilter === "all" && (keyFormulas.length || quickTips.length || meta.rememberNote) ? `
       <section class="day-card plan-tips-card">
         <div class="plan-summary-3col">
-          ${sylCov.length ? `
+          ${keyFormulas.length ? `
             <div class="plan-extra-box quick-rev-box">
-              <div class="plan-extra-title">📋 Syllabus Coverage Checklist</div>
-              <ul class="extra-check-list">${sylCov.map((item, idx) => {
-                const key = `sylcov-${idx}`;
-                const checked = !!state.extraChecks[key];
-                return `<li class="extra-check-item ${checked ? "is-done" : ""}" data-toggle-extra="${key}"><span class="extra-check-box">${checked ? "✓" : ""}</span><span>${item}</span></li>`;
-              }).join("")}</ul>
+              <div class="plan-extra-title">⭐ Key Formulas to Remember</div>
+              <ul class="key-formulas-list">${keyFormulas.map((kf) => `<li><span class="kf-star">⭐</span><span class="kf-math" data-latex="${escapeHtml(kf.latex)}"></span></li>`).join("")}</ul>
             </div>
           ` : ""}
-          ${keyFocus.length ? `
-            <div class="plan-extra-box focus-topics-box">
-              <div class="plan-extra-title">⭐ Key Topics to Focus On</div>
-              <ul class="key-topics-list">${keyFocus.map((item) => `<li><span>⭐</span><span>${item}</span></li>`).join("")}</ul>
-              ${meta.theoryWarning ? `<div class="theory-warning-pill">💖 ${meta.theoryWarning}</div>` : ""}
+          ${quickTips.length ? `
+            <div class="plan-extra-box tips-box">
+              <div class="plan-extra-title">✔ Quick Tips</div>
+              <ul class="quick-tips-list">${quickTips.map((tip) => `<li><span>✔</span><span>${tip}</span></li>`).join("")}</ul>
             </div>
           ` : ""}
           <div class="plan-extra-box remember-box">
-            <div class="plan-extra-title">🚩 Remember</div>
-            ${remList.length ? `<ul class="remember-bullets">${remList.map((r) => `<li>✅ ${r}</li>`).join("")}</ul>` : ""}
-            ${meta.rememberNote ? `<p class="remember-text">${meta.rememberNote}</p>` : ""}
+            <div class="plan-extra-title">💗 You've Got This!</div>
+            <p class="remember-text">Study smart, stay calm, and give your best!</p>
+            <div class="theory-warning-pill">💗 All the best for your SEE!</div>
           </div>
         </div>
       </section>
